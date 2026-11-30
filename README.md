@@ -152,6 +152,18 @@ python -m ontology_agent experiments   # -> reports/experiment_results.md / .jso
 
 ---
 
+### 逐案例对比：三个 LH 标签页
+
+Web 界面里有三个标签页，分别对应三个 lighthouse：**LH1 · Cross-sell / NBA**、**LH2 · Event → Opportunity**、**LH3 · Relationship intelligence**。每页的结构相同：
+
+- 顶部是"无本体"和"有本体"两种做法的整体指标。
+- 左侧是案例列表：25 个客户、42 个事件，或 75 个问题。每一项都标出两种做法各自答对多少，可以按事件类型或问题类型筛选。
+- 右侧左右并排显示同一个案例：左边是"无本体"（今天的做法）的结果，右边是"有本体"（图谱 Agent）的结果。每条推荐都标明是否命中隐藏的标准答案。
+- 每个案例还会展示：标准答案、有本体时用到了哪些图谱关系、被过滤掉的推荐及原因、实体解析的例子、只用单一数据源的消融结果、Client Advisor 检索到的文档，以及证据子图。
+- LH2 的每条推荐都有 👍/👎 按钮，可以按两种做法分别统计银行家接受率。
+
+数据由 `ontology_agent/experiments/cases.py` 生成（接口为 `/api/lh?n=1|2|3`），和实验报告使用同一套计算，测试会校验逐案例数字加总后与报告一致。
+
 ## 6. Demo 演示脚本（约 10 分钟）
 
 1. **Ask → Opportunity**："What opportunity is implied by Aurora Logistics' subsidiaries, flows, wallet and recent events?" 展示多源证据、事件驱动的推荐，以及被信贷闸门拦下的产品。

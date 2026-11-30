@@ -97,6 +97,23 @@ class TestAnalytics(unittest.TestCase):
                 self.assertNotIn(r["product_code"], held)
 
 
+class TestLighthouseCases(unittest.TestCase):
+    """Per-case comparisons shown in the LH tabs must add up to the experiment metrics."""
+
+    def test_case_totals_match_summary(self):
+        from ontology_agent.experiments.cases import get
+        d1, d2, d3 = get(1), get(2), get(3)
+        self.assertEqual(len(d1["cases"]), 25)
+        self.assertEqual(sum(c["with"]["hits"] for c in d1["cases"]), d1["summary"]["with"]["tp"])
+        self.assertEqual(sum(c["without"]["hits"] for c in d1["cases"]), d1["summary"]["without"]["tp"])
+        self.assertEqual(len(d2["cases"]), 42)
+        self.assertEqual(sum(c["with"]["fp"] for c in d2["cases"]), d2["summary"]["with"]["fp"])
+        self.assertEqual(sum(c["without"]["tp"] for c in d2["cases"]), d2["summary"]["without"]["tp"])
+        self.assertEqual(len(d3["cases"]), 75)
+        self.assertEqual(sum(c["with"]["score"]["exact"] for c in d3["cases"]),
+                         int(d3["summary"]["with"]["ALL"]["exact_match"].split("/")[0]))
+
+
 class _FakeAnthropic(BaseHTTPRequestHandler):
     """Two-turn fake Messages API: first asks for a tool, then answers."""
     requests: list = []

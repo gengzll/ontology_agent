@@ -260,6 +260,22 @@ def _source_of(sig: str) -> str:
             "DECLINED_INTENT": "call reports", "PIPELINE": "pipeline", "PEER_ADOPTION": "peers"}.get(sig, sig)
 
 
+def baseline_nba_explained(g: KnowledgeGraph, gid: str, k: int = 3) -> list[dict]:
+    """Same as baseline_nba, with the reason each product was picked."""
+    held = held_codes(g, gid)
+    pipe = {g.node(o.dst)["props"]["product_code"]: g.node(o.dst)["props"]["stage"]
+            for o in g.outs(gid, "HAS_OPPORTUNITY")}
+    pop = product_popularity(g)
+    n = len(g.of_type("ClientGroup"))
+    out = []
+    for code in baseline_nba(g, gid, k):
+        why = (f"Already in CRM pipeline (stage {pipe[code]})" if code in pipe and code not in held
+               else f"Product gap: {pop[code]} of {n} clients hold it, this client does not")
+        out.append({"product_code": code, "product": pname(code), "family": PRODUCT_BY_CODE[code]["family"],
+                    "reason": why, "source": "pipeline" if code in pipe else "product-gap (holdings)"})
+    return out
+
+
 def baseline_nba(g: KnowledgeGraph, gid: str, k: int = 3) -> list[str]:
     """'Today's' opportunity identification: CRM pipeline + product-gap vs. what most clients hold."""
     held = held_codes(g, gid)

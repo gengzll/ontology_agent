@@ -70,7 +70,39 @@
             padding: 10px; border-radius: 8px; }
   .note { background: #fffaeb; border: 1px solid #fedf89; color: #7a2e0e; padding: 8px 12px; border-radius: 8px;
           font-size: 12.5px; margin-bottom: 12px; }
-  @media (max-width: 1200px) { .grid { grid-template-columns: 1fr; } .cols2 { grid-template-columns: 1fr; } }
+  .lhsum { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .mcard { border-radius: 10px; padding: 12px 14px; border: 1px solid var(--line); background: #fff; }
+  .mcard h4 { margin: 0 0 6px; font-size: 13px; }
+  .mcard.wo { border-top: 4px solid #98a2b3; } .mcard.wi { border-top: 4px solid var(--accent); }
+  .mrow { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; }
+  .mrow b { display: block; font-size: 20px; color: var(--ink); }
+  .lhgrid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .lhlist { max-height: 1200px; overflow: auto; padding: 8px; }
+  .lhlist .filter { width: 100%; margin-bottom: 8px; padding: 6px; border: 1px solid var(--line); border-radius: 6px; }
+  .lhitem { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 8px;
+            padding: 7px 9px; margin-bottom: 6px; cursor: pointer; font-size: 12.5px; }
+  .lhitem.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .lhitem small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .sc { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11px; margin-right: 4px; }
+  .sc.wo { background: #f2f4f7; color: #475467; } .sc.wi { background: var(--accent-soft); color: var(--accent); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .arm { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fff; }
+  .arm.wo { border-top: 4px solid #98a2b3; } .arm.wi { border-top: 4px solid var(--accent); }
+  .arm h4 { margin: 0 0 2px; font-size: 14px; } .arm .how { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .rec { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .rec .ev { color: #475467; font-size: 12px; margin: 3px 0 0 0; padding-left: 16px; }
+  .rec .ev li { margin: 1px 0; }
+  .v { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-left: 6px; }
+  .v.hit, .v.cf { background: #d1fadf; color: #05603a; } .v.miss { background: #f2f4f7; color: #475467; }
+  .v.declined, .v.wf { background: #fee4e2; color: var(--bad); } .v.action { background: #e0eaff; color: #3538cd; }
+  .truth { font-size: 13px; } .truth .tag { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px;
+           border-radius: 6px; background: #fffaeb; border: 1px solid #fedf89; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .fbx button { border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; padding: 0 6px; font-size: 12px; margin-left: 4px; }
+  .fbx button.on { background: var(--accent-soft); border-color: var(--accent); }
+  .lhg { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; background: #fcfcfd; }
+  .why { background: #f8f9fb; border: 1px dashed #d0d5dd; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; }
+  @media (max-width: 1200px) { .grid, .lhgrid, .cmp, .lhsum { grid-template-columns: 1fr; } .cols2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -88,6 +120,9 @@
   <button data-tab="explore">Explore graph</button>
   <button data-tab="ontology">Ontology</button>
   <button data-tab="experiments">Lighthouse experiments</button>
+  <button data-tab="lh1">LH1 · Cross-sell / NBA</button>
+  <button data-tab="lh2">LH2 · Event → Opportunity</button>
+  <button data-tab="lh3">LH3 · Relationship intelligence</button>
 </nav>
 <main>
   <section id="tab-ask" class="tab active">
@@ -145,6 +180,29 @@
       so these numbers validate the pipeline and the evaluation protocol, not the business hypothesis. Re-run on real
       data for the pilot.</div>
     <div class="card answer" id="exp"><span class="spinner">Loading…</span></div>
+  </section>
+  <section id="tab-lh1" class="tab">
+    <div class="note">Lighthouse 1 · 25 clients · payments + product holdings + wallet + pipeline + call reports.
+      <b>Without ontology</b> = today's opportunity identification (CRM pipeline + product-gap list, each source on its own).
+      <b>With ontology</b> = graph agent connecting the sources. Ground truth = products actually taken up in the next 12 months
+      (synthetic, hidden from both).</div>
+    <div class="lhsum" id="lh1sum"></div>
+    <div class="lhgrid"><div class="card lhlist" id="lh1list"></div><div id="lh1detail"></div></div>
+  </section>
+  <section id="tab-lh2" class="tab">
+    <div class="note">Lighthouse 2 · 42 historical corporate events. <b>Without ontology</b> = news alert: event type → generic
+      GB/TB/Markets product list. <b>With ontology</b> = ontology playbook evaluated against the client's graph context
+      <i>as of the event date</i>. Ground truth = deals actually executed after the event. Use 👍/👎 on each recommendation
+      to record banker acceptance per approach.</div>
+    <div class="lhsum" id="lh2sum"></div>
+    <div class="lhgrid"><div class="card lhlist" id="lh2list"></div><div id="lh2detail"></div></div>
+  </section>
+  <section id="tab-lh3" class="tab">
+    <div class="note">Lighthouse 3 · 15 complex client groups × 5 multi-hop questions. <b>Without ontology</b> = today's Client
+      Advisor (document RAG: top-5 retrieved documents, answer extracted from them). <b>With ontology</b> = graph agent
+      answering end-to-end. Gold answers computed directly from the source systems.</div>
+    <div class="lhsum" id="lh3sum"></div>
+    <div class="lhgrid"><div class="card lhlist" id="lh3list"></div><div id="lh3detail"></div></div>
   </section>
 </main>
 
@@ -292,6 +350,180 @@ async function loadExperiments() {
   $("#exp").innerHTML = md(e.markdown);
 }
 
+// ---------------- lighthouse comparison tabs ----------------
+const LH = {}, LHSEL = {};
+const loadLH = async n => LH[n] || (LH[n] = await (await fetch(`/api/lh?n=${n}`)).json());
+const VLAB = {hit: "✓ realised", miss: "✗ not realised", declined: "⚠ client declined", action: "relationship / risk action",
+  "correctly filtered": "✓ correctly filtered", "wrongly filtered": "✗ filtered but it happened"};
+const VCLS = {hit: "hit", miss: "miss", declined: "declined", action: "action", "correctly filtered": "cf", "wrongly filtered": "wf"};
+const chip = v => `<span class="v ${VCLS[v] || "miss"}">${esc(VLAB[v] || v)}</span>`;
+const pct = x => (x * 100).toFixed(0) + "%";
+const metric = (label, v) => `<div>${esc(label)}<b>${esc(v)}</b></div>`;
+function armCards(sel, wo, wi, rows, extra = "") {
+  $(sel).innerHTML = `<div class="mcard wo"><h4>Without ontology</h4><div class="mrow">${rows.map(([l, f]) => metric(l, f(wo))).join("")}</div></div>
+    <div class="mcard wi"><h4>With ontology (graph agent)</h4><div class="mrow">${rows.map(([l, f]) => metric(l, f(wi))).join("")}</div>${extra}</div>`;
+}
+function lhList(n, cases, label, sub, key, filterOpts) {
+  const el = $(`#lh${n}list`);
+  const f = filterOpts ? `<select class="filter" id="lh${n}f"><option value="">All (${cases.length})</option>${filterOpts.map(o =>
+      `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>` : "";
+  el.innerHTML = f + `<div id="lh${n}items"></div>`;
+  const draw = () => {
+    const fv = filterOpts ? $(`#lh${n}f`).value : "";
+    $(`#lh${n}items`).innerHTML = cases.map((c, i) => [c, i]).filter(([c]) => !fv || sub(c).includes(fv)).map(([c, i]) =>
+      `<button class="lhitem ${LHSEL[n] === i ? "sel" : ""}" data-i="${i}">${esc(label(c))}<small>${sub(c)}</small></button>`).join("");
+    document.querySelectorAll(`#lh${n}items .lhitem`).forEach(b => b.onclick = () => { LHSEL[n] = +b.dataset.i; draw(); RENDER[n](cases[+b.dataset.i]); });
+  };
+  if (filterOpts) $(`#lh${n}f`).onchange = draw;
+  draw();
+}
+function graphBlock(n, c, title) {
+  return `<div class="card"><h3>${esc(title)}</h3><svg class="lhg" id="lh${n}g"></svg><div class="legend" id="lh${n}leg"></div>
+    <div class="nodeinfo" id="lh${n}info">Click a node to inspect it; double-click to expand.</div></div>`;
+}
+function drawLHGraph(n, sub) {
+  if (!sub || !sub.nodes.length) return;
+  const ex = async id => { const x = await (await fetch(`/api/graph?center=${encodeURIComponent(id)}&depth=1&limit=60`)).json();
+    drawGraph(`#lh${n}g`, x, `#lh${n}info`, ex); legend(`#lh${n}leg`, x); showNode(id, `#lh${n}info`); };
+  drawGraph(`#lh${n}g`, sub, `#lh${n}info`, ex); legend(`#lh${n}leg`, sub);
+}
+async function sendFb(btn, payload) {
+  await fetch("/api/feedback", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+  refreshAcceptance();
+}
+async function refreshAcceptance() {
+  const a = await (await fetch("/api/acceptance")).json(), el = $("#lh2acc");
+  if (!el) return;
+  if (!a.by_route) { el.textContent = a.status || "no feedback yet"; return; }
+  const rows = Object.entries(a.by_route).filter(([k]) => k.startsWith("LH2"));
+  el.innerHTML = rows.length ? rows.map(([k, v]) => `${esc(k.replace("LH2_EVENT / ", ""))}: <b>${pct(v.acceptance)}</b> accepted (${v.accept || 0}/${(v.accept || 0) + (v.reject || 0)})`).join(" · ")
+    : "no LH2 feedback yet";
+}
+
+// ----- LH1
+async function loadLH1() {
+  const d = await loadLH(1), S = d.summary;
+  armCards("#lh1sum", S.without, S.with, [["Precision@3", m => m.precision_at_k], ["Recall", m => m.recall],
+    ["Hit-rate", m => pct(m.client_hit_rate)], ["Net-new hits", m => m.net_new_hits_not_in_pipeline],
+    ["Declined products pushed", m => m.recommended_declined_products]],
+    `<div class="muted" style="margin-top:6px">Ablations (graph with one source only): ${Object.entries(S.ablations).map(([k, m]) =>
+      `${esc(k)} P@3 ${m.precision_at_k} / R ${m.recall}`).join(" · ")}</div>`);
+  if (LHSEL[1] === undefined) LHSEL[1] = Math.max(0, d.cases.findIndex(c => c.with.hits > c.without.hits));
+  lhList(1, d.cases, c => c.client, c => `<span class="sc wo">without ${c.without.hits}/${c.truth.length}</span><span class="sc wi">with ${c.with.hits}/${c.truth.length}</span>${esc(c.industry)}`);
+  RENDER[1](d.cases[LHSEL[1]]);
+}
+function renderLH1(c) {
+  const DRV = {UNHEDGED_FX_FLOWS: "visible in payments", SUPPLIER_CONCENTRATION: "visible in payments",
+    MULTI_COUNTRY_NO_POOLING: "visible in holdings × ownership", SUBSIDIARY_BANKS_ELSEWHERE: "visible in payments × ownership",
+    CALL_REPORT_INTENT: "visible in call reports", UNOBSERVED: "not visible in any source (noise)"};
+  const truth = c.truth.length ? c.truth.map(t => `<span class="tag">${esc(t.product)} <span class="muted">· ${esc(DRV[t.driver] || t.driver)}</span></span>`).join("")
+    : `<span class="muted">No product taken up in the next 12 months.</span>`;
+  const wo = c.without.recs.map(r => `<div class="rec"><b>${esc(r.product)}</b> (${esc(r.family)})${chip(r.verdict)}
+      <ul class="ev"><li>${esc(r.reason)}</li></ul></div>`).join("");
+  const wi = c.with.recs.map(r => `<div class="rec"><b>${esc(r.product)}</b> (${esc(r.family)}) · score ${r.score}${chip(r.verdict)}
+      ${r.in_pipeline ? "" : '<span class="v action">net-new</span>'}
+      <ul class="ev">${r.evidence.slice(0, 4).map(e => `<li>${esc(e)}</li>`).join("")}
+      <li class="muted">ontology links: ${r.relations_used.map(esc).join("; ")}</li></ul></div>`).join("") || '<div class="muted">No signal strong enough.</div>';
+  const sup = c.with.suppressed.length ? `<div class="muted" style="margin-top:6px"><b>Suppressed:</b> ${c.with.suppressed.map(x => `${esc(x.product)} – ${esc(x.why)}`).join("; ")}</div>` : "";
+  const er = c.entity_resolution_examples.length ? `<div class="why" style="margin-top:8px"><b>Entity resolution the ontology needed for this client</b> (payment beneficiary text → master entity):<br>${c.entity_resolution_examples.map(e =>
+      `<code>${esc(e.raw)}</code> → ${esc(e.resolved_to)}`).join("<br>")}</div>` : "";
+  const abl = Object.entries(c.ablation).map(([k, v]) => `${esc(k)}: ${v.map(x => esc(x.product_code) + (x.verdict === "hit" ? " ✓" : "")).join(", ") || "–"}`).join("<br>");
+  $("#lh1detail").innerHTML = `<div class="card"><h3>${esc(c.client)} · ${esc(c.industry)}</h3>
+    <div class="truth"><b>What actually happened (hidden ground truth):</b> ${truth}
+    ${c.declined.length ? `<div class="muted">Client explicitly declined in a meeting: ${c.declined.map(esc).join(", ")}</div>` : ""}</div>
+    <div class="muted" style="margin-top:6px">Already held: ${c.held.map(esc).join(", ")} · In CRM pipeline: ${c.pipeline.map(esc).join(", ") || "–"}</div></div>
+    <div class="cmp"><div class="arm wo"><h4>Without ontology · ${c.without.hits}/${c.truth.length} realised</h4>
+      <div class="how">Today: CRM pipeline first, then "most clients hold it" product gaps. Payments and call reports are not joined to holdings.</div>${wo}
+      ${c.without.missed.length ? `<div class="muted">Missed: ${c.without.missed.map(esc).join(", ")}</div>` : ""}</div>
+    <div class="arm wi"><h4>With ontology · ${c.with.hits}/${c.truth.length} realised</h4>
+      <div class="how">Graph agent: signals from payments × holdings × ownership × wallet × pipeline × call-report intents, with evidence.</div>${wi}
+      ${c.with.missed.length ? `<div class="muted">Missed: ${c.with.missed.map(esc).join(", ")}</div>` : ""}${sup}${er}
+      <div class="why" style="margin-top:8px"><b>Same graph, one source only (ablation)</b><br>${abl}</div></div></div>
+    ${graphBlock(1, c, "Evidence subgraph (with ontology)")}`;
+  drawLHGraph(1, c.subgraph);
+}
+
+// ----- LH2
+async function loadLH2() {
+  const d = await loadLH(2), S = d.summary;
+  armCards("#lh2sum", S.without, S.with, [["Precision", m => m.precision], ["Recall", m => m.recall], ["F1", m => m.f1],
+    ["Right / wrong recs", m => `${m.tp} / ${m.fp}`]],
+    `<div class="muted" style="margin-top:6px">Banker acceptance: <span id="lh2acc">…</span></div>`);
+  refreshAcceptance();
+  if (LHSEL[2] === undefined) LHSEL[2] = Math.max(0, d.cases.findIndex(c => c.without.fp - c.with.fp >= 2));
+  const types = [...new Set(d.cases.map(c => c.event.event_type))].sort();
+  lhList(2, d.cases, c => `${c.event_id} · ${c.client.replace(" Group", "")}`,
+    c => `<span class="sc wo">without ${c.without.tp}✓ ${c.without.fp}✗</span><span class="sc wi">with ${c.with.tp}✓ ${c.with.fp}✗</span>${esc(c.event.event_type)} · ${esc(c.event.date)}`, null, types);
+  if (LHSEL[2] === undefined) LHSEL[2] = Math.max(0, d.cases.findIndex(c => c.without.fp - c.with.fp >= 2));
+  RENDER[2](d.cases[LHSEL[2]]);
+}
+function renderLH2(c) {
+  const fb = (arm, item) => `<span class="fbx"><button data-arm="${arm}" data-item="${esc(item)}" data-v="accept">👍</button><button data-arm="${arm}" data-item="${esc(item)}" data-v="reject">👎</button></span>`;
+  const ctx = c.context;
+  const wo = c.without.recs.map(r => `<div class="rec"><b>${esc(r.product)}</b> (${esc(r.family)})${chip(r.verdict)}${fb("without", r.product_code)}
+      <ul class="ev"><li>${esc(r.reason)} – no client context</li></ul></div>`).join("") || '<div class="muted">No product rule for this event type.</div>';
+  const wi = c.with.recs.map(r => `<div class="rec"><b>${esc(r.product || "Action")}</b> (${esc(r.family)})${chip(r.verdict)}${r.product_code ? fb("with", r.product_code) : ""}
+      <ul class="ev"><li>${esc(r.rule)}</li><li>condition <code>${esc(r.condition)}</code>: ${esc(r.evidence)}</li></ul></div>`).join("");
+  const rej = c.with.rejected.map(r => `<div class="rec" style="background:#fcfcfd"><s>${esc(r.product)}</s>${chip(r.verdict)}
+      <ul class="ev"><li>condition <code>${esc(r.condition)}</code> failed: ${esc(r.evidence)}</li></ul></div>`).join("");
+  const rel = c.with.relationship_context.map(x => `<li>${esc(x)}</li>`).join("");
+  $("#lh2detail").innerHTML = `<div class="card"><h3>${esc(c.event_id)} · ${esc(c.event.event_type)} · ${esc(c.event.date)}</h3>
+    <div style="font-size:15px;font-weight:600">${esc(c.event.headline)}</div>
+    <div class="truth" style="margin-top:8px"><b>What actually happened (deals after the event):</b>
+      ${c.actual_deals.length ? c.actual_deals.map(d => `<span class="tag">${esc(d.product)} <span class="muted">· ${esc(d.deal_id)} · ${esc(d.date)}</span></span>`).join("") : '<span class="muted">no GB/TB/Markets deal followed</span>'}
+      ${c.unpredictable.length ? `<div class="muted">Not predictable by any playbook rule: ${c.unpredictable.map(esc).join(", ")}</div>` : ""}</div>
+    <div class="why" style="margin-top:8px"><b>Graph context as of ${esc(ctx.as_of)}</b> (what only the ontology agent can see):
+      rating ${esc(ctx.risk_rating)} · functional ccy ${esc(ctx.functional_ccy)} · leverage ${ctx.leverage}x ·
+      cash management in ${ctx.cash_mgmt_countries_then.map(esc).join(", ") || "–"} · held then: ${ctx.products_held_then.map(esc).join(", ")}</div></div>
+    <div class="cmp"><div class="arm wo"><h4>Without ontology · ${c.without.tp} right, ${c.without.fp} wrong</h4>
+      <div class="how">News alert: event type → generic product list.</div>${wo}</div>
+    <div class="arm wi"><h4>With ontology · ${c.with.tp} right, ${c.with.fp} wrong</h4>
+      <div class="how">Playbook × client graph as of event date.</div>${wi}
+      ${rej ? `<div class="muted" style="margin:8px 0 4px"><b>Filtered out by client context</b></div>${rej}` : ""}
+      ${rel ? `<div class="why"><b>Relationship context</b><ul class="ev">${rel}</ul></div>` : ""}</div></div>
+    ${graphBlock(2, c, "Event subgraph: client, counterparty, resulting deals")}`;
+  document.querySelectorAll("#lh2detail .fbx button").forEach(b => b.onclick = () =>
+    sendFb(b, {route: "LH2_EVENT", arm: b.dataset.arm, case: c.event_id, item: b.dataset.item, verdict: b.dataset.v, question: c.event.headline}));
+  drawLHGraph(2, c.subgraph);
+}
+
+// ----- LH3
+async function loadLH3() {
+  const d = await loadLH(3), S = d.summary;
+  const rows = Object.keys(S.with).map(t => `<tr><td>${esc(t)}</td><td>${S.without[t].precision} / ${S.without[t].recall} / ${S.without[t].exact_match}</td>
+    <td>${S.with[t].precision} / ${S.with[t].recall} / ${S.with[t].exact_match}</td></tr>`).join("");
+  $("#lh3sum").innerHTML = `<div class="mcard wo" style="grid-column:1/-1"><h4>Precision / recall / exactly right — without ontology vs with ontology</h4>
+    <table class="kv answer"><tr><th>Question type</th><th>Without ontology (doc RAG)</th><th>With ontology (graph agent)</th></tr>${rows}</table></div>`;
+  if (LHSEL[3] === undefined) LHSEL[3] = Math.max(0, d.cases.findIndex(c => c.template.startsWith("T2")));
+  const tpls = [...new Set(d.cases.map(c => c.template))];
+  lhList(3, d.cases, c => c.question, c => `<span class="sc wo">without ${c.without.score.exact ? "✓" : "✗"} R ${c.without.score.recall}</span><span class="sc wi">with ${c.with.score.exact ? "✓" : "✗"} R ${c.with.score.recall}</span>${esc(c.template)}`, null, tpls);
+  if (LHSEL[3] === undefined) LHSEL[3] = Math.max(0, d.cases.findIndex(c => c.template.startsWith("T2")));
+  RENDER[3](d.cases[LHSEL[3]]);
+}
+function renderLH3(c) {
+  const items = arr => arr.map(x => `<span class="tag" style="background:${x.ok ? "#d1fadf" : "#fee4e2"};border-color:${x.ok ? "#a6f4c5" : "#fecdca"}">${x.ok ? "✓" : "✗"} ${esc(x.value)}</span>`).join("") || '<span class="muted">(no answer extracted)</span>';
+  const sc = s => `P ${s.precision} · R ${s.recall} · ${s.exact ? "exactly right" : "not exact"}`;
+  $("#lh3detail").innerHTML = `<div class="card"><h3>${esc(c.template)} · ${esc(c.client)}</h3>
+    <div style="font-size:15px;font-weight:600">${esc(c.question)}</div>
+    <div class="truth" style="margin-top:8px"><b>Gold answer (from source systems):</b> ${c.gold.map(g => `<span class="tag">${esc(g)}</span>`).join("") || '<span class="muted">empty set</span>'}</div>
+    <div class="why" style="margin-top:8px"><b>Where the facts live:</b> ${esc(c.where_facts_live)}</div></div>
+    <div class="cmp"><div class="arm wo"><h4>Without ontology · ${sc(c.without.score)}</h4>
+      <div class="how">Client Advisor: retrieve top-5 documents, extract the answer from their text.</div>
+      <div class="truth">${items(c.without.items)}</div>
+      ${c.without.missed.length ? `<div class="muted" style="margin-top:4px">Missed: ${c.without.missed.map(esc).join(", ")}</div>` : ""}
+      <div class="muted" style="margin:10px 0 4px"><b>Retrieved documents</b></div>
+      ${c.without.retrieved.map(h => `<div class="rec"><b>${esc(h.doc_type)}</b> <code>${esc(h.doc_id)}</code> · score ${h.score}<br><span class="muted">${esc(h.title)}</span><div class="ev" style="padding-left:0">${esc(h.snippet)}…</div></div>`).join("")}</div>
+    <div class="arm wi"><h4>With ontology · ${sc(c.with.score)}</h4>
+      <div class="how">Graph agent: route <code>${esc(c.with.route)}</code> → ${esc(c.with.technology)} · tools: ${c.with.steps.map(s => `<code>${esc(s.tool)}</code>`).join(" → ")}</div>
+      <div class="truth">${items(c.with.items)}</div>
+      ${c.with.missed.length ? `<div class="muted" style="margin-top:4px">Missed: ${c.with.missed.map(esc).join(", ")}</div>` : ""}
+      <div class="muted" style="margin:10px 0 4px"><b>Agent answer</b></div><div class="answer rec">${md(c.with.answer)}</div></div></div>
+    ${graphBlock(3, c, "Evidence subgraph (with ontology)")}`;
+  drawLHGraph(3, c.subgraph);
+}
+const RENDER = {1: renderLH1, 2: renderLH2, 3: renderLH3};
+
 async function init() {
   META = await (await fetch("/api/meta")).json();
   $("#asof").textContent = META.as_of;
@@ -321,7 +553,10 @@ async function init() {
     document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.id === "tab-" + b.dataset.tab));
     if (b.dataset.tab === "ontology" && !$("#ttl").textContent) loadOntology();
     if (b.dataset.tab === "experiments") loadExperiments();
-    if (b.dataset.tab === "explore") explore(); });
+    if (b.dataset.tab === "explore") explore();
+    if (b.dataset.tab === "lh1") loadLH1();
+    if (b.dataset.tab === "lh2") loadLH2();
+    if (b.dataset.tab === "lh3") loadLH3(); });
   $("#ego").onclick = explore;
   ask(META.examples[4][1]);
 }

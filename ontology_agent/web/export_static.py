@@ -49,6 +49,16 @@ SHIM = r"""<script>
       const g = d2 || (await J("graph_d1.json"))[id];
       return ok(g || {nodes: [{id, label: id, type: "Node", focus: true}], edges: []});
     }
+    if (p === "/api/lh") return ok(await J("lh" + q.get("n") + ".json"));
+    if (p === "/api/acceptance") {
+      let a = []; try { a = JSON.parse(localStorage.getItem("feedback") || "[]"); } catch (e) {}
+      const by = {};
+      for (const r of a) { const k = (r.route || "?") + (r.arm ? " / " + r.arm : "");
+        by[k] = by[k] || {accept: 0, reject: 0}; by[k][r.verdict] = (by[k][r.verdict] || 0) + 1; }
+      for (const k in by) by[k].acceptance = +(by[k].accept / Math.max(1, by[k].accept + by[k].reject)).toFixed(3);
+      return ok(a.length ? {total: a.length, by_route: by, note: "stored in this browser only"} :
+        {status: "no feedback yet (static snapshot: stored in this browser only)"});
+    }
     if (p === "/api/feedback") {
       try { const k = "feedback"; const a = JSON.parse(localStorage.getItem(k) || "[]"); a.push(JSON.parse(opts.body)); localStorage.setItem(k, JSON.stringify(a)); } catch (e) {}
       return ok({ok: true});
@@ -158,6 +168,11 @@ def export(out: Path) -> dict:
         run_experiments()
     dump("experiments.json", json.loads(exp_path.read_text())
          | {"markdown": (ROOT / "reports" / "experiment_results.md").read_text()})
+    from ..experiments.cases import get as lh_get
+    for n in (1, 2, 3):
+        d = lh_get(n)
+        d.pop("acceptance", None)
+        dump(f"lh{n}.json", d)
     html = (STATIC / "index.html").read_text()
     html = html.replace("<script>\nconst COLORS", SHIM + "<script>\nconst COLORS", 1)
     (out / "index.html").write_text(html)

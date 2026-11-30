@@ -108,6 +108,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, node_detail(q.get("id", "")))
         if u.path == "/api/ontology":
             return self._send(200, {**ontology_summary(), "turtle": to_turtle()})
+        if u.path == "/api/lh":
+            from ..experiments.cases import get as lh_get
+            n = int(q.get("n", "1"))
+            if n not in (1, 2, 3):
+                return self._send(404, {"error": "n must be 1, 2 or 3"})
+            return self._send(200, lh_get(n))
+        if u.path == "/api/acceptance":
+            from ..experiments.run import feedback_acceptance
+            return self._send(200, feedback_acceptance())
         if u.path == "/api/experiments":
             path = REPORT_DIR / "experiment_results.json"
             if not path.exists():
@@ -135,8 +144,11 @@ class Handler(BaseHTTPRequestHandler):
             res.pop("data", None)
             return self._send(200, res)
         if u.path == "/api/feedback":
-            rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "question": body.get("question"),
-                   "route": body.get("route"), "verdict": body.get("verdict"), "comment": body.get("comment", "")}
+            if body.get("verdict") not in ("accept", "reject"):
+                return self._send(400, {"error": "verdict must be accept or reject"})
+            rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                   **{k: str(body[k])[:500] for k in ("question", "route", "verdict", "comment", "arm", "case", "item")
+                      if k in body}}
             with open(DATA_DIR / "feedback.jsonl", "a") as f:
                 f.write(json.dumps(rec) + "\n")
             return self._send(200, {"ok": True})

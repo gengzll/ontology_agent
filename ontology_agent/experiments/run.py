@@ -145,9 +145,10 @@ def feedback_acceptance() -> dict:
     rows = [json.loads(x) for x in open(path) if x.strip()]
     by_route = defaultdict(Counter)
     for r in rows:
-        by_route[r.get("route", "?")][r.get("verdict", "?")] += 1
+        key = r.get("route", "?") + (f" / {r['arm']}" if r.get("arm") else "")
+        by_route[key][r.get("verdict", "?")] += 1
     return {"total": len(rows), "by_route": {k: {**v, "acceptance": round(v["accept"] / max(1, sum(v.values())), 3)}
-                                             for k, v in by_route.items()}}
+                                             for k, v in sorted(by_route.items())}}
 
 
 # ---------------------------------------------------------------------------
@@ -221,8 +222,18 @@ def _gold_relationship() -> list[dict]:
 
 
 def _baseline_rag_answer(q: dict, g) -> list:
-    """Today's Client Advisor: top-5 retrieved documents, then pull candidate answers of the right type."""
+    return baseline_rag(q, g)[0]
+
+
+def baseline_rag(q: dict, g) -> tuple[list, list]:
+    """Today's Client Advisor: top-5 retrieved documents, then pull candidate answers of the right type.
+
+    Returns (answer items, retrieved hits)."""
     hits = index().search(q["question"], k=5)
+    return _extract_from_hits(q, g, hits), hits
+
+
+def _extract_from_hits(q: dict, g, hits: list) -> list:
     text = " ".join(h["text"] for h in hits)
     t = q["template"]
     if t == "T1_entities_with_product":
