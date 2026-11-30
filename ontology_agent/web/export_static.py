@@ -50,6 +50,9 @@ SHIM = r"""<script>
       return ok(g || {nodes: [{id, label: id, type: "Node", focus: true}], edges: []});
     }
     if (p === "/api/lh") return ok(await J("lh" + q.get("n") + ".json"));
+    if (p === "/api/transcripts/summary") return ok(await J("tr_summary.json"));
+    if (p === "/api/transcripts") { const [lh, id] = (q.get("case") || ":").split(":");
+      return ok((await J("tr_lh" + lh.slice(2) + ".json"))[id] || {without: null, with: null}); }
     if (p === "/api/acceptance") {
       let a = []; try { a = JSON.parse(localStorage.getItem("feedback") || "[]"); } catch (e) {}
       const by = {};
@@ -173,6 +176,15 @@ def export(out: Path) -> dict:
         d = lh_get(n)
         d.pop("acceptance", None)
         dump(f"lh{n}.json", d)
+    from ..agent.transcripts import TDIR
+    for n in (1, 2, 3):
+        trs: dict = {}
+        for f in sorted((TDIR / f"LH{n}").glob("*.json")) if (TDIR / f"LH{n}").exists() else []:
+            cid, arm = f.name[:-5].rsplit(".", 1)
+            trs.setdefault(cid, {"without": None, "with": None})[arm] = json.loads(f.read_text())
+        dump(f"tr_lh{n}.json", trs)
+    summ = TDIR / "summary.json"
+    dump("tr_summary.json", json.loads(summ.read_text()) if summ.exists() else {})
     html = (STATIC / "index.html").read_text()
     html = html.replace("<script>\nconst COLORS", SHIM + "<script>\nconst COLORS", 1)
     (out / "index.html").write_text(html)

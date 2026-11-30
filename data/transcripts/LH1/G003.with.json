@@ -1,0 +1,115 @@
+{
+ "case": "LH1:G003",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Cobalt Semicon Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G003\", \"name\": \"Cobalt Semicon Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the graph cross-sell signals for Cobalt Semicon Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G003",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Cobalt Semicon Group\", \"group_id\": \"G003\", \"next_best_actions\": [{\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"score\": 0.481, \"signals\": [\"PEER_ADOPTION\", \"PIPELINE\", \"UNHEDGED_FX_FLOWS\"], \"sources\": [\"payments\", \"peers\", \"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"E0013\", \"X003\", \"E0017\", \"X021\", \"X018\", \"E0018\", \"X001\", \"E0019\", \"OP004\"], \"evidence\": [\"USD 46.9m/yr of third-party payments in CNY (functional ccy SGD)\", \"USD 38.2m/yr of third-party payments in AUD (functional ccy SGD)\", \"USD 35.7m/yr of third-party payments in INR (functional ccy SGD)\", \"No FX hedging product held with us\", \"Open pipeline OP004 at stage Qualified\", \"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"family\": \"TB\", \"score\": 0.3, \"signals\": [\"SUPPLIER_CONCENTRATION\"], \"sources\": [\"payments\"], \"in_pipeline\": false, \"node_ids\": [\"X003\", \"X022\", \"X021\", \"X018\", \"X001\", \"X010\", \"X005\"], \"evidence\": [\"7 suppliers >= USD 10m/yr, total USD 206m\", \"Supplier Helixon Components: USD 46.9m/yr\", \"Supplier Polarion Mining Equipment: USD 38.2m/yr\", \"Supplier Ember Coal Trading: USD 35.7m/yr\", \"No Supply Chain Finance programme\"]}, {\"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"family\": \"GB\", \"score\": 0.16, \"signals\": [\"PIPELINE\"], \"sources\": [\"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"OP005\"], \"evidence\": [\"Open pipeline OP005 at stage Mandated\"]}, {\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"score\": 0.05, \"signals\": [\"PEER_ADOPTION\"], \"sources\": [\"peers\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"all_signals\": [{\"signal\": \"UNHEDGED_FX_FLOWS\", \"product\": \"FX_HEDGE\", \"strength\": 1, \"node_ids\": [\"E0013\", \"X003\", \"E0017\", \"X021\", \"X018\", \"E0018\", \"X001\", \"E0019\"], \"evidence\": [\"USD 46.9m/yr of third-party payments in CNY (functional ccy SGD)\", \"USD 38.2m/yr of third-party payments in AUD (functional ccy SGD)\", \"USD 35.7m/yr of third-party payments in INR (functional ccy SGD)\", \"No FX hedging product held with us\"]}, {\"signal\": \"SUPPLIER_CONCENTRATION\", \"product\": \"SCF\", \"strength\": 1, \"node_ids\": [\"X003\", \"X022\", \"X021\", \"X018\", \"X001\", \"X010\", \"X005\"], \"evidence\": [\"7 suppliers >= USD 10m/yr, total USD 206m\", \"Supplier Helixon Components: USD 46.9m/yr\", \"Supplier Polarion Mining Equipment: USD 38.2m/yr\", \"Supplier Ember Coal Trading: USD 35.7m/yr\", \"No Supply Chain Finance programme\"]}, {\"signal\": \"PIPELINE\", \"product\": \"FX_HEDGE\", \"strength\": 0.8, \"opp_id\": \"OP004\", \"evidence\": [\"Open pipeline OP004 at stage Qualified\"]}, {\"signal\": \"PIPELINE\", \"product\": \"DCM\", \"strength\": 0.8, \"opp_id\": \"OP005\", \"evidence\": [\"Open pipeline OP005 at stage Mandated\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"FX_HEDGE\", \"strength\": 0.5, \"evidence\": [\"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TERM_LOAN\", \"strength\": 0.5, \"evidence\": [\"21 of 30 client groups hold Term Loan / Project Finance\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TRADE_FIN\", \"strength\": 0.5, \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"suppressed_by_client_statement\": [{\"signal\": \"CREDIT_GATE\", \"product\": \"TERM_LOAN\", \"strength\": -1, \"evidence\": [\"leverage 4.2x >= 3.5x - no new leverage products\"]}], \"recent_events\": [{\"event_id\": \"EV044\", \"group_id\": \"G003\", \"date\": \"2026-11-09\", \"event_type\": \"MARKET_EXPANSION\", \"headline\": \"Cobalt Semicon Group announces entry into United States with new distribution hub\", \"country\": \"US\", \"amount_usd\": 200000000.0, \"counterparty\": []}, {\"event_id\": \"EV027\", \"group_id\": \"G003\", \"date\": \"2024-08-26\", \"event_type\": \"DIVESTMENT\", \"headline\": \"Cobalt Semicon Group explores sale of its Singapore business\", \"country\": \"SG\", \"amount_usd\": 250000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Cobalt Semicon Holdings Limited (SG)\", \"Cobalt Semicon Asia Holdings (Hong Kong) Limited (HK)\", \"Cobalt Semicon India Private Limited (IN)\", \"Cobalt Semicon UK Limited (GB)\", \"Cobalt Semicon KK (JP)\", \"Cobalt Semicon FZE (AE)\", \"Cobalt Semicon (Thailand) Co., Ltd (TH)\", \"Cobalt Semicon Inc. (US)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 23103568.0, \"share\": 0.331}, \"TB\": {\"wallet_usd\": 12891015.0, \"share\": 0.306}, \"Markets\": {\"wallet_usd\": 14318121.0, \"share\": 0.24}}}",
+   "is_error": false,
+   "ms": 1.7
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check what the recent US market-expansion event EV044 implies.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV044"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV044\", \"group_id\": \"G003\", \"date\": \"2026-11-09\", \"event_type\": \"MARKET_EXPANSION\", \"headline\": \"Cobalt Semicon Group announces entry into United States with new distribution hub\", \"country\": \"US\", \"amount_usd\": 200000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"rule\": \"New country without TB coverage\", \"condition\": \"no_tb_presence_in_country\", \"evidence\": \"no operating account with us in United States\"}, {\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"rule\": \"Trade-intensive industry entering new market\", \"condition\": \"trade_intensive_industry\", \"evidence\": \"industry Electronics\"}, {\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"rule\": \"New currency exposure\", \"condition\": \"cross_currency\", \"evidence\": \"USD exposure vs functional ccy SGD\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check the latest call reports for intents or objections.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "FX hedging supply chain finance bond client view",
+     "client": "G003",
+     "doc_type": "CallReport",
+     "latest": true,
+     "k": 4
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"FX hedging supply chain finance bond client view\", \"filter_client\": \"Cobalt Semicon Group\", \"hits\": [{\"doc_id\": \"CR0014\", \"doc_type\": \"CallReport\", \"date\": \"2026-02-10\", \"title\": \"Call report - Cobalt Semicon Group - 2026-02-10\", \"group_id\": \"G003\", \"score\": 0.027, \"snippet\": \"Attendees: Grace Gupta (Finance Director, United Kingdom), Rina Mueller (Head of Procurement); Mei Chen for the bank. Client shared their sustainability targets for 2030. General relationship review; management changes in the finance team were discussed. Next steps: no action required.\"}, {\"doc_id\": \"CR0013\", \"doc_type\": \"CallReport\", \"date\": \"2026-01-14\", \"title\": \"Call report - Cobalt Semicon Group - 2026-01-14\", \"group_id\": \"G003\", \"score\": 0.008, \"snippet\": \"Attendees: Leila Santos (Group Treasurer), Grace Gupta (Finance Director, United Kingdom); Fatima Al-Sayed for the bank. Reviewed service levels on payments; no major issues raised. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0012\", \"doc_type\": \"CallReport\", \"date\": \"2025-11-21\", \"title\": \"Call report - Cobalt Semicon Group - 2025-11-21\", \"group_id\": \"G003\", \"score\": 0.021, \"snippet\": \"Attendees: Grace Gupta (Finance Director, United Kingdom), Maya Nakamura (CEO); Fatima Al-Sayed for the bank. Client shared their sustainability targets for 2030. Reviewed service levels on payments; no major issues raised. Next steps: send market update.\"}, {\"doc_id\": \"CR0011\", \"doc_type\": \"CallReport\", \"date\": \"2025-11-16\", \"title\": \"Call report - Cobalt Semicon Group - 2025-11-16\", \"group_id\": \"G003\", \"score\": 0.0, \"snippet\": \"Attendees: Sophie Ong (Group CFO); Fatima Al-Sayed for the bank. Reviewed service levels on payments; no major issues raised. Walked through our latest digital banking features. Next steps: circulate proposal.\"}]}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** For Cobalt Semicon Group [G003], pitch (1) FX Forwards & Hedging, (2) Supply Chain Finance and (3) Cash Management for the new US distribution hub.\n\n**1. FX_HEDGE - FX Forwards & Hedging (Markets)**\n- Payments: the group pays third parties USD 46.9m/yr in CNY, USD 38.2m/yr in AUD and USD 35.7m/yr in INR. Its functional currency is SGD and it holds no FX hedging product with us.\n- Pipeline: [OP004], stage Qualified.\n- Event: the US entry [EV044] on 2026-11-09 adds new USD exposure against SGD.\n- Peers: 15 of 30 client groups hold FX hedging. This is the top score (0.481).\n\n**2. SCF - Supply Chain Finance (TB)**\n- Payments: 7 suppliers each receive at least USD 10m/yr, USD 206m in total. The largest are Helixon Components [X003] (USD 46.9m), Polarion Mining Equipment (USD 38.2m) and Ember Coal Trading (USD 35.7m).\n- There is no SCF programme in place.\n\n**3. CASH_MGMT - Cash Management & Operating Accounts (TB), for the US**\n- Event: [EV044] is the announced entry into the United States with a new distribution hub (USD 200m). The playbook flags that we have no operating account in the US.\n- Trade Finance (TRADE_FIN) is a natural add-on. The playbook flags Electronics as a trade-intensive industry entering a new market, and 16 of 30 peers hold it.\n\n**Other findings**\n- DCM: [OP005] is already at stage Mandated, so it needs execution rather than a new pitch.\n- **Suppressed: TERM_LOAN.** It is blocked by the credit gate because leverage is 4.2x, at or above the 3.5x threshold, so no new leverage products.\n- Recent call reports ([CR0014], [CR0013], [CR0012], [CR0011]) show no explicit product intents and no declines.\n\n**Suggested next step:** Contact Group Treasurer Leila Santos with a combined FX hedging programme ([OP004]) and US account-opening proposal. Follow with an SCF proposal covering the top suppliers.\n\nRECOMMENDED: FX_HEDGE, SCF, CASH_MGMT",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:55:49",
+ "finished": "2026-11-30T09:56:11",
+ "parsed": [
+  "FX_HEDGE",
+  "SCF",
+  "CASH_MGMT"
+ ],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 3,
+  "fn": 1,
+  "hits": 0,
+  "truth": [
+   "TRADE_FIN"
+  ],
+  "declined_pushed": 0
+ }
+}

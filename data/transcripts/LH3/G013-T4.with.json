@@ -1,0 +1,74 @@
+{
+ "case": "LH3:G013-T4",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Who has the strongest relationship with the CFO of Meridale Telecom?\n\nFinish with one line: ITEMS: <banker name>  (ITEMS: NONE if unknown)\n\n[Router hint] route=RELATIONSHIP technology=\"Graph (multi-hop)\"; linked entities=[{\"id\": \"G013\", \"name\": \"Meridale Telecom Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will pull the contacts and banker touchpoints at Meridale Telecom Group to find the CFO.",
+   "tool_use": {
+    "name": "relationship_coverage",
+    "input": {
+     "client": "G013",
+     "days": 183
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "relationship_coverage",
+   "content": "{\"client\": \"Meridale Telecom Group\", \"group_id\": \"G013\", \"as_of\": \"2026-11-15\", \"contacts\": [{\"contact_id\": \"C0068\", \"name\": \"Leila Tran\", \"title\": \"Group CFO\", \"entity\": \"PT Meridale Telecom Indonesia\", \"touchpoints\": 8, \"last_touchpoint\": \"2026-10-20\", \"bankers\": [[\"Emily Zhou\", 5, \"2026-10-20\"], [\"Mei Chen\", 2, \"2026-08-03\"], [\"Kevin Tan\", 1, \"2024-12-20\"]], \"prior_employers\": [\"Beaconhill Insurance Services Holdings Limited\"], \"board_seats\": [\"Tessellate Robotics\"]}, {\"contact_id\": \"C0069\", \"name\": \"Elena Santos\", \"title\": \"Group Treasurer\", \"entity\": \"PT Meridale Telecom Indonesia\", \"touchpoints\": 3, \"last_touchpoint\": \"2026-05-31\", \"bankers\": [[\"Kevin Tan\", 2, \"2025-08-12\"], [\"Arun Pillai\", 1, \"2026-05-31\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0070\", \"name\": \"Tom Tran\", \"title\": \"CEO\", \"entity\": \"PT Meridale Telecom Indonesia\", \"touchpoints\": 4, \"last_touchpoint\": \"2025-12-13\", \"bankers\": [[\"Mei Chen\", 1, \"2025-12-13\"], [\"Emily Zhou\", 1, \"2025-09-02\"], [\"Kevin Tan\", 1, \"2025-08-11\"], [\"Arun Pillai\", 1, \"2024-10-14\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0071\", \"name\": \"Marcus Chen\", \"title\": \"Head of Procurement\", \"entity\": \"PT Meridale Telecom Indonesia\", \"touchpoints\": 2, \"last_touchpoint\": \"2025-07-25\", \"bankers\": [[\"Arun Pillai\", 1, \"2025-07-25\"], [\"Emily Zhou\", 1, \"2025-04-03\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0072\", \"name\": \"Hannah Wong\", \"title\": \"Finance Director, Hong Kong\", \"entity\": \"Meridale Telecom (Hong Kong) Limited\", \"touchpoints\": 7, \"last_touchpoint\": \"2026-09-05\", \"bankers\": [[\"Mei Chen\", 6, \"2026-09-05\"], [\"Emily Zhou\", 1, \"2025-08-17\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0073\", \"name\": \"Isabel Mueller\", \"title\": \"Finance Director, Australia\", \"entity\": \"Meridale Telecom Pty Ltd\", \"touchpoints\": 3, \"last_touchpoint\": \"2025-05-10\", \"bankers\": [[\"Mei Chen\", 2, \"2025-05-10\"], [\"Kevin Tan\", 1, \"2025-01-24\"]], \"prior_employers\": [], \"board_seats\": []}], \"not_met_in_window\": [{\"contact_id\": \"C0070\", \"name\": \"Tom Tran\", \"title\": \"CEO\", \"entity\": \"PT Meridale Telecom Indonesia\", \"last_touchpoint\": \"2025-12-13\", \"last_banker\": \"Mei Chen\"}, {\"contact_id\": \"C0071\", \"name\": \"Marcus Chen\", \"title\": \"Head of Procurement\", \"entity\": \"PT Meridale Telecom Indonesia\", \"last_touchpoint\": \"2025-07-25\", \"last_banker\": \"Arun Pillai\"}, {\"contact_id\": \"C0073\", \"name\": \"Isabel Mueller\", \"title\": \"Finance Director, Australia\", \"entity\": \"Meridale Telecom Pty Ltd\", \"last_touchpoint\": \"2025-05-10\", \"last_banker\": \"Mei Chen\"}], \"entities_by_product\": {\"ACQ_FIN\": [{\"entity\": \"Meridale Telecom Inc.\", \"country\": \"US\", \"since\": \"2025-10-13\", \"coverage_banker\": \"Mei Chen\"}], \"CASH_MGMT\": [{\"entity\": \"PT Meridale Telecom Indonesia\", \"country\": \"ID\", \"since\": \"2019-04-27\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Meridale Telecom (Hong Kong) Limited\", \"country\": \"HK\", \"since\": \"2021-09-22\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Meridale Telecom Pty Ltd\", \"country\": \"AU\", \"since\": \"2021-11-19\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Meridale Telecom Inc.\", \"country\": \"US\", \"since\": \"2020-03-14\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Meridale Telecom UK Limited\", \"country\": \"GB\", \"since\": \"2020-05-06\", \"coverage_banker\": \"Mei Chen\"}], \"DCM\": [{\"entity\": \"Meridale Telecom Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"since\": \"2024-06-19\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Meridale Telecom UK Limited\", \"country\": \"GB\", \"since\": \"2024-11-19\", \"coverage_banker\": \"Mei Chen\"}], \"LIQUIDITY\": [{\"entity\": \"PT Meridale Telecom Indonesia\", \"country\": \"ID\", \"since\": \"2022-05-01\", \"coverage_banker\": \"Mei Chen\"}], \"RCF\": [{\"entity\": \"PT Meridale Telecom Indonesia\", \"country\": \"ID\", \"since\": \"2021-11-07\", \"coverage_banker\": \"Mei Chen\"}], \"TERM_LOAN\": [{\"entity\": \"PT Meridale Telecom Indonesia\", \"country\": \"ID\", \"since\": \"2019-11-09\", \"coverage_banker\": \"Mei Chen\"}]}}",
+   "is_error": false,
+   "ms": 0.3
+  },
+  {
+   "role": "assistant",
+   "text": "**Emily Zhou has the strongest relationship with Leila Tran [C0068], Group CFO of Meridale Telecom Group [G013].**\n\n- Leila Tran [C0068], Group CFO at PT Meridale Telecom Indonesia, has 8 recorded touchpoints. The last was on 2026-10-20.\n- By banker:\n  - **Emily Zhou**: 5 touchpoints, most recent 2026-10-20\n  - Mei Chen: 2 touchpoints, last 2026-08-03\n  - Kevin Tan: 1 touchpoint, last 2024-12-20\n- Leila Tran also sits on the board of Tessellate Robotics and previously worked at Beaconhill Insurance Services Holdings Limited.\n\nSuggested next step: Route any CFO-level asks through Emily Zhou, with Mei Chen as secondary.\n\nITEMS: Emily Zhou",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:55:28",
+ "finished": "2026-11-30T09:55:37",
+ "parsed": [
+  "Emily Zhou"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Emily Zhou"
+  ]
+ }
+}

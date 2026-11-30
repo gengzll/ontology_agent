@@ -1,0 +1,86 @@
+{
+ "case": "LH2:EV032",
+ "lh": 2,
+ "arm": "without",
+ "driver": "claude-session",
+ "as_of": "2025-03-25",
+ "system": "You are Client Advisor, the bank's current GenAI assistant for frontline bankers in Corporate &\nInvestment Banking. You can search and read unstructured documents only: call reports, annual credit papers,\ndeal tombstones and news headlines. You have NO access to structured systems (payments, product holdings,\nCRM interaction logs, legal-entity ownership, wallet estimates, pipeline) and no client knowledge graph.\nAll data is synthetic demo data; today's date is 2025-03-25.\n\nRules:\n- Ground every statement in retrieved documents and cite document ids in square brackets, e.g. [CR0012].\n- If the documents do not contain the answer, say so plainly instead of guessing.\n- Be concise: a short answer first, then evidence bullets. Use Markdown.\n- Never use information dated after 2025-03-25.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "search_documents",
+  "get_document"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2025-03-25. News about our client Harbourline Retail Group: \"Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m\" [EV032]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE)."
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search for documents on Harbourline and this acquisition.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "acquisition Coralbay Resorts Indonesia financing",
+     "client": "Harbourline Retail Group",
+     "latest": true,
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"acquisition Coralbay Resorts Indonesia financing\", \"filter_client\": \"Harbourline Retail Group\", \"hits\": [{\"doc_id\": \"EV032\", \"doc_type\": \"News\", \"date\": \"2025-03-25\", \"title\": \"Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m\", \"group_id\": \"G008\", \"score\": 0.554, \"snippet\": \"Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m\"}], \"note\": \"only documents dated on or before 2025-03-25 are visible\"}",
+   "is_error": false,
+   "ms": 1.5
+  },
+  {
+   "role": "assistant",
+   "text": "I will broaden the search to any documents on this client.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Harbourline relationship treasury funding",
+     "client": "G008",
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Harbourline relationship treasury funding\", \"filter_client\": \"Harbourline Retail Group\", \"hits\": [{\"doc_id\": \"EV032\", \"doc_type\": \"News\", \"date\": \"2025-03-25\", \"title\": \"Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m\", \"group_id\": \"G008\", \"score\": 0.212, \"snippet\": \"Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m\"}], \"note\": \"only documents dated on or before 2025-03-25 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** The USD 1,200m acquisition of Coralbay Resorts (Indonesia) [EV032] points to **Acquisition Finance** and **FX hedging** of the cross-border consideration. The headline is the only document we hold on Harbourline, so everything else is unverified.\n\n**Evidence**\n- Harbourline Retail Group has agreed to acquire Coralbay Resorts (Indonesia) for USD 1,200m [EV032].\n- No call reports, credit papers or deal tombstones on Harbourline were found.\n\n**Recommended pitch**\n- **ACQ_FIN**: A USD 1.2bn purchase price will most likely need committed acquisition / bridge financing [EV031 is not relevant here; source: EV032].\n- **FX_HEDGE**: Buying an Indonesian business creates currency exposure on the consideration between signing and closing, and on future cash flows from the target [EV032].\n\n**Not recommended (no evidence):** M&A Advisory, because the deal is already agreed and the mandate is likely placed. Also DCM, TB and other Markets products, because nothing in the documents supports them yet. DCM could become relevant later to refinance a bridge.\n\n**Gaps:** We have no internal record of the client's existing banks, funding plan or treasury set-up. Confirm these with the coverage team.\n\nRECOMMENDED: ACQ_FIN, FX_HEDGE",
+   "final": true
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** The USD 1,200m acquisition of Coralbay Resorts (Indonesia) [EV032] points to **Acquisition Finance** and **FX hedging** of the cross-border consideration. The headline is the only document we hold on Harbourline, so everything else is unverified.\n\n**Evidence**\n- Harbourline Retail Group has agreed to acquire Coralbay Resorts (Indonesia) for USD 1,200m [EV032].\n- No call reports, credit papers or deal tombstones on Harbourline were found.\n\n**Recommended pitch**\n- **ACQ_FIN**: A USD 1.2bn purchase price will most likely need committed acquisition / bridge financing [EV032].\n- **FX_HEDGE**: Buying an Indonesian business creates currency exposure on the consideration between signing and closing, and on future cash flows from the target [EV032].\n\n**Not recommended (no evidence):** M&A Advisory, because the deal is already agreed and the mandate is likely placed. Also DCM, TB and other Markets products, because nothing in the documents supports them yet. DCM could become relevant later to refinance a bridge.\n\n**Gaps:** We have no internal record of the client's existing banks, funding plan or treasury set-up. Confirm these with the coverage team.\n\nRECOMMENDED: ACQ_FIN, FX_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:56:03",
+ "finished": "2026-11-30T09:56:22",
+ "parsed": [
+  "ACQ_FIN",
+  "FX_HEDGE"
+ ],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 2,
+  "fn": 2,
+  "truth": [
+   "CASH_MGMT",
+   "MNA"
+  ]
+ }
+}

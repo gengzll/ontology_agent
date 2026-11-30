@@ -114,6 +114,33 @@ class TestLighthouseCases(unittest.TestCase):
                          int(d3["summary"]["with"]["ALL"]["exact_match"].split("/")[0]))
 
 
+class TestTranscriptGuards(unittest.TestCase):
+    """The two agents must differ only in what they can reach."""
+
+    def test_arm_tool_restrictions_and_date_filter(self):
+        from ontology_agent.agent import transcripts as TR
+        spec = TR.cases()["LH2:EV007"]
+        with self.assertRaises(PermissionError):
+            TR.run_tool(spec, "without", "cross_sell_signals", {"client": "G013"})
+        with self.assertRaises(PermissionError):  # current-state tools would leak post-event facts
+            TR.run_tool(spec, "with", "get_product_holdings", {"client": "G013"})
+        res = TR.run_tool(spec, "without", "search_documents", {"query": "Meridale Telecom", "k": 10})
+        self.assertTrue(all(h["date"] <= spec["as_of"] for h in res["hits"]))
+
+    def test_without_arm_gets_no_ontology_extractions(self):
+        from ontology_agent.agent import transcripts as TR
+        spec = TR.cases()["LH1:G002"]
+        doc = TR.run_tool(spec, "without", "get_document", {"doc_id": "CR0010"})
+        self.assertNotIn("extracted_intents", doc)
+
+    def test_parse_final_line(self):
+        from ontology_agent.agent.transcripts import parse_final
+        self.assertEqual(parse_final("blah\n**RECOMMENDED:** fx_hedge, SCF", 1), ["FX_HEDGE", "SCF"])
+        self.assertEqual(parse_final("ITEMS: JV: A-B JV | SUPPLIER: X Ltd", 3), ["JV: A-B JV", "SUPPLIER: X Ltd"])
+        self.assertEqual(parse_final("ITEMS: NONE", 3), [])
+        self.assertIsNone(parse_final("no line", 2))
+
+
 class _FakeAnthropic(BaseHTTPRequestHandler):
     """Two-turn fake Messages API: first asks for a tool, then answers."""
     requests: list = []

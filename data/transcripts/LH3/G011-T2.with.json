@@ -1,0 +1,77 @@
+{
+ "case": "LH3:G011-T2",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "How are Kestrel Auto Components and Bluefin Seafood Trading connected?\n\nFinish with one line: ITEMS: <TYPE>: <via> | ...  listing only DIRECT connections, where TYPE is one of SUPPLIER (via = the client's paying legal entity), SHARED_DIRECTOR (via = person), FORMER_EMPLOYEE (via = person) or JV (via = joint-venture name). ITEMS: NONE if you cannot establish any.\n\n[Router hint] route=CONNECTION technology=\"Graph\"; linked entities=[{\"id\": \"G011\", \"name\": \"Kestrel Auto Components Group\", \"type\": \"ClientGroup\"}, {\"id\": \"X007\", \"name\": \"Bluefin Seafood Trading\", \"type\": \"ExternalCompany\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will look for explainable paths between Kestrel Auto Components and Bluefin Seafood Trading.",
+   "tool_use": {
+    "name": "find_connections",
+    "input": {
+     "a": "G011",
+     "b": "X007",
+     "max_hops": 3
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "find_connections",
+   "content": "{\"a\": \"Kestrel Auto Components Group\", \"b\": \"Bluefin Seafood Trading\", \"connections\": [{\"kind\": \"SUPPLIER\", \"via\": \"Kestrel Auto Components KK\", \"hops\": 1, \"explanation\": \"Kestrel Auto Components KK -[PAYS]->(USD 7.7m/yr USD supplier) Bluefin Seafood Trading\", \"nodes\": [\"E0073\", \"X007\"]}, {\"kind\": \"FORMER_EMPLOYEE\", \"via\": \"Nguyen Sato\", \"hops\": 2, \"explanation\": \"PT Kestrel Auto Components Indonesia <-[WORKS_AT]- Nguyen Sato -[PREVIOUSLY_WORKED_AT]-> Bluefin Seafood Trading\", \"nodes\": [\"E0070\", \"C0061\", \"X007\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Monsoon Freight Lines\", \"hops\": 3, \"explanation\": \"Kestrel Auto Components (Shanghai) Co., Ltd -[PAYS]->(USD 40.1m/yr USD supplier) Monsoon Freight Lines <-[PAYS]-(USD 2.6m/yr INR supplier) Xenara Battery Tech (Shanghai) Co., Ltd -[PAYS]->(USD 49.3m/yr HKD supplier) Bluefin Seafood Trading\", \"nodes\": [\"E0068\", \"X002\", \"E0123\", \"X007\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Polarion Mining Equipment\", \"hops\": 3, \"explanation\": \"Kestrel Auto Components (Shanghai) Co., Ltd -[PAYS]->(USD 27.5m/yr USD supplier) Polarion Mining Equipment <-[PAYS]-(USD 57.0m/yr AED supplier) Yarrowfield Chemicals UK Limited -[PAYS]->(USD 23.1m/yr THB supplier) Bluefin Seafood Trading\", \"nodes\": [\"E0068\", \"X003\", \"E0126\", \"X007\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Harrowgate Steel Trading\", \"hops\": 3, \"explanation\": \"Kestrel Auto Components Asia Holdings (Singapore) Pte Ltd -[PAYS]->(USD 22.1m/yr USD supplier) Harrowgate Steel Trading <-[PAYS]-(USD 17.9m/yr USD supplier) Umberstone Mining Pty Ltd -[PAYS]->(USD 17.0m/yr USD supplier) Bluefin Seafood Trading\", \"nodes\": [\"E0069\", \"X021\", \"E0115\", \"X007\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Verdant Packaging Co\", \"hops\": 3, \"explanation\": \"PT Kestrel Auto Components Indonesia -[PAYS]->(USD 24.2m/yr USD supplier) Verdant Packaging Co <-[PAYS]-(USD 16.2m/yr VND supplier) Yarrowfield Chemicals UK Limited -[PAYS]->(USD 23.1m/yr THB supplier) Bluefin Seafood Trading\", \"nodes\": [\"E0070\", \"X005\", \"E0126\", \"X007\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Xenara Battery Tech UK Limited\", \"hops\": 3, \"explanation\": \"Kestrel Auto Components (Hong Kong) Limited <-[PAYS]-(USD 22.2m/yr USD supplier) Xenara Battery Tech UK Limited <-[PAYS]-(USD 2.8m/yr USD intercompany) Xenara Battery Tech (Shanghai) Co., Ltd -[PAYS]->(USD 49.3m/yr HKD supplier) Bluefin Seafood Trading\", \"nodes\": [\"E0071\", \"E0124\", \"E0123\", \"X007\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Saltmarsh Agro\", \"hops\": 3, \"explanation\": \"Kestrel Auto Components (Thailand) Co., Ltd -[PAYS]->(USD 21.6m/yr USD supplier) Saltmarsh Agro <-[PAYS]-(USD 21.6m/yr IDR supplier) Yarrowfield Chemicals UK Limited -[PAYS]->(USD 23.1m/yr THB supplier) Bluefin Seafood Trading\", \"nodes\": [\"E0072\", \"X010\", \"E0126\", \"X007\"]}]}",
+   "is_error": false,
+   "ms": 9.4
+  },
+  {
+   "role": "assistant",
+   "text": "**Kestrel Auto Components Group [G011] and Bluefin Seafood Trading [X007] have two direct connections: a supplier payment flow and a former employee. There are also several indirect, 3-hop payment-chain links.**\n\n**Direct**\n1. **SUPPLIER**: Kestrel Auto Components KK [E0073] -PAYS-> Bluefin Seafood Trading [X007] (USD 7.7m/yr, USD supplier payments)\n2. **FORMER_EMPLOYEE**: PT Kestrel Auto Components Indonesia [E0070] <-WORKS_AT- Nguyen Sato [C0061] -PREVIOUSLY_WORKED_AT-> Bluefin Seafood Trading [X007]\n\n**Indirect (3 hops, shared counterparties in payment flows)**\n- Kestrel Auto Components (Shanghai) Co., Ltd [E0068] -PAYS-> Monsoon Freight Lines [X002] <-PAYS- Xenara Battery Tech (Shanghai) Co., Ltd [E0123] -PAYS-> Bluefin [X007]\n- [E0068] -PAYS-> Polarion Mining Equipment [X003] <-PAYS- Yarrowfield Chemicals UK Limited [E0126] -PAYS-> Bluefin [X007]\n- Kestrel Asia Holdings (Singapore) [E0069] -PAYS-> Harrowgate Steel Trading [X021] <-PAYS- Umberstone Mining Pty Ltd [E0115] -PAYS-> Bluefin [X007]\n- PT Kestrel Indonesia [E0070] -PAYS-> Verdant Packaging Co [X005] <-PAYS- [E0126] -PAYS-> Bluefin [X007]\n- Kestrel (Hong Kong) [E0071] <-PAYS- Xenara Battery Tech UK Limited [E0124] <-PAYS- [E0123] -PAYS-> Bluefin [X007]\n- Kestrel (Thailand) [E0072] -PAYS-> Saltmarsh Agro [X010] <-PAYS- [E0126] -PAYS-> Bluefin [X007]\n\nSuggested next step: look at supplier finance (SCF) or payments solutions for the Kestrel KK to Bluefin flow, and use Nguyen Sato as a warm introduction.\n\nITEMS: SUPPLIER: Kestrel Auto Components KK | FORMER_EMPLOYEE: Nguyen Sato",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:56:35",
+ "finished": "2026-11-30T09:56:49",
+ "parsed": [
+  "SUPPLIER: Kestrel Auto Components KK",
+  "FORMER_EMPLOYEE: Nguyen Sato"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "FORMER_EMPLOYEE: Nguyen Sato",
+   "SUPPLIER: Kestrel Auto Components KK"
+  ]
+ }
+}

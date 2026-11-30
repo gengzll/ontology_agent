@@ -1,0 +1,94 @@
+{
+ "case": "LH1:G020",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Tidewell Shipping Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G020\", \"name\": \"Tidewell Shipping Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the graph cross-sell signals for this client.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G020",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Tidewell Shipping Group\", \"group_id\": \"G020\", \"next_best_actions\": [{\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"score\": 0.383, \"signals\": [\"PEER_ADOPTION\", \"UNHEDGED_FX_FLOWS\"], \"sources\": [\"payments\", \"peers\"], \"in_pipeline\": false, \"node_ids\": [\"E0114\", \"X004\", \"X018\"], \"evidence\": [\"USD 29.7m/yr of third-party payments in EUR (functional ccy USD)\", \"USD 20.8m/yr of third-party payments in AED (functional ccy USD)\", \"USD 4.5m/yr of third-party payments in JPY (functional ccy USD)\", \"No FX hedging product held with us\", \"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"product_code\": \"VIRTUAL_ACCT\", \"product\": \"Virtual Accounts\", \"family\": \"TB\", \"score\": 0.16, \"signals\": [\"PIPELINE\"], \"sources\": [\"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"OP019\"], \"evidence\": [\"Open pipeline OP019 at stage Mandated\"]}, {\"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"score\": 0.05, \"signals\": [\"PEER_ADOPTION\"], \"sources\": [\"peers\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"21 of 30 client groups hold Term Loan / Project Finance\"]}, {\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"score\": 0.05, \"signals\": [\"PEER_ADOPTION\"], \"sources\": [\"peers\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"all_signals\": [{\"signal\": \"UNHEDGED_FX_FLOWS\", \"product\": \"FX_HEDGE\", \"strength\": 1, \"node_ids\": [\"E0114\", \"X004\", \"X018\"], \"evidence\": [\"USD 29.7m/yr of third-party payments in EUR (functional ccy USD)\", \"USD 20.8m/yr of third-party payments in AED (functional ccy USD)\", \"USD 4.5m/yr of third-party payments in JPY (functional ccy USD)\", \"No FX hedging product held with us\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"IRS_HEDGE\", \"strength\": 1.0, \"doc_id\": \"CR0103\", \"evidence\": [\"Call report CR0103 (2026-09-15): \\\"With rates uncertain, the CFO is keen to fix the interest rate on floating-rate debt.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"IRS_HEDGE\", \"strength\": 1.0, \"doc_id\": \"CR0104\", \"evidence\": [\"Call report CR0104 (2026-09-20): \\\"With rates uncertain, the CFO is keen to fix the interest rate on floating-rate debt.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"IRS_HEDGE\", \"strength\": 1.0, \"doc_id\": \"CR0105\", \"evidence\": [\"Call report CR0105 (2026-09-22): \\\"With rates uncertain, the CFO is keen to fix the interest rate on floating-rate debt.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"IRS_HEDGE\", \"strength\": 1.0, \"doc_id\": \"CR0106\", \"evidence\": [\"Call report CR0106 (2026-10-27): \\\"With rates uncertain, the CFO is keen to fix the interest rate on floating-rate debt.\\\"\"]}, {\"signal\": \"DECLINED_INTENT\", \"product\": \"DCM\", \"strength\": -1.0, \"doc_id\": \"CR0106\", \"evidence\": [\"Call report CR0106 (2026-10-27): \\\"CFO confirmed there is no plan to issue bonds; the group is deleveraging.\\\"\"]}, {\"signal\": \"PIPELINE\", \"product\": \"VIRTUAL_ACCT\", \"strength\": 0.8, \"opp_id\": \"OP019\", \"evidence\": [\"Open pipeline OP019 at stage Mandated\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TERM_LOAN\", \"strength\": 0.5, \"evidence\": [\"21 of 30 client groups hold Term Loan / Project Finance\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"FX_HEDGE\", \"strength\": 0.5, \"evidence\": [\"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TRADE_FIN\", \"strength\": 0.5, \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"suppressed_by_client_statement\": [{\"signal\": \"DECLINED_INTENT\", \"product\": \"DCM\", \"strength\": -1.0, \"doc_id\": \"CR0106\", \"evidence\": [\"Call report CR0106 (2026-10-27): \\\"CFO confirmed there is no plan to issue bonds; the group is deleveraging.\\\"\"]}], \"recent_events\": [{\"event_id\": \"EV038\", \"group_id\": \"G020\", \"date\": \"2026-02-11\", \"event_type\": \"MARKET_EXPANSION\", \"headline\": \"Tidewell Shipping Group announces entry into China with new distribution hub\", \"country\": \"CN\", \"amount_usd\": 50000000.0, \"counterparty\": []}, {\"event_id\": \"EV008\", \"group_id\": \"G020\", \"date\": \"2025-01-04\", \"event_type\": \"BOND_MATURITY\", \"headline\": \"Tidewell Shipping Group's USD 500m notes fall due in 2026; refinancing under review\", \"country\": \"HK\", \"amount_usd\": 500000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Tidewell Shipping Holdings Limited (HK)\", \"Tidewell Shipping (Shanghai) Co., Ltd (CN)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 10235106.0, \"share\": 0.254}, \"TB\": {\"wallet_usd\": 8932840.0, \"share\": 0.112}, \"Markets\": {\"wallet_usd\": 9355595.0, \"share\": 0.297}}}",
+   "is_error": false,
+   "ms": 1.5
+  },
+  {
+   "role": "assistant",
+   "text": "The repeated IRS intent is not ranked, so let me check current holdings.",
+   "tool_use": {
+    "name": "get_product_holdings",
+    "input": {
+     "client": "G020"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_product_holdings",
+   "content": "{\"client\": \"Tidewell Shipping Group\", \"group_id\": \"G020\", \"holdings\": [{\"entity_id\": \"E0113\", \"entity\": \"Tidewell Shipping Holdings Limited\", \"country\": \"HK\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2019-01-17\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0113\", \"entity\": \"Tidewell Shipping Holdings Limited\", \"country\": \"HK\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2019-04-14\", \"limit_usd\": 150000000.0}, {\"entity_id\": \"E0113\", \"entity\": \"Tidewell Shipping Holdings Limited\", \"country\": \"HK\", \"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"since\": \"2025-03-12\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0114\", \"entity\": \"Tidewell Shipping (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2023-09-26\", \"limit_usd\": 0.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Revolving Credit Facility\"], \"TB\": [\"Cash Management & Operating Accounts\"], \"Markets\": [\"Interest Rate Swaps\"]}}",
+   "is_error": false,
+   "ms": 129.5
+  },
+  {
+   "role": "assistant",
+   "text": "**Top 3 to pitch now for Tidewell Shipping Group [G020]:** FX Forwards & Hedging, Virtual Accounts, Trade Finance.\n\n1. **FX_HEDGE - FX Forwards & Hedging (Markets)** - score 0.383, not in pipeline\n   - Source: payments. The group's functional currency is USD, but it makes third-party payments of USD 29.7m/yr in EUR, USD 20.8m/yr in AED and USD 4.5m/yr in JPY [E0114, X004, X018]. It holds no FX hedging product with us.\n   - Source: peers. 15 of 30 client groups hold this product.\n2. **VIRTUAL_ACCT - Virtual Accounts (TB)** - score 0.16\n   - Source: pipeline. Opportunity [OP019] is already at the Mandated stage, so the task is to close and implement it.\n   - Our share of the TB wallet (USD 8.9m) is 11.2%, the lowest of the three families.\n3. **TRADE_FIN - Trade Finance (LC / Guarantees) (TB)** - score 0.05, not in pipeline\n   - Source: peers. 16 of 30 client groups hold this product. This is weak support, so treat it as exploratory.\n   - I chose it over TERM_LOAN (also peer-only) because the CFO says the group is deleveraging [CR0106].\n\n**Suppressed or excluded:**\n- **DCM is suppressed.** In [CR0106] (2026-10-27) the CFO confirmed there is no plan to issue bonds and the group is deleveraging.\n- **IRS_HEDGE is not a new product.** The CFO is keen to fix rates on floating-rate debt ([CR0103], [CR0104], [CR0105], [CR0106]), but the group already holds IRS at [E0113] (since 2025-03-12). Handle this as an upsell or extension of the existing hedge.\n\n**Context:**\n- [EV038] (2026-02-11): entry into China with a new distribution hub.\n- [EV008]: USD 500m of notes fall due in 2026.\n\n**Suggested next step:** Present an FX hedging programme for the EUR and AED outflows, and at the same meeting extend the existing IRS hedge to cover the floating-rate debt the CFO raised.\n\nRECOMMENDED: FX_HEDGE, VIRTUAL_ACCT, TRADE_FIN",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:57:01",
+ "finished": "2026-11-30T09:57:17",
+ "parsed": [
+  "FX_HEDGE",
+  "VIRTUAL_ACCT",
+  "TRADE_FIN"
+ ],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 3,
+  "fn": 1,
+  "hits": 0,
+  "truth": [
+   "CUSTODY"
+  ],
+  "declined_pushed": 0
+ }
+}

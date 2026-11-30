@@ -1,0 +1,95 @@
+{
+ "case": "LH1:G014",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Nimbusline Cloud Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G014\", \"name\": \"Nimbusline Cloud Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the graph cross-sell signals for Nimbusline Cloud Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G014",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Nimbusline Cloud Group\", \"group_id\": \"G014\", \"next_best_actions\": [{\"product_code\": \"COMMODITY_HEDGE\", \"product\": \"Commodity Hedging\", \"family\": \"Markets\", \"score\": 0.4, \"signals\": [\"CALL_REPORT_INTENT\"], \"sources\": [\"call reports\"], \"in_pipeline\": false, \"node_ids\": [\"CR0073\"], \"evidence\": [\"Call report CR0073 (2026-10-14): \\\"They are worried about input price volatility and want to hedge commodity exposure.\\\"\"]}, {\"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"score\": 0.3, \"signals\": [\"MULTI_COUNTRY_NO_POOLING\"], \"sources\": [\"holdings+ownership\"], \"in_pipeline\": false, \"node_ids\": [\"E0088\", \"E0089\", \"E0091\", \"E0092\", \"E0094\", \"E0095\"], \"evidence\": [\"Operating accounts with us in 6 countries: AE, AU, GB, HK, SG, US\", \"No cash pooling / liquidity structure\"]}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"score\": 0.16, \"signals\": [\"WALLET_GAP\"], \"sources\": [\"wallet\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"Markets wallet USD 7.0m with only 8% share of wallet\"]}], \"all_signals\": [{\"signal\": \"MULTI_COUNTRY_NO_POOLING\", \"product\": \"LIQUIDITY\", \"node_ids\": [\"E0088\", \"E0089\", \"E0091\", \"E0092\", \"E0094\", \"E0095\"], \"strength\": 1, \"evidence\": [\"Operating accounts with us in 6 countries: AE, AU, GB, HK, SG, US\", \"No cash pooling / liquidity structure\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"IRS_HEDGE\", \"strength\": 0.8, \"evidence\": [\"Markets wallet USD 7.0m with only 8% share of wallet\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"COMMODITY_HEDGE\", \"strength\": 1.0, \"doc_id\": \"CR0073\", \"evidence\": [\"Call report CR0073 (2026-10-14): \\\"They are worried about input price volatility and want to hedge commodity exposure.\\\"\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TERM_LOAN\", \"strength\": 0.5, \"evidence\": [\"21 of 30 client groups hold Term Loan / Project Finance\"]}], \"suppressed_by_client_statement\": [{\"signal\": \"CREDIT_GATE\", \"product\": \"TERM_LOAN\", \"strength\": -1, \"evidence\": [\"leverage 3.6x >= 3.5x - no new leverage products\"]}], \"recent_events\": [{\"event_id\": \"EV020\", \"group_id\": \"G014\", \"date\": \"2025-10-27\", \"event_type\": \"MARKET_EXPANSION\", \"headline\": \"Nimbusline Cloud Group announces entry into Thailand with new distribution hub\", \"country\": \"TH\", \"amount_usd\": 100000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Nimbusline Cloud Holdings Limited (SG)\", \"Nimbusline Cloud Asia Holdings (Hong Kong) Limited (HK)\", \"Nimbusline Cloud de Mexico SA de CV (MX)\", \"Nimbusline Cloud UK Limited (GB)\", \"Nimbusline Cloud Inc. (US)\", \"Nimbusline Cloud GmbH (DE)\", \"Nimbusline Cloud FZE (AE)\", \"Nimbusline Cloud Pty Ltd (AU)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 16137476.0, \"share\": 0.106}, \"TB\": {\"wallet_usd\": 11155748.0, \"share\": 0.238}, \"Markets\": {\"wallet_usd\": 6965396.0, \"share\": 0.079}}}",
+   "is_error": false,
+   "ms": 4.8
+  },
+  {
+   "role": "assistant",
+   "text": "Let me read call report CR0073 to confirm the commodity hedging intent.",
+   "tool_use": {
+    "name": "get_document",
+    "input": {
+     "doc_id": "CR0073"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_document",
+   "content": "{\"doc_id\": \"CR0073\", \"type\": \"CallReport\", \"title\": \"Call report - Nimbusline Cloud Group - 2026-10-14\", \"date\": \"2026-10-14\", \"text\": \"Attendees: Ananya Martin (Group CFO); Emily Zhou for the bank. Client appreciated the recent market update session. Discussed H1 trading performance; revenue broadly in line with budget. They are worried about input price volatility and want to hedge commodity exposure. Next steps: set up follow-up with product specialists.\", \"about\": \"Nimbusline Cloud Group\", \"author\": \"Emily Zhou\", \"attendees\": [\"Ananya Martin\"], \"extracted_intents\": [{\"intent\": \"Commodity risk\", \"polarity\": \"positive\", \"sentence\": \"They are worried about input price volatility and want to hedge commodity exposure.\", \"date\": \"2026-10-14\"}], \"extractive_summary\": [\"They are worried about input price volatility and want to hedge commodity exposure.\", \"Next steps: set up follow-up with product specialists.\"]}",
+   "is_error": false,
+   "ms": 0.4
+  },
+  {
+   "role": "assistant",
+   "text": "**Top 3 to pitch now for Nimbusline Cloud Group [G014]:** Commodity Hedging, Liquidity Management / Cash Pooling, Interest Rate Swaps.\n\n1. **COMMODITY_HEDGE - Commodity Hedging (Markets)** - score 0.40, not in pipeline\n   - Source: call reports. In [CR0073] (2026-10-14) the Group CFO Ananya Martin said: \"They are worried about input price volatility and want to hedge commodity exposure.\" The next step was a follow-up with product specialists.\n2. **LIQUIDITY - Liquidity Management / Cash Pooling (TB)** - score 0.30, not in pipeline\n   - Source: holdings + ownership. The group has operating accounts with us in 6 countries (AE, AU, GB, HK, SG, US) [E0088, E0089, E0091, E0092, E0094, E0095], but no cash pooling or liquidity structure.\n3. **IRS_HEDGE - Interest Rate Swaps (Markets)** - score 0.16, not in pipeline\n   - Source: wallet. The 2025 Markets wallet is about USD 7.0m and our share of it is only 7.9%, the lowest of the three families (GB 10.6%, TB 23.8%).\n\n**Suppressed:** TERM_LOAN. Peer adoption is high (21 of 30 groups hold it), but the credit gate blocks it: leverage is 3.6x, at or above the 3.5x limit, so no new leverage products.\n\n**Context:** event [EV020] (2025-10-27) is the market expansion into Thailand with a new distribution hub (USD 100m).\n\n**Suggested next step:** Have Emily Zhou set up the commodity-hedging specialist follow-up agreed in [CR0073], and add a cash-pooling proposal to the same meeting.\n\nRECOMMENDED: COMMODITY_HEDGE, LIQUIDITY, IRS_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:54:42",
+ "finished": "2026-11-30T09:55:03",
+ "parsed": [
+  "COMMODITY_HEDGE",
+  "LIQUIDITY",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 1,
+  "fn": 0,
+  "hits": 2,
+  "truth": [
+   "COMMODITY_HEDGE",
+   "LIQUIDITY"
+  ],
+  "declined_pushed": 0
+ }
+}

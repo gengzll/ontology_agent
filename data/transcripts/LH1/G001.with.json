@@ -1,0 +1,133 @@
+{
+ "case": "LH1:G001",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Aurora Logistics Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G001\", \"name\": \"Aurora Logistics Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the graph cross-sell signals for Aurora Logistics Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G001",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Aurora Logistics Group\", \"group_id\": \"G001\", \"next_best_actions\": [{\"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"score\": 0.412, \"signals\": [\"MULTI_COUNTRY_NO_POOLING\", \"PIPELINE\"], \"sources\": [\"holdings+ownership\", \"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"E0001\", \"E0002\", \"E0004\", \"E0007\", \"OP001\"], \"evidence\": [\"Operating accounts with us in 4 countries: AU, HK, SG, VN\", \"No cash pooling / liquidity structure\", \"Open pipeline OP001 at stage Identified\"]}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"score\": 0.09, \"signals\": [\"FLOATING_DEBT_UNHEDGED\"], \"sources\": [\"holdings\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}, {\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"score\": 0.05, \"signals\": [\"PEER_ADOPTION\"], \"sources\": [\"peers\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"all_signals\": [{\"signal\": \"MULTI_COUNTRY_NO_POOLING\", \"product\": \"LIQUIDITY\", \"node_ids\": [\"E0001\", \"E0002\", \"E0004\", \"E0007\"], \"strength\": 1, \"evidence\": [\"Operating accounts with us in 4 countries: AU, HK, SG, VN\", \"No cash pooling / liquidity structure\"]}, {\"signal\": \"SUBSIDIARY_BANKS_ELSEWHERE\", \"product\": \"CASH_MGMT\", \"strength\": 1.0, \"target_entity\": \"E0005\", \"node_ids\": [\"E0001\", \"E0005\"], \"evidence\": [\"Aurora Logistics Holdings Limited funds Aurora Logistics UK Limited (USD 11.2m/yr) into an account at another bank\", \"Aurora Logistics UK Limited has no operating account with us\"]}, {\"signal\": \"FLOATING_DEBT_UNHEDGED\", \"product\": \"IRS_HEDGE\", \"strength\": 0.6, \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}, {\"signal\": \"PIPELINE\", \"product\": \"LIQUIDITY\", \"strength\": 0.8, \"opp_id\": \"OP001\", \"evidence\": [\"Open pipeline OP001 at stage Identified\"]}, {\"signal\": \"PIPELINE\", \"product\": \"CASH_MGMT\", \"strength\": 0.8, \"opp_id\": \"OP002\", \"evidence\": [\"Open pipeline OP002 at stage Mandated\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TRADE_FIN\", \"strength\": 0.5, \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"suppressed_by_client_statement\": [], \"recent_events\": [{\"event_id\": \"EV043\", \"group_id\": \"G001\", \"date\": \"2026-09-25\", \"event_type\": \"ACQUISITION\", \"headline\": \"Aurora Logistics Group agrees to acquire Coralbay Resorts (Indonesia) for USD 150m\", \"country\": \"ID\", \"amount_usd\": 150000000.0, \"counterparty\": [\"Coralbay Resorts\"]}, {\"event_id\": \"EV031\", \"group_id\": \"G001\", \"date\": \"2025-11-20\", \"event_type\": \"ACQUISITION\", \"headline\": \"Aurora Logistics Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 1,200m\", \"country\": \"VN\", \"amount_usd\": 1200000000.0, \"counterparty\": [\"Pacific Rim Cold Chain\"]}, {\"event_id\": \"EV001\", \"group_id\": \"G001\", \"date\": \"2024-03-12\", \"event_type\": \"ACQUISITION\", \"headline\": \"Aurora Logistics Group agrees to acquire Corvid Analytics (United Kingdom) for USD 1,200m\", \"country\": \"GB\", \"amount_usd\": 1200000000.0, \"counterparty\": [\"Corvid Analytics\"]}], \"subsidiaries\": [\"Aurora Logistics Holdings Limited (SG)\", \"Aurora Logistics Asia Holdings (Hong Kong) Limited (HK)\", \"Aurora Logistics (Shanghai) Co., Ltd (CN)\", \"Aurora Logistics Vietnam Co., Ltd (VN)\", \"Aurora Logistics UK Limited (GB)\", \"Aurora Logistics (Thailand) Co., Ltd (TH)\", \"Aurora Logistics Pty Ltd (AU)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 9552960.0, \"share\": 0.082}, \"TB\": {\"wallet_usd\": 9634119.0, \"share\": 0.223}, \"Markets\": {\"wallet_usd\": 6134443.0, \"share\": 0.212}}}",
+   "is_error": false,
+   "ms": 13.7
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check current holdings per legal entity to validate these signals.",
+   "tool_use": {
+    "name": "get_product_holdings",
+    "input": {
+     "client": "G001"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_product_holdings",
+   "content": "{\"client\": \"Aurora Logistics Group\", \"group_id\": \"G001\", \"holdings\": [{\"entity_id\": \"E0001\", \"entity\": \"Aurora Logistics Holdings Limited\", \"country\": \"SG\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2020-12-12\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0001\", \"entity\": \"Aurora Logistics Holdings Limited\", \"country\": \"SG\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2021-04-10\", \"limit_usd\": 100000000.0}, {\"entity_id\": \"E0001\", \"entity\": \"Aurora Logistics Holdings Limited\", \"country\": \"SG\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"since\": \"2020-02-14\", \"limit_usd\": 50000000.0}, {\"entity_id\": \"E0001\", \"entity\": \"Aurora Logistics Holdings Limited\", \"country\": \"SG\", \"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"since\": \"2021-09-01\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0002\", \"entity\": \"Aurora Logistics Asia Holdings (Hong Kong) Limited\", \"country\": \"HK\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2021-02-07\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0004\", \"entity\": \"Aurora Logistics Vietnam Co., Ltd\", \"country\": \"VN\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2021-02-05\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0004\", \"entity\": \"Aurora Logistics Vietnam Co., Ltd\", \"country\": \"VN\", \"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"since\": \"2025-12-26\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0005\", \"entity\": \"Aurora Logistics UK Limited\", \"country\": \"GB\", \"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"since\": \"2024-06-24\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0007\", \"entity\": \"Aurora Logistics Pty Ltd\", \"country\": \"AU\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2023-04-11\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0007\", \"entity\": \"Aurora Logistics Pty Ltd\", \"country\": \"AU\", \"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"family\": \"GB\", \"since\": \"2025-02-13\", \"limit_usd\": 500000000.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Debt Capital Markets (Bonds)\", \"Revolving Credit Facility\", \"Term Loan / Project Finance\"], \"TB\": [\"Cash Management & Operating Accounts\"], \"Markets\": [\"FX Forwards & Hedging\"]}}",
+   "is_error": false,
+   "ms": 151.0
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check the latest call reports for client intents or objections.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "treasury needs cash pooling hedging UK account",
+     "client": "G001",
+     "doc_type": "CallReport",
+     "latest": true,
+     "k": 3
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"treasury needs cash pooling hedging UK account\", \"filter_client\": \"Aurora Logistics Group\", \"hits\": [{\"doc_id\": \"CR0005\", \"doc_type\": \"CallReport\", \"date\": \"2026-07-04\", \"title\": \"Call report - Aurora Logistics Group - 2026-07-04\", \"group_id\": \"G001\", \"score\": 0.0, \"snippet\": \"Attendees: Isabel Nakamura (CEO); Sarah Lim for the bank. Client appreciated the recent market update session. Reviewed service levels on payments; no major issues raised. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0004\", \"doc_type\": \"CallReport\", \"date\": \"2026-02-27\", \"title\": \"Call report - Aurora Logistics Group - 2026-02-27\", \"group_id\": \"G001\", \"score\": 0.0, \"snippet\": \"Attendees: Yuki Silva (Finance Director, Vietnam), Siti Khan (Finance Director, China); Sarah Lim for the bank. Client appreciated the recent market update session. Client shared their sustainability targets for 2030. Next steps: send market update.\"}, {\"doc_id\": \"CR0003\", \"doc_type\": \"CallReport\", \"date\": \"2026-01-15\", \"title\": \"Call report - Aurora Logistics Group - 2026-01-15\", \"group_id\": \"G001\", \"score\": 0.0, \"snippet\": \"Attendees: Isabel Brown (Group CFO); Fatima Al-Sayed for the bank. General relationship review; management changes in the finance team were discussed. Client appreciated the recent market update session. Discussed recent news: Aurora Logistics Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 1,200m. Next steps: set up follow-up with product specialists.\"}]}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check what the most recent acquisition event EV043 implies.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV043"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV043\", \"group_id\": \"G001\", \"date\": \"2026-09-25\", \"event_type\": \"ACQUISITION\", \"headline\": \"Aurora Logistics Group agrees to acquire Coralbay Resorts (Indonesia) for USD 150m\", \"country\": \"ID\", \"amount_usd\": 150000000.0, \"counterparty\": [\"Coralbay Resorts\"]}, \"recommended\": [{\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"rule\": \"Target currency differs from functional currency\", \"condition\": \"cross_currency\", \"evidence\": \"IDR exposure vs functional ccy SGD\"}, {\"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"rule\": \"No TB footprint in target country\", \"condition\": \"no_tb_presence_in_country\", \"evidence\": \"no operating account with us in Indonesia\"}], \"rejected_by_context\": [{\"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"family\": \"GB\", \"rule\": \"Buy-side advisory on the acquisition\", \"condition\": \"no_recent_mna_mandate\", \"evidence\": \"recent M&A mandate D0058\"}, {\"product_code\": \"ACQ_FIN\", \"product\": \"Acquisition Finance\", \"family\": \"GB\", \"rule\": \"Leverage headroom (<3.5x) to fund the deal\", \"condition\": \"leverage_headroom\", \"evidence\": \"leverage 4.9x vs 3.5x threshold (credit paper / financials)\"}], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** For Aurora Logistics Group [G001], pitch (1) Liquidity Management / Cash Pooling, (2) Cash Management for the entities and markets not yet banked with us, and (3) Interest Rate Swaps on the term loan.\n\n**1. LIQUIDITY - Liquidity Management / Cash Pooling (TB)**\n- Holdings + ownership: we provide operating accounts in 4 countries (AU, HK, SG, VN) via [E0001], [E0002], [E0004] and [E0007], but there is no cash pooling or liquidity structure.\n- Pipeline: open opportunity [OP001], stage Identified.\n- Top cross-sell score (0.412). TB wallet 2025 is USD 9.63m and our share is 22.3%.\n\n**2. CASH_MGMT - Cash Management & Operating Accounts (TB), extended to new entities and markets**\n- Payments: Aurora Logistics Holdings Limited [E0001] sends USD 11.2m/yr to Aurora Logistics UK Limited [E0005], which is paid into an account at another bank. [E0005] has no operating account with us and holds only FX_HEDGE.\n- Pipeline: [OP002], stage Mandated.\n- Event: the acquisition of Coralbay Resorts (Indonesia, USD 150m) [EV043] on 2026-09-25. The playbook recommends CASH_MGMT because we have no operating account in Indonesia.\n\n**3. IRS_HEDGE - Interest Rate Swaps (Markets)**\n- Holdings: [E0001] has a USD 50m term loan with us and no interest-rate hedge. This triggers the FLOATING_DEBT_UNHEDGED signal.\n\n**Other findings**\n- FX_HEDGE: [EV043] also implies IDR exposure against the functional currency (SGD). FX hedging is already held at [E0001], [E0004] and [E0005], so extending it to IDR fits alongside the pitches above.\n- TRADE_FIN is only a weak peer signal: 16 of 30 groups hold it.\n- **Rejected for [EV043]:** M&A Advisory, because of the recent M&A mandate [D0058]. Acquisition Finance, because leverage is 4.9x against the 3.5x credit threshold.\n- Latest call reports ([CR0005], [CR0004], [CR0003]) record no stated intents and no declines.\n\n**Suggested next step:** Bring the TB specialists in on a pooling proposal ([OP001]). Bundle it with closing [OP002] for the UK and Indonesia accounts.\n\nRECOMMENDED: LIQUIDITY, CASH_MGMT, IRS_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:54:42",
+ "finished": "2026-11-30T09:55:16",
+ "parsed": [
+  "LIQUIDITY",
+  "CASH_MGMT",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 0.333,
+  "recall": 0.5,
+  "f1": 0.4,
+  "tp": 1,
+  "fp": 2,
+  "fn": 1,
+  "hits": 1,
+  "truth": [
+   "LIQUIDITY",
+   "VIRTUAL_ACCT"
+  ],
+  "declined_pushed": 0
+ }
+}

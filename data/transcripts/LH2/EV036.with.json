@@ -1,0 +1,88 @@
+{
+ "case": "LH2:EV036",
+ "lh": 2,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-02-22",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-02-22.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-02-22.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "event_opportunities",
+  "list_events",
+  "search_documents",
+  "get_document",
+  "resolve_entity",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2026-02-22. News about our client Falcon Petrochem Group: \"Falcon Petrochem Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 600m\" [EV036]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE).\n\n[Router hint] route=EVENT technology=\"Graph + ontology playbook\"; linked entities=[{\"id\": \"G006\", \"name\": \"Falcon Petrochem Group\", \"type\": \"ClientGroup\"}, {\"id\": \"X016\", \"name\": \"Pacific Rim Cold Chain\", \"type\": \"ExternalCompany\"}, {\"id\": \"EV036\", \"name\": \"Falcon Petrochem Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 600m\", \"type\": \"CorporateEvent\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will evaluate the event playbook for EV036 against the graph.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV036"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV036\", \"group_id\": \"G006\", \"date\": \"2026-02-22\", \"event_type\": \"ACQUISITION\", \"headline\": \"Falcon Petrochem Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 600m\", \"country\": \"VN\", \"amount_usd\": 600000000.0, \"counterparty\": [\"Pacific Rim Cold Chain\"]}, \"recommended\": [{\"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"family\": \"GB\", \"rule\": \"Buy-side advisory on the acquisition\", \"condition\": \"no_recent_mna_mandate\", \"evidence\": \"no M&A mandate with us in prior 18m\"}, {\"product_code\": \"ACQ_FIN\", \"product\": \"Acquisition Finance\", \"family\": \"GB\", \"rule\": \"Leverage headroom (<3.5x) to fund the deal\", \"condition\": \"leverage_headroom\", \"evidence\": \"leverage 2.0x vs 3.5x threshold (credit paper / financials)\"}, {\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"rule\": \"Target currency differs from functional currency\", \"condition\": \"cross_currency\", \"evidence\": \"VND exposure vs functional ccy USD\"}, {\"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"rule\": \"No TB footprint in target country\", \"condition\": \"no_tb_presence_in_country\", \"evidence\": \"no operating account with us in Vietnam\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check recent call reports for any client intent or decline relevant to this acquisition.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "acquisition Vietnam advisory financing FX cash management",
+     "client": "G006",
+     "doc_type": "CallReport",
+     "latest": true,
+     "k": 3
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"acquisition Vietnam advisory financing FX cash management\", \"filter_client\": \"Falcon Petrochem Group\", \"hits\": [{\"doc_id\": \"CR0028\", \"doc_type\": \"CallReport\", \"date\": \"2025-08-10\", \"title\": \"Call report - Falcon Petrochem Group - 2025-08-10\", \"group_id\": \"G006\", \"score\": 0.0, \"snippet\": \"Attendees: Maya Iyer (Group Treasurer); Sarah Lim for the bank. Client shared their sustainability targets for 2030. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0027\", \"doc_type\": \"CallReport\", \"date\": \"2025-08-07\", \"title\": \"Call report - Falcon Petrochem Group - 2025-08-07\", \"group_id\": \"G006\", \"score\": 0.0, \"snippet\": \"Attendees: Maya Iyer (Group Treasurer); Kevin Tan for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Reviewed service levels on payments; no major issues raised. Next steps: no action required.\"}, {\"doc_id\": \"CR0026\", \"doc_type\": \"CallReport\", \"date\": \"2025-06-28\", \"title\": \"Call report - Falcon Petrochem Group - 2025-06-28\", \"group_id\": \"G006\", \"score\": 0.025, \"snippet\": \"Attendees: Aisha Suzuki (Finance Director, Hong Kong); Sarah Lim for the bank. Discussed H1 trading performance; revenue broadly in line with budget. General relationship review; management changes in the finance team were discussed. Next steps: send market update.\"}], \"note\": \"only documents dated on or before 2026-02-22 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Pitch the full acquisition package: **M&A Advisory**, **Acquisition Finance**, **FX Forwards & Hedging** for the VND exposure, and **Cash Management** in Vietnam.\n\n**Recommended (event playbook on [EV036], ACQUISITION, VN, USD 600m, 2026-02-22, client [G006], target [X016]):**\n- **MNA (GB)**: buy-side advisory. We have had no M&A mandate with the client in the prior 18 months.\n- **ACQ_FIN (GB)**: the client has leverage headroom to fund the deal, at 2.0x against the 3.5x threshold (credit paper / financials).\n- **FX_HEDGE (Markets)**: VND exposure against a functional currency of USD.\n- **CASH_MGMT (TB)**: the client has no operating account with us in Vietnam.\n\n**Suppressed:** None. The context check rejected no products.\n\n**Other context:** The recent call reports, [CR0028] (2025-08-10) and [CR0027] (2025-08-07) with Group Treasurer Maya Iyer, and [CR0026] (2025-06-28), cover trading performance, payments and the relationship. None records a decline.\n\n**Suggested next step:** Contact Group Treasurer Maya Iyer with an integrated advisory, financing, VND hedging and Vietnam cash-management proposal.\n\nRECOMMENDED: MNA, ACQ_FIN, FX_HEDGE, CASH_MGMT",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:56:53",
+ "finished": "2026-11-30T09:57:09",
+ "parsed": [
+  "MNA",
+  "ACQ_FIN",
+  "FX_HEDGE",
+  "CASH_MGMT"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 4,
+  "fp": 0,
+  "fn": 0,
+  "truth": [
+   "ACQ_FIN",
+   "CASH_MGMT",
+   "FX_HEDGE",
+   "MNA"
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "case": "LH2:EV023",
+ "lh": 2,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2025-03-24",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2025-03-24.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2025-03-24.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "event_opportunities",
+  "list_events",
+  "search_documents",
+  "get_document",
+  "resolve_entity",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2025-03-24. News about our client Evergreen Textiles Group: \"Evergreen Textiles Group approves USD 400m capacity expansion in Japan\" [EV023]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE).\n\n[Router hint] route=EVENT technology=\"Graph + ontology playbook\"; linked entities=[{\"id\": \"G005\", \"name\": \"Evergreen Textiles Group\", \"type\": \"ClientGroup\"}, {\"id\": \"EV023\", \"name\": \"Evergreen Textiles Group approves USD 400m capacity expansion in Japan\", \"type\": \"CorporateEvent\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me evaluate the event playbook for EV023.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV023"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV023\", \"group_id\": \"G005\", \"date\": \"2025-03-24\", \"event_type\": \"CAPEX_PROJECT\", \"headline\": \"Evergreen Textiles Group approves USD 400m capacity expansion in Japan\", \"country\": \"JP\", \"amount_usd\": 400000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"rule\": \"Project funding within leverage headroom\", \"condition\": \"leverage_headroom\", \"evidence\": \"leverage 3.4x vs 3.5x threshold (credit paper / financials)\"}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"rule\": \"Hedge floating-rate project debt\", \"condition\": \"no_rates_hedge\", \"evidence\": \"no IRS hedge held\"}], \"rejected_by_context\": [{\"product_code\": \"COMMODITY_HEDGE\", \"product\": \"Commodity Hedging\", \"family\": \"Markets\", \"rule\": \"Commodity input exposure\", \"condition\": \"commodity_intensive_industry\", \"evidence\": \"industry Textiles & Apparel\"}], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check recent documents for funding plans or client declines.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Japan capacity expansion term loan funding interest rate hedge",
+     "client": "G005",
+     "latest": true,
+     "k": 4
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Japan capacity expansion term loan funding interest rate hedge\", \"filter_client\": \"Evergreen Textiles Group\", \"hits\": [{\"doc_id\": \"EV023\", \"doc_type\": \"News\", \"date\": \"2025-03-24\", \"title\": \"Evergreen Textiles Group approves USD 400m capacity expansion in Japan\", \"group_id\": \"G005\", \"score\": 0.443, \"snippet\": \"Evergreen Textiles Group approves USD 400m capacity expansion in Japan\"}, {\"doc_id\": \"CR0023\", \"doc_type\": \"CallReport\", \"date\": \"2025-02-25\", \"title\": \"Call report - Evergreen Textiles Group - 2025-02-25\", \"group_id\": \"G005\", \"score\": 0.0, \"snippet\": \"Attendees: Aisha Lee (Finance Director, Germany); Kevin Tan for the bank. Client appreciated the recent market update session. Reviewed service levels on payments; no major issues raised. Next steps: send market update.\"}, {\"doc_id\": \"CR0022\", \"doc_type\": \"CallReport\", \"date\": \"2025-02-15\", \"title\": \"Call report - Evergreen Textiles Group - 2025-02-15\", \"group_id\": \"G005\", \"score\": 0.0, \"snippet\": \"Attendees: Tom Silva (Group CFO), Aisha Lee (Finance Director, Germany); Kevin Tan for the bank. Reviewed service levels on payments; no major issues raised. Client appreciated the recent market update session. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0021\", \"doc_type\": \"CallReport\", \"date\": \"2025-02-10\", \"title\": \"Call report - Evergreen Textiles Group - 2025-02-10\", \"group_id\": \"G005\", \"score\": 0.0, \"snippet\": \"Attendees: Elena Ong (Head of Procurement); Anna Schmidt for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Client shared their sustainability targets for 2030. Next steps: no action required.\"}], \"note\": \"only documents dated on or before 2025-03-24 are visible\"}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch a Term Loan / Project Finance with a matching Interest Rate Swap** to Evergreen Textiles Group [G005] for its USD 400m capacity expansion in Japan [EV023].\n\n**Recommended**\n- **TERM_LOAN (GB)**: The group's leverage is 3.4x, just inside the 3.5x threshold (credit paper / financials), so we have headroom to fund the project. The margin is thin, so size the loan carefully.\n- **IRS_HEDGE (Markets)**: The group holds no rates hedge with us. Floating-rate project debt should be swapped (playbook rule \"Hedge floating-rate project debt\").\n\n**Not recommended**\n- **COMMODITY_HEDGE**: The playbook rejected it in context. It checked the \"commodity-intensive industry\" condition against the client's industry, Textiles & Apparel, and the condition was not met.\n\n**Evidence**\n- Event [EV023]: CAPEX_PROJECT, country JP, dated 2025-03-24, USD 400m.\n- Recent call reports, [CR0023] (2025-02-25), [CR0022] (2025-02-15) and [CR0021] (2025-02-10), cover payment service levels, a market update and trading performance. None records a decline. [CR0022] with Group CFO Tom Silva lists \"circulate proposal\" as a next step.\n\nSuggested next step: Send Group CFO Tom Silva a project-finance proposal with an IRS hedge, and check it against the leverage limit before committing.\n\nRECOMMENDED: TERM_LOAN, IRS_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:56:52",
+ "finished": "2026-11-30T09:57:06",
+ "parsed": [
+  "TERM_LOAN",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 0.667,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 0,
+  "fn": 1,
+  "truth": [
+   "COMMODITY_HEDGE",
+   "IRS_HEDGE",
+   "TERM_LOAN"
+  ]
+ }
+}

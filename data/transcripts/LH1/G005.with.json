@@ -1,0 +1,115 @@
+{
+ "case": "LH1:G005",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Evergreen Textiles Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G005\", \"name\": \"Evergreen Textiles Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the graph cross-sell signals for Evergreen Textiles Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G005",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Evergreen Textiles Group\", \"group_id\": \"G005\", \"next_best_actions\": [{\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"score\": 0.383, \"signals\": [\"PEER_ADOPTION\", \"UNHEDGED_FX_FLOWS\"], \"sources\": [\"payments\", \"peers\"], \"in_pipeline\": false, \"node_ids\": [\"E0027\", \"X022\", \"X009\", \"E0029\", \"X018\"], \"evidence\": [\"USD 58.5m/yr of third-party payments in IDR (functional ccy USD)\", \"USD 44.6m/yr of third-party payments in VND (functional ccy USD)\", \"USD 2.1m/yr of third-party payments in SGD (functional ccy USD)\", \"No FX hedging product held with us\", \"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"family\": \"GB\", \"score\": 0.16, \"signals\": [\"PIPELINE\"], \"sources\": [\"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"OP007\"], \"evidence\": [\"Open pipeline OP007 at stage Identified\"]}], \"all_signals\": [{\"signal\": \"UNHEDGED_FX_FLOWS\", \"product\": \"FX_HEDGE\", \"strength\": 1, \"node_ids\": [\"E0027\", \"X022\", \"X009\", \"E0029\", \"X018\"], \"evidence\": [\"USD 58.5m/yr of third-party payments in IDR (functional ccy USD)\", \"USD 44.6m/yr of third-party payments in VND (functional ccy USD)\", \"USD 2.1m/yr of third-party payments in SGD (functional ccy USD)\", \"No FX hedging product held with us\"]}, {\"signal\": \"PIPELINE\", \"product\": \"MNA\", \"strength\": 0.8, \"opp_id\": \"OP007\", \"evidence\": [\"Open pipeline OP007 at stage Identified\"]}, {\"signal\": \"PIPELINE\", \"product\": \"RCF\", \"strength\": 0.8, \"opp_id\": \"OP008\", \"evidence\": [\"Open pipeline OP008 at stage Qualified\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"FX_HEDGE\", \"strength\": 0.5, \"evidence\": [\"15 of 30 client groups hold FX Forwards & Hedging\"]}], \"suppressed_by_client_statement\": [], \"recent_events\": [{\"event_id\": \"EV023\", \"group_id\": \"G005\", \"date\": \"2025-03-24\", \"event_type\": \"CAPEX_PROJECT\", \"headline\": \"Evergreen Textiles Group approves USD 400m capacity expansion in Japan\", \"country\": \"JP\", \"amount_usd\": 400000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Evergreen Textiles Holdings Limited (HK)\", \"Evergreen Textiles Asia Holdings (Singapore) Pte Ltd (SG)\", \"Evergreen Textiles KK (JP)\", \"Evergreen Textiles GmbH (DE)\", \"Evergreen Textiles (Thailand) Co., Ltd (TH)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 26204366.0, \"share\": 0.268}, \"TB\": {\"wallet_usd\": 15515669.0, \"share\": 0.285}, \"Markets\": {\"wallet_usd\": 7865186.0, \"share\": 0.24}}}",
+   "is_error": false,
+   "ms": 1.3
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check current holdings per entity, including whether an RCF is already in place.",
+   "tool_use": {
+    "name": "get_product_holdings",
+    "input": {
+     "client": "G005"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_product_holdings",
+   "content": "{\"client\": \"Evergreen Textiles Group\", \"group_id\": \"G005\", \"holdings\": [{\"entity_id\": \"E0027\", \"entity\": \"Evergreen Textiles Holdings Limited\", \"country\": \"HK\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2020-11-30\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0027\", \"entity\": \"Evergreen Textiles Holdings Limited\", \"country\": \"HK\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2020-03-27\", \"limit_usd\": 250000000.0}, {\"entity_id\": \"E0027\", \"entity\": \"Evergreen Textiles Holdings Limited\", \"country\": \"HK\", \"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"since\": \"2022-05-01\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0028\", \"entity\": \"Evergreen Textiles Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2024-03-15\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0028\", \"entity\": \"Evergreen Textiles Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2026-01-18\", \"limit_usd\": 20000000.0}, {\"entity_id\": \"E0028\", \"entity\": \"Evergreen Textiles Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"since\": \"2024-08-02\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0029\", \"entity\": \"Evergreen Textiles KK\", \"country\": \"JP\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2023-11-28\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0029\", \"entity\": \"Evergreen Textiles KK\", \"country\": \"JP\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"since\": \"2025-04-29\", \"limit_usd\": 100000000.0}, {\"entity_id\": \"E0029\", \"entity\": \"Evergreen Textiles KK\", \"country\": \"JP\", \"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"since\": \"2025-06-23\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0029\", \"entity\": \"Evergreen Textiles KK\", \"country\": \"JP\", \"product_code\": \"COMMODITY_HEDGE\", \"product\": \"Commodity Hedging\", \"family\": \"Markets\", \"since\": \"2025-06-06\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0030\", \"entity\": \"Evergreen Textiles GmbH\", \"country\": \"DE\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2022-07-24\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0031\", \"entity\": \"Evergreen Textiles (Thailand) Co., Ltd\", \"country\": \"TH\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2021-05-25\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0031\", \"entity\": \"Evergreen Textiles (Thailand) Co., Ltd\", \"country\": \"TH\", \"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"since\": \"2020-11-26\", \"limit_usd\": 50000000.0}, {\"entity_id\": \"E0031\", \"entity\": \"Evergreen Textiles (Thailand) Co., Ltd\", \"country\": \"TH\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"since\": \"2024-04-27\", \"limit_usd\": 100000000.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Revolving Credit Facility\", \"Term Loan / Project Finance\"], \"TB\": [\"Cash Management & Operating Accounts\", \"Liquidity Management / Cash Pooling\", \"Trade Finance (LC / Guarantees)\"], \"Markets\": [\"Commodity Hedging\", \"Interest Rate Swaps\"]}}",
+   "is_error": false,
+   "ms": 82.9
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check the latest call reports for intents or objections.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "client needs hedging acquisition financing supply chain",
+     "client": "G005",
+     "doc_type": "CallReport",
+     "latest": true,
+     "k": 4
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"client needs hedging acquisition financing supply chain\", \"filter_client\": \"Evergreen Textiles Group\", \"hits\": [{\"doc_id\": \"CR0024\", \"doc_type\": \"CallReport\", \"date\": \"2025-10-16\", \"title\": \"Call report - Evergreen Textiles Group - 2025-10-16\", \"group_id\": \"G005\", \"score\": 0.0, \"snippet\": \"Attendees: Elena Ong (Head of Procurement); David Ng for the bank. Reviewed service levels on payments; no major issues raised. Walked through our latest digital banking features. Next steps: no action required.\"}, {\"doc_id\": \"CR0023\", \"doc_type\": \"CallReport\", \"date\": \"2025-02-25\", \"title\": \"Call report - Evergreen Textiles Group - 2025-02-25\", \"group_id\": \"G005\", \"score\": 0.016, \"snippet\": \"Attendees: Aisha Lee (Finance Director, Germany); Kevin Tan for the bank. Client appreciated the recent market update session. Reviewed service levels on payments; no major issues raised. Next steps: send market update.\"}, {\"doc_id\": \"CR0022\", \"doc_type\": \"CallReport\", \"date\": \"2025-02-15\", \"title\": \"Call report - Evergreen Textiles Group - 2025-02-15\", \"group_id\": \"G005\", \"score\": 0.015, \"snippet\": \"Attendees: Tom Silva (Group CFO), Aisha Lee (Finance Director, Germany); Kevin Tan for the bank. Reviewed service levels on payments; no major issues raised. Client appreciated the recent market update session. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0021\", \"doc_type\": \"CallReport\", \"date\": \"2025-02-10\", \"title\": \"Call report - Evergreen Textiles Group - 2025-02-10\", \"group_id\": \"G005\", \"score\": 0.017, \"snippet\": \"Attendees: Elena Ong (Head of Procurement); Anna Schmidt for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Client shared their sustainability targets for 2030. Next steps: no action required.\"}]}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** For Evergreen Textiles Group [G005], the clear cross-sell is (1) FX Forwards & Hedging, followed by (2) M&A Advisory from the pipeline. No other new product has a grounded signal, so I am recommending only two.\n\n**1. FX_HEDGE - FX Forwards & Hedging (Markets)**\n- Payments: the group pays third parties USD 58.5m/yr in IDR, USD 44.6m/yr in VND and USD 2.1m/yr in SGD. Its functional currency is USD.\n- Holdings: no FX hedging is held with us. The group already hedges rates and commodities with us at Evergreen Textiles KK [E0029] (IRS_HEDGE, COMMODITY_HEDGE), which gives an easy entry point with Markets.\n- Peers: 15 of 30 client groups hold FX hedging. This is the top score (0.383).\n\n**2. MNA - M&A Advisory (GB)**\n- Pipeline: open opportunity [OP007], stage Identified.\n- Wallet: the GB wallet is the largest (USD 26.2m) and our share is 26.8%.\n\n**Other findings**\n- RCF: [OP008] is at stage Qualified, but RCF is already held at [E0027] (USD 250m) and [E0028] (USD 20m). That makes it an upsell or extension rather than a new cross-sell, so pursue it separately.\n- Nothing is suppressed by client statements, and there is no credit gate.\n- The only event is the USD 400m capacity expansion in Japan [EV023] (2025-03). It is already served by the term loan and swaps at [E0029].\n- The latest call report is [CR0024] (2025-10-16), more than a year old. None of the recent call reports express a product intent.\n\n**Suggested next step:** Book a meeting with Group CFO Tom Silva to present an IDR/VND hedging programme and to qualify [OP007]. The relationship has not been visited in over a year.\n\nRECOMMENDED: FX_HEDGE, MNA",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:56:44",
+ "finished": "2026-11-30T09:57:09",
+ "parsed": [
+  "FX_HEDGE",
+  "MNA"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "hits": 2,
+  "truth": [
+   "FX_HEDGE",
+   "MNA"
+  ],
+  "declined_pushed": 0
+ }
+}

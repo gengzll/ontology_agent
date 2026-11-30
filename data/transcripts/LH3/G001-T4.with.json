@@ -1,0 +1,74 @@
+{
+ "case": "LH3:G001-T4",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Who has the strongest relationship with the CFO of Aurora Logistics?\n\nFinish with one line: ITEMS: <banker name>  (ITEMS: NONE if unknown)\n\n[Router hint] route=RELATIONSHIP technology=\"Graph (multi-hop)\"; linked entities=[{\"id\": \"G001\", \"name\": \"Aurora Logistics Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me look up the contacts at Aurora Logistics and the bankers touchpoints with each.",
+   "tool_use": {
+    "name": "relationship_coverage",
+    "input": {
+     "client": "G001",
+     "days": 180
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "relationship_coverage",
+   "content": "{\"client\": \"Aurora Logistics Group\", \"group_id\": \"G001\", \"as_of\": \"2026-11-15\", \"contacts\": [{\"contact_id\": \"C0001\", \"name\": \"Isabel Brown\", \"title\": \"Group CFO\", \"entity\": \"Aurora Logistics Holdings Limited\", \"touchpoints\": 10, \"last_touchpoint\": \"2026-06-23\", \"bankers\": [[\"Sarah Lim\", 4, \"2026-05-03\"], [\"Laura Pereira\", 3, \"2026-02-03\"], [\"Emily Zhou\", 2, \"2026-06-23\"], [\"Fatima Al-Sayed\", 1, \"2026-01-15\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0002\", \"name\": \"Isabel Yeo\", \"title\": \"Group Treasurer\", \"entity\": \"Aurora Logistics Holdings Limited\", \"touchpoints\": 3, \"last_touchpoint\": \"2025-04-08\", \"bankers\": [[\"Sarah Lim\", 2, \"2025-04-08\"], [\"Emily Zhou\", 1, \"2024-11-08\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0003\", \"name\": \"Isabel Nakamura\", \"title\": \"CEO\", \"entity\": \"Aurora Logistics Holdings Limited\", \"touchpoints\": 6, \"last_touchpoint\": \"2026-09-22\", \"bankers\": [[\"Sarah Lim\", 4, \"2026-09-22\"], [\"Laura Pereira\", 1, \"2026-04-06\"], [\"Fatima Al-Sayed\", 1, \"2024-10-21\"]], \"prior_employers\": [\"Harrowgate Steel Trading\"], \"board_seats\": []}, {\"contact_id\": \"C0004\", \"name\": \"Siti Khan\", \"title\": \"Finance Director, China\", \"entity\": \"Aurora Logistics (Shanghai) Co., Ltd\", \"touchpoints\": 7, \"last_touchpoint\": \"2026-03-25\", \"bankers\": [[\"Sarah Lim\", 3, \"2026-03-25\"], [\"Emily Zhou\", 2, \"2026-01-02\"], [\"Laura Pereira\", 2, \"2024-12-22\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0005\", \"name\": \"Yuki Silva\", \"title\": \"Finance Director, Vietnam\", \"entity\": \"Aurora Logistics Vietnam Co., Ltd\", \"touchpoints\": 2, \"last_touchpoint\": \"2026-02-27\", \"bankers\": [[\"Sarah Lim\", 2, \"2026-02-27\"]], \"prior_employers\": [], \"board_seats\": []}], \"not_met_in_window\": [{\"contact_id\": \"C0002\", \"name\": \"Isabel Yeo\", \"title\": \"Group Treasurer\", \"entity\": \"Aurora Logistics Holdings Limited\", \"last_touchpoint\": \"2025-04-08\", \"last_banker\": \"Sarah Lim\"}, {\"contact_id\": \"C0004\", \"name\": \"Siti Khan\", \"title\": \"Finance Director, China\", \"entity\": \"Aurora Logistics (Shanghai) Co., Ltd\", \"last_touchpoint\": \"2026-03-25\", \"last_banker\": \"Sarah Lim\"}, {\"contact_id\": \"C0005\", \"name\": \"Yuki Silva\", \"title\": \"Finance Director, Vietnam\", \"entity\": \"Aurora Logistics Vietnam Co., Ltd\", \"last_touchpoint\": \"2026-02-27\", \"last_banker\": \"Sarah Lim\"}], \"entities_by_product\": {\"CASH_MGMT\": [{\"entity\": \"Aurora Logistics Holdings Limited\", \"country\": \"SG\", \"since\": \"2020-12-12\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Aurora Logistics Asia Holdings (Hong Kong) Limited\", \"country\": \"HK\", \"since\": \"2021-02-07\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Aurora Logistics Vietnam Co., Ltd\", \"country\": \"VN\", \"since\": \"2021-02-05\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Aurora Logistics Pty Ltd\", \"country\": \"AU\", \"since\": \"2023-04-11\", \"coverage_banker\": \"Sarah Lim\"}], \"DCM\": [{\"entity\": \"Aurora Logistics Pty Ltd\", \"country\": \"AU\", \"since\": \"2025-02-13\", \"coverage_banker\": \"Sarah Lim\"}], \"FX_HEDGE\": [{\"entity\": \"Aurora Logistics Holdings Limited\", \"country\": \"SG\", \"since\": \"2021-09-01\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Aurora Logistics Vietnam Co., Ltd\", \"country\": \"VN\", \"since\": \"2025-12-26\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Aurora Logistics UK Limited\", \"country\": \"GB\", \"since\": \"2024-06-24\", \"coverage_banker\": \"Sarah Lim\"}], \"RCF\": [{\"entity\": \"Aurora Logistics Holdings Limited\", \"country\": \"SG\", \"since\": \"2021-04-10\", \"coverage_banker\": \"Sarah Lim\"}], \"TERM_LOAN\": [{\"entity\": \"Aurora Logistics Holdings Limited\", \"country\": \"SG\", \"since\": \"2020-02-14\", \"coverage_banker\": \"Sarah Lim\"}]}}",
+   "is_error": false,
+   "ms": 0.5
+  },
+  {
+   "role": "assistant",
+   "text": "**Sarah Lim has the strongest relationship with Isabel Brown [C0001], Group CFO of Aurora Logistics [G001].** She has had the most touchpoints with her: 4 of 10, the latest on 2026-05-03.\n\n**Touchpoints with the CFO [C0001] (Aurora Logistics Holdings Limited)**\n\n| Banker | Touchpoints | Last touchpoint |\n|---|---|---|\n| Sarah Lim | 4 | 2026-05-03 |\n| Laura Pereira | 3 | 2026-02-03 |\n| Emily Zhou | 2 | 2026-06-23 (most recent overall) |\n| Fatima Al-Sayed | 1 | 2026-01-15 |\n\n**Evidence**\n- From the relationship coverage report for [G001], as of 2026-11-15.\n- Emily Zhou met the CFO most recently, but Sarah Lim has the most touchpoints.\n- Nobody has met the CFO since 2026-06-23, almost 5 months ago.\n\n**Suggested next step:** Sarah Lim should book a CFO meeting soon, ideally joined by Emily Zhou, before the relationship goes cold.\n\nITEMS: Sarah Lim",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:55:36",
+ "finished": "2026-11-30T09:55:47",
+ "parsed": [
+  "Sarah Lim"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Sarah Lim"
+  ]
+ }
+}

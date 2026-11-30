@@ -1,0 +1,81 @@
+{
+ "case": "LH3:G005-T1",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Which legal entities of Evergreen Textiles hold cash management with us?\n\nFinish with one line: ITEMS: <legal entity name> | <legal entity name> | ...  (ITEMS: NONE if none)\n\n[Router hint] route=RELATIONSHIP technology=\"Graph (multi-hop)\"; linked entities=[{\"id\": \"G005\", \"name\": \"Evergreen Textiles Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will pull product holdings per legal entity for Evergreen Textiles.",
+   "tool_use": {
+    "name": "get_product_holdings",
+    "input": {
+     "client": "G005"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_product_holdings",
+   "content": "{\"client\": \"Evergreen Textiles Group\", \"group_id\": \"G005\", \"holdings\": [{\"entity_id\": \"E0027\", \"entity\": \"Evergreen Textiles Holdings Limited\", \"country\": \"HK\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2020-11-30\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0027\", \"entity\": \"Evergreen Textiles Holdings Limited\", \"country\": \"HK\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2020-03-27\", \"limit_usd\": 250000000.0}, {\"entity_id\": \"E0027\", \"entity\": \"Evergreen Textiles Holdings Limited\", \"country\": \"HK\", \"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"since\": \"2022-05-01\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0028\", \"entity\": \"Evergreen Textiles Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2024-03-15\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0028\", \"entity\": \"Evergreen Textiles Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2026-01-18\", \"limit_usd\": 20000000.0}, {\"entity_id\": \"E0028\", \"entity\": \"Evergreen Textiles Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"since\": \"2024-08-02\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0029\", \"entity\": \"Evergreen Textiles KK\", \"country\": \"JP\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2023-11-28\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0029\", \"entity\": \"Evergreen Textiles KK\", \"country\": \"JP\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"since\": \"2025-04-29\", \"limit_usd\": 100000000.0}, {\"entity_id\": \"E0029\", \"entity\": \"Evergreen Textiles KK\", \"country\": \"JP\", \"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"since\": \"2025-06-23\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0029\", \"entity\": \"Evergreen Textiles KK\", \"country\": \"JP\", \"product_code\": \"COMMODITY_HEDGE\", \"product\": \"Commodity Hedging\", \"family\": \"Markets\", \"since\": \"2025-06-06\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0030\", \"entity\": \"Evergreen Textiles GmbH\", \"country\": \"DE\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2022-07-24\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0031\", \"entity\": \"Evergreen Textiles (Thailand) Co., Ltd\", \"country\": \"TH\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2021-05-25\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0031\", \"entity\": \"Evergreen Textiles (Thailand) Co., Ltd\", \"country\": \"TH\", \"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"since\": \"2020-11-26\", \"limit_usd\": 50000000.0}, {\"entity_id\": \"E0031\", \"entity\": \"Evergreen Textiles (Thailand) Co., Ltd\", \"country\": \"TH\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"since\": \"2024-04-27\", \"limit_usd\": 100000000.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Revolving Credit Facility\", \"Term Loan / Project Finance\"], \"TB\": [\"Cash Management & Operating Accounts\", \"Liquidity Management / Cash Pooling\", \"Trade Finance (LC / Guarantees)\"], \"Markets\": [\"Commodity Hedging\", \"Interest Rate Swaps\"]}}",
+   "is_error": false,
+   "ms": 35.3
+  },
+  {
+   "role": "assistant",
+   "text": "**Five Evergreen Textiles [G005] legal entities hold Cash Management & Operating Accounts (CASH_MGMT) with us.**\n\n- Evergreen Textiles Holdings Limited [E0027] (HK): CASH_MGMT since 2020-11-30.\n- Evergreen Textiles Asia Holdings (Singapore) Pte Ltd [E0028] (SG): CASH_MGMT since 2024-03-15.\n- Evergreen Textiles KK [E0029] (JP): CASH_MGMT since 2023-11-28.\n- Evergreen Textiles GmbH [E0030] (DE): CASH_MGMT since 2022-07-24.\n- Evergreen Textiles (Thailand) Co., Ltd [E0031] (TH): CASH_MGMT since 2021-05-25.\n\nSource: product holdings (SQL / graph) for [G005].\n\nITEMS: Evergreen Textiles Holdings Limited | Evergreen Textiles Asia Holdings (Singapore) Pte Ltd | Evergreen Textiles KK | Evergreen Textiles GmbH | Evergreen Textiles (Thailand) Co., Ltd",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:55:56",
+ "finished": "2026-11-30T09:56:04",
+ "parsed": [
+  "Evergreen Textiles Holdings Limited",
+  "Evergreen Textiles Asia Holdings (Singapore) Pte Ltd",
+  "Evergreen Textiles KK",
+  "Evergreen Textiles GmbH",
+  "Evergreen Textiles (Thailand) Co., Ltd"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 5,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Evergreen Textiles (Thailand) Co., Ltd",
+   "Evergreen Textiles Asia Holdings (Singapore) Pte Ltd",
+   "Evergreen Textiles GmbH",
+   "Evergreen Textiles Holdings Limited",
+   "Evergreen Textiles KK"
+  ]
+ }
+}

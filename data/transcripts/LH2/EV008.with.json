@@ -1,0 +1,83 @@
+{
+ "case": "LH2:EV008",
+ "lh": 2,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2025-01-04",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2025-01-04.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2025-01-04.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "event_opportunities",
+  "list_events",
+  "search_documents",
+  "get_document",
+  "resolve_entity",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2025-01-04. News about our client Tidewell Shipping Group: \"Tidewell Shipping Group's USD 500m notes fall due in 2026; refinancing under review\" [EV008]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE).\n\n[Router hint] route=EVENT technology=\"Graph + ontology playbook\"; linked entities=[{\"id\": \"G020\", \"name\": \"Tidewell Shipping Group\", \"type\": \"ClientGroup\"}, {\"id\": \"EV008\", \"name\": \"Tidewell Shipping Group's USD 500m notes fall due in 2026; refinancing under review\", \"type\": \"CorporateEvent\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me evaluate the event playbook for EV008 against the graph.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV008"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV008\", \"group_id\": \"G020\", \"date\": \"2025-01-04\", \"event_type\": \"BOND_MATURITY\", \"headline\": \"Tidewell Shipping Group's USD 500m notes fall due in 2026; refinancing under review\", \"country\": \"HK\", \"amount_usd\": 500000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"family\": \"GB\", \"rule\": \"IG issuer can refinance in bond market\", \"condition\": \"investment_grade\", \"evidence\": \"internal rating A-\"}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"rule\": \"New debt with no rates hedging in place\", \"condition\": \"no_rates_hedge\", \"evidence\": \"no IRS hedge held\"}], \"rejected_by_context\": [{\"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"rule\": \"Sub-IG: refinance via loan market\", \"condition\": \"sub_investment_grade\", \"evidence\": \"internal rating A-\"}], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "I will check recent call reports for any client intents or declines relevant to the refinancing.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "refinancing notes bond issuance interest rate hedging",
+     "client": "G020",
+     "doc_type": "CallReport",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"refinancing notes bond issuance interest rate hedging\", \"filter_client\": \"Tidewell Shipping Group\", \"hits\": [], \"note\": \"only documents dated on or before 2025-01-04 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch a bond refinancing (DCM) with an Interest Rate Swap overlay to Tidewell Shipping Group [G020] for the USD 500m notes falling due in 2026 [EV008].**\n\nThe event playbook was run against the graph as of 2025-01-04. The event is a bond maturity, with refinancing under review.\n\n**Recommended**\n- **DCM (GB):** the client has an internal rating of A-, so as an investment-grade issuer it can refinance in the bond market.\n- **IRS_HEDGE (Markets):** the client holds no IRS hedge, so the new debt would have no rates hedging in place.\n\n**Not recommended**\n- **TERM_LOAN (GB):** the playbook routes loan-market refinancing to sub-investment-grade issuers. At A- the client is investment grade, so the rule does not apply.\n\n**Sources:** event playbook for [EV008]. A search of the client's call reports found none on or before 2025-01-04, so I found no stated intents or declines.\n\n**Suggested next step:** take a DCM refinancing proposal with IRS hedging options to the client's treasury.\n\nRECOMMENDED: DCM, IRS_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:56:35",
+ "finished": "2026-11-30T09:56:48",
+ "parsed": [
+  "DCM",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.667,
+  "tp": 1,
+  "fp": 1,
+  "fn": 0,
+  "truth": [
+   "IRS_HEDGE"
+  ]
+ }
+}

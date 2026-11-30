@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -114,6 +115,21 @@ class Handler(BaseHTTPRequestHandler):
             if n not in (1, 2, 3):
                 return self._send(404, {"error": "n must be 1, 2 or 3"})
             return self._send(200, lh_get(n))
+        if u.path == "/api/transcripts":
+            from ..agent.transcripts import TDIR
+            case = q.get("case", "")
+            if not re.fullmatch(r"LH[123]:[A-Z0-9-]+", case):
+                return self._send(400, {"error": "bad case id"})
+            lh, cid = case.split(":")
+            out = {}
+            for arm in ("without", "with"):
+                f = TDIR / lh / f"{cid}.{arm}.json"
+                out[arm] = json.loads(f.read_text()) if f.exists() else None
+            return self._send(200, out)
+        if u.path == "/api/transcripts/summary":
+            from ..agent.transcripts import TDIR
+            f = TDIR / "summary.json"
+            return self._send(200, json.loads(f.read_text()) if f.exists() else {})
         if u.path == "/api/acceptance":
             from ..experiments.run import feedback_acceptance
             return self._send(200, feedback_acceptance())

@@ -1,0 +1,79 @@
+{
+ "case": "LH2:EV030",
+ "lh": 2,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2024-11-22",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2024-11-22.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2024-11-22.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "event_opportunities",
+  "list_events",
+  "search_documents",
+  "get_document",
+  "resolve_entity",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2024-11-22. News about our client Xenara Battery Tech Group: \"Rating agency downgrades Xenara Battery Tech Group by one notch on weaker cash flow\" [EV030]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE).\n\n[Router hint] route=EVENT technology=\"Graph + ontology playbook\"; linked entities=[{\"id\": \"G024\", \"name\": \"Xenara Battery Tech Group\", \"type\": \"ClientGroup\"}, {\"id\": \"EV030\", \"name\": \"Rating agency downgrades Xenara Battery Tech Group by one notch on weaker cash flow\", \"type\": \"CorporateEvent\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will evaluate the event playbook for EV030 against the graph.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV030"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV030\", \"group_id\": \"G024\", \"date\": \"2024-11-22\", \"event_type\": \"RATING_DOWNGRADE\", \"headline\": \"Rating agency downgrades Xenara Battery Tech Group by one notch on weaker cash flow\", \"country\": \"CN\", \"amount_usd\": 0.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": null, \"product\": null, \"family\": \"Relationship\", \"rule\": \"Risk action: review limits; suppress new leverage asks\", \"condition\": \"always\", \"evidence\": \"applies to every event of this type\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.0
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check recent documents on Xenara for credit or client context around the downgrade.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "rating downgrade cash flow liquidity credit",
+     "client": "G024",
+     "latest": true,
+     "k": 3
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"rating downgrade cash flow liquidity credit\", \"filter_client\": \"Xenara Battery Tech Group\", \"hits\": [{\"doc_id\": \"EV030\", \"doc_type\": \"News\", \"date\": \"2024-11-22\", \"title\": \"Rating agency downgrades Xenara Battery Tech Group by one notch on weaker cash flow\", \"group_id\": \"G024\", \"score\": 0.332, \"snippet\": \"Rating agency downgrades Xenara Battery Tech Group by one notch on weaker cash flow\"}], \"note\": \"only documents dated on or before 2024-11-22 are visible\"}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Do not pitch new products on the back of this event. A rating downgrade is a risk event: the playbook calls for reviewing limits and suppressing new leverage asks, not for product pitches.\n\n**Evidence (event playbook on [EV030], RATING_DOWNGRADE, 2024-11-22, client [G024]):**\n- The only playbook output is a relationship/risk action, \"Risk action: review limits; suppress new leverage asks\", which applies to every rating downgrade.\n- The playbook recommended no GB, TB or Markets product, and the context check rejected none.\n- Document search for [G024] returned only the downgrade news itself ([EV030]). There are no call reports or credit papers showing a client need that would justify a pitch.\n\n**Suppressed:** New leverage products (e.g. RCF, TERM_LOAN, ACQ_FIN, DCM) are held back by the downgrade risk action until limits have been reviewed.\n\n**Suggested next step:** Work with credit risk on a limit review for Xenara and contact the client about the downgrade before any product discussion.\n\nRECOMMENDED: NONE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:55:04",
+ "finished": "2026-11-30T09:55:18",
+ "parsed": [],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 1,
+  "truth": [
+   "CUSTODY"
+  ]
+ }
+}

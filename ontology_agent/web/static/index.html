@@ -102,7 +102,16 @@
   .fbx button.on { background: var(--accent-soft); border-color: var(--accent); }
   .lhg { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; background: #fcfcfd; }
   .why { background: #f8f9fb; border: 1px dashed #d0d5dd; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; }
-  @media (max-width: 1200px) { .grid, .lhgrid, .cmp, .lhsum { grid-template-columns: 1fr; } .cols2 { grid-template-columns: 1fr; } }
+  .msg { border-radius: 8px; padding: 7px 10px; margin: 6px 0; font-size: 12.5px; border: 1px solid var(--line); }
+  .msg .who { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); display: block; margin-bottom: 2px; }
+  .msg.user { background: #f5f8ff; border-color: #d1e0ff; } .msg.asst { background: #fff; }
+  .msg.tool { background: #f9fafb; } .msg.final { background: #f6fef9; border-color: #a6f4c5; }
+  .msg pre { white-space: pre-wrap; word-break: break-word; margin: 4px 0 0; font-family: var(--mono); font-size: 11px;
+             max-height: 260px; overflow: auto; }
+  .msg summary { cursor: pointer; }
+  .call { font-family: var(--mono); font-size: 11.5px; background: #f2f4f7; padding: 2px 6px; border-radius: 4px; word-break: break-word; }
+  .agsum { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: -4px 0 12px; }
+  @media (max-width: 1200px) { .grid, .lhgrid, .cmp, .lhsum, .agsum { grid-template-columns: 1fr; } .cols2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -187,6 +196,7 @@
       <b>With ontology</b> = graph agent connecting the sources. Ground truth = products actually taken up in the next 12 months
       (synthetic, hidden from both).</div>
     <div class="lhsum" id="lh1sum"></div>
+    <div class="agsum" id="lh1agsum"></div>
     <div class="lhgrid"><div class="card lhlist" id="lh1list"></div><div id="lh1detail"></div></div>
   </section>
   <section id="tab-lh2" class="tab">
@@ -195,6 +205,7 @@
       <i>as of the event date</i>. Ground truth = deals actually executed after the event. Use 👍/👎 on each recommendation
       to record banker acceptance per approach.</div>
     <div class="lhsum" id="lh2sum"></div>
+    <div class="agsum" id="lh2agsum"></div>
     <div class="lhgrid"><div class="card lhlist" id="lh2list"></div><div id="lh2detail"></div></div>
   </section>
   <section id="tab-lh3" class="tab">
@@ -202,6 +213,7 @@
       Advisor (document RAG: top-5 retrieved documents, answer extracted from them). <b>With ontology</b> = graph agent
       answering end-to-end. Gold answers computed directly from the source systems.</div>
     <div class="lhsum" id="lh3sum"></div>
+    <div class="agsum" id="lh3agsum"></div>
     <div class="lhgrid"><div class="card lhlist" id="lh3list"></div><div id="lh3detail"></div></div>
   </section>
 </main>
@@ -404,6 +416,7 @@ async function refreshAcceptance() {
 // ----- LH1
 async function loadLH1() {
   const d = await loadLH(1), S = d.summary;
+  agentSummary(1);
   armCards("#lh1sum", S.without, S.with, [["Precision@3", m => m.precision_at_k], ["Recall", m => m.recall],
     ["Hit-rate", m => pct(m.client_hit_rate)], ["Net-new hits", m => m.net_new_hits_not_in_pipeline],
     ["Declined products pushed", m => m.recommended_declined_products]],
@@ -447,6 +460,7 @@ function renderLH1(c) {
 // ----- LH2
 async function loadLH2() {
   const d = await loadLH(2), S = d.summary;
+  agentSummary(2);
   armCards("#lh2sum", S.without, S.with, [["Precision", m => m.precision], ["Recall", m => m.recall], ["F1", m => m.f1],
     ["Right / wrong recs", m => `${m.tp} / ${m.fp}`]],
     `<div class="muted" style="margin-top:6px">Banker acceptance: <span id="lh2acc">…</span></div>`);
@@ -491,6 +505,7 @@ function renderLH2(c) {
 // ----- LH3
 async function loadLH3() {
   const d = await loadLH(3), S = d.summary;
+  agentSummary(3);
   const rows = Object.keys(S.with).map(t => `<tr><td>${esc(t)}</td><td>${S.without[t].precision} / ${S.without[t].recall} / ${S.without[t].exact_match}</td>
     <td>${S.with[t].precision} / ${S.with[t].recall} / ${S.with[t].exact_match}</td></tr>`).join("");
   $("#lh3sum").innerHTML = `<div class="mcard wo" style="grid-column:1/-1"><h4>Precision / recall / exactly right — without ontology vs with ontology</h4>
@@ -522,7 +537,55 @@ function renderLH3(c) {
     ${graphBlock(3, c, "Evidence subgraph (with ontology)")}`;
   drawLHGraph(3, c.subgraph);
 }
-const RENDER = {1: renderLH1, 2: renderLH2, 3: renderLH3};
+// ----- real agent loops (recorded transcripts)
+let TRSUM = null;
+async function agentSummary(n) {
+  TRSUM = TRSUM || await (await fetch("/api/transcripts/summary")).json();
+  const wo = TRSUM[`LH${n}.without`], wi = TRSUM[`LH${n}.with`], el = $(`#lh${n}agsum`);
+  if (!wo && !wi) { el.innerHTML = ""; return; }
+  const row = (m, t) => !m ? `<div class="mcard ${t}"><span class="muted">no recorded runs yet</span></div>` :
+    `<div class="mcard ${t}"><h4>${t === "wo" ? "LLM agent without ontology (Client Advisor tools)" : "LLM agent with ontology (graph tools)"}</h4>
+     <div class="mrow">${metric("Runs", `${m.done}/${m.total}`)}${metric("Precision", m.precision)}${metric("Recall", m.recall)}
+     ${n === 1 ? metric("P@3", m.precision_at_3) : ""}${n === 3 ? metric("Exactly right", m.exact) : ""}${metric("Avg tool calls", m.avg_tool_calls)}</div></div>`;
+  el.innerHTML = row(wo, "wo") + row(wi, "wi");
+}
+function prettyJSON(s) { try { return JSON.stringify(JSON.parse(s), null, 1); } catch (e) { return s; } }
+function renderTr(tr, arm) {
+  if (!tr) return `<div class="muted">Not recorded yet.</div>`;
+  const truth = new Set((tr.score && tr.score.truth || []).map(x => String(x).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()));
+  const parsed = (tr.parsed || []).map(x => { const ok = truth.has(String(x).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+    return `<span class="v ${ok ? "hit" : "miss"}">${ok ? "✓" : "✗"} ${esc(x)}</span>`; }).join(" ");
+  const sc = tr.score || {};
+  const calls = tr.messages.filter(m => m.tool_use).length;
+  let h = `<div class="how">Tools available: ${tr.tools.map(t => `<code>${esc(t)}</code>`).join(" ")}<br>
+    ${calls} tool call(s) · final line: ${parsed || '<span class="muted">none</span>'}
+    ${sc.precision !== undefined ? ` · P ${sc.precision} R ${sc.recall}` : ""}</div>
+    <details class="msg"><summary><span class="who" style="display:inline">SYSTEM PROMPT</span></summary><pre>${esc(tr.system)}</pre></details>`;
+  for (const m of tr.messages) {
+    if (m.role === "user") h += `<div class="msg user"><span class="who">BANKER (input)</span><pre>${esc(m.content)}</pre></div>`;
+    else if (m.tool_use) h += `<div class="msg asst"><span class="who">AGENT → TOOL CALL</span>${m.text ? esc(m.text) + "<br>" : ""}
+      <span class="call">${esc(m.tool_use.name)}(${esc(JSON.stringify(m.tool_use.input))})</span></div>`;
+    else if (m.role === "tool") h += `<details class="msg tool"${m.is_error ? " open" : ""}><summary><span class="who" style="display:inline">${m.is_error ? "TOOL ERROR" : "TOOL RESULT"} · ${esc(m.name)} · ${m.content.length.toLocaleString()} chars · ${m.ms} ms</span></summary>
+      <pre>${esc(prettyJSON(m.content).slice(0, 6000))}${m.content.length > 6000 ? "\n…" : ""}</pre></details>`;
+    else if (m.final) h += `<div class="msg final"><span class="who">AGENT → FINAL ANSWER (output)</span><div class="answer">${md(m.text)}</div></div>`;
+  }
+  return h;
+}
+async function transcriptCard(n, key) {
+  const el = $(`#lh${n}tr`);
+  const d = await (await fetch(`/api/transcripts?case=LH${n}:${encodeURIComponent(key)}`)).json();
+  if ($(`#lh${n}tr`) !== el) return;
+  el.innerHTML = `<h3>Actual agent loops · same question, two agents · input → tool calls → tool results → output</h3>
+    <div class="muted" style="margin-bottom:8px">Each LLM turn was produced by Claude acting as the agent's model inside the app's loop; every tool
+      result is the verbatim output of the real tool. Expand a tool result to see exactly what the agent saw.</div>
+    <div class="cmp" style="margin:0"><div class="arm wo"><h4>Without ontology · Client Advisor agent</h4>${renderTr(d.without, "without")}</div>
+    <div class="arm wi"><h4>With ontology · graph agent</h4>${renderTr(d.with, "with")}</div></div>`;
+}
+const trCardHTML = n => `<div class="card" id="lh${n}tr" style="margin-top:12px"><span class="spinner">Loading agent transcripts…</span></div>`;
+
+const RENDER = {1: c => { renderLH1(c); $("#lh1detail").insertAdjacentHTML("beforeend", trCardHTML(1)); transcriptCard(1, c.group_id); },
+                2: c => { renderLH2(c); $("#lh2detail").insertAdjacentHTML("beforeend", trCardHTML(2)); transcriptCard(2, c.event_id); },
+                3: c => { renderLH3(c); $("#lh3detail").insertAdjacentHTML("beforeend", trCardHTML(3)); transcriptCard(3, c.id); }};
 
 async function init() {
   META = await (await fetch("/api/meta")).json();

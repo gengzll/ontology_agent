@@ -1,0 +1,74 @@
+{
+ "case": "LH3:G002-T4",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Who has the strongest relationship with the CFO of Banyan Foods?\n\nFinish with one line: ITEMS: <banker name>  (ITEMS: NONE if unknown)\n\n[Router hint] route=RELATIONSHIP technology=\"Graph (multi-hop)\"; linked entities=[{\"id\": \"G002\", \"name\": \"Banyan Foods Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me look up the contacts at Banyan Foods and the bankers touchpoints with each.",
+   "tool_use": {
+    "name": "relationship_coverage",
+    "input": {
+     "client": "G002",
+     "days": 180
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "relationship_coverage",
+   "content": "{\"client\": \"Banyan Foods Group\", \"group_id\": \"G002\", \"as_of\": \"2026-11-15\", \"contacts\": [{\"contact_id\": \"C0006\", \"name\": \"Lina Khan\", \"title\": \"Group CFO\", \"entity\": \"Banyan Foods (M) Sdn Bhd\", \"touchpoints\": 10, \"last_touchpoint\": \"2026-01-18\", \"bankers\": [[\"James Okafor\", 7, \"2025-09-21\"], [\"Laura Pereira\", 3, \"2026-01-18\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0007\", \"name\": \"Siti Tran\", \"title\": \"Group Treasurer\", \"entity\": \"Banyan Foods (M) Sdn Bhd\", \"touchpoints\": 4, \"last_touchpoint\": \"2025-12-21\", \"bankers\": [[\"James Okafor\", 3, \"2025-12-21\"], [\"Laura Pereira\", 1, \"2025-10-10\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0008\", \"name\": \"Omar Iyer\", \"title\": \"CEO\", \"entity\": \"Banyan Foods (M) Sdn Bhd\", \"touchpoints\": 5, \"last_touchpoint\": \"2025-12-03\", \"bankers\": [[\"James Okafor\", 4, \"2025-12-03\"], [\"Laura Pereira\", 1, \"2025-01-22\"]], \"prior_employers\": [], \"board_seats\": [\"Orbiton Satellite\"]}, {\"contact_id\": \"C0009\", \"name\": \"Felix Lee\", \"title\": \"Head of Procurement\", \"entity\": \"Banyan Foods (M) Sdn Bhd\", \"touchpoints\": 7, \"last_touchpoint\": \"2026-03-08\", \"bankers\": [[\"James Okafor\", 4, \"2026-03-08\"], [\"Laura Pereira\", 3, \"2026-02-10\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0010\", \"name\": \"Sophie Kaur\", \"title\": \"Finance Director, United Kingdom\", \"entity\": \"Banyan Foods UK Limited\", \"touchpoints\": 4, \"last_touchpoint\": \"2026-09-14\", \"bankers\": [[\"James Okafor\", 4, \"2026-09-14\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0011\", \"name\": \"Marcus Patel\", \"title\": \"Finance Director, India\", \"entity\": \"Banyan Foods India Private Limited\", \"touchpoints\": 2, \"last_touchpoint\": \"2026-10-11\", \"bankers\": [[\"James Okafor\", 2, \"2026-10-11\"]], \"prior_employers\": [], \"board_seats\": []}], \"not_met_in_window\": [{\"contact_id\": \"C0006\", \"name\": \"Lina Khan\", \"title\": \"Group CFO\", \"entity\": \"Banyan Foods (M) Sdn Bhd\", \"last_touchpoint\": \"2026-01-18\", \"last_banker\": \"Laura Pereira\"}, {\"contact_id\": \"C0007\", \"name\": \"Siti Tran\", \"title\": \"Group Treasurer\", \"entity\": \"Banyan Foods (M) Sdn Bhd\", \"last_touchpoint\": \"2025-12-21\", \"last_banker\": \"James Okafor\"}, {\"contact_id\": \"C0008\", \"name\": \"Omar Iyer\", \"title\": \"CEO\", \"entity\": \"Banyan Foods (M) Sdn Bhd\", \"last_touchpoint\": \"2025-12-03\", \"last_banker\": \"James Okafor\"}, {\"contact_id\": \"C0009\", \"name\": \"Felix Lee\", \"title\": \"Head of Procurement\", \"entity\": \"Banyan Foods (M) Sdn Bhd\", \"last_touchpoint\": \"2026-03-08\", \"last_banker\": \"James Okafor\"}], \"entities_by_product\": {\"ACQ_FIN\": [{\"entity\": \"Banyan Foods Inc.\", \"country\": \"US\", \"since\": \"2025-07-12\", \"coverage_banker\": \"James Okafor\"}], \"CASH_MGMT\": [{\"entity\": \"Banyan Foods (M) Sdn Bhd\", \"country\": \"MY\", \"since\": \"2020-01-23\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Banyan Foods Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"since\": \"2023-01-07\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Banyan Foods UK Limited\", \"country\": \"GB\", \"since\": \"2022-02-12\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Banyan Foods India Private Limited\", \"country\": \"IN\", \"since\": \"2023-04-29\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Banyan Foods Inc.\", \"country\": \"US\", \"since\": \"2019-03-30\", \"coverage_banker\": \"James Okafor\"}], \"FX_HEDGE\": [{\"entity\": \"Banyan Foods India Private Limited\", \"country\": \"IN\", \"since\": \"2025-05-20\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Banyan Foods Inc.\", \"country\": \"US\", \"since\": \"2025-06-02\", \"coverage_banker\": \"James Okafor\"}], \"LIQUIDITY\": [{\"entity\": \"Banyan Foods (M) Sdn Bhd\", \"country\": \"MY\", \"since\": \"2022-05-01\", \"coverage_banker\": \"James Okafor\"}], \"RCF\": [{\"entity\": \"Banyan Foods (M) Sdn Bhd\", \"country\": \"MY\", \"since\": \"2021-05-24\", \"coverage_banker\": \"James Okafor\"}], \"TERM_LOAN\": [{\"entity\": \"Banyan Foods (M) Sdn Bhd\", \"country\": \"MY\", \"since\": \"2021-03-31\", \"coverage_banker\": \"James Okafor\"}]}}",
+   "is_error": false,
+   "ms": 0.3
+  },
+  {
+   "role": "assistant",
+   "text": "**James Okafor has the strongest relationship with Lina Khan [C0006], Group CFO of Banyan Foods [G002].** He accounts for 7 of her 10 touchpoints.\n\n**Touchpoints with the CFO [C0006] (Banyan Foods (M) Sdn Bhd)**\n\n| Banker | Touchpoints | Last touchpoint |\n|---|---|---|\n| James Okafor | 7 | 2025-09-21 |\n| Laura Pereira | 3 | 2026-01-18 (most recent) |\n\n**Evidence**\n- From the relationship coverage report for [G002], as of 2026-11-15.\n- Laura Pereira met the CFO more recently, but James Okafor has far more touchpoints.\n- The CFO is on the list of contacts not met in the last 180 days. Her last touchpoint was 2026-01-18.\n\n**Suggested next step:** James Okafor should re-engage Lina Khan [C0006] soon. He has not met her since 2025-09-21.\n\nITEMS: James Okafor",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:57:01",
+ "finished": "2026-11-30T09:57:11",
+ "parsed": [
+  "James Okafor"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "James Okafor"
+  ]
+ }
+}

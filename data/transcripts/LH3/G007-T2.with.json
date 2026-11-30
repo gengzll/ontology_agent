@@ -1,0 +1,77 @@
+{
+ "case": "LH3:G007-T2",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "How are Granite Infrastructure and Quantafin Software connected?\n\nFinish with one line: ITEMS: <TYPE>: <via> | ...  listing only DIRECT connections, where TYPE is one of SUPPLIER (via = the client's paying legal entity), SHARED_DIRECTOR (via = person), FORMER_EMPLOYEE (via = person) or JV (via = joint-venture name). ITEMS: NONE if you cannot establish any.\n\n[Router hint] route=CONNECTION technology=\"Graph\"; linked entities=[{\"id\": \"G007\", \"name\": \"Granite Infrastructure Group\", \"type\": \"ClientGroup\"}, {\"id\": \"X020\", \"name\": \"Quantafin Software\", \"type\": \"ExternalCompany\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will search the graph for explainable paths between Granite Infrastructure and Quantafin Software.",
+   "tool_use": {
+    "name": "find_connections",
+    "input": {
+     "a": "G007",
+     "b": "X020",
+     "max_hops": 3
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "find_connections",
+   "content": "{\"a\": \"Granite Infrastructure Group\", \"b\": \"Quantafin Software\", \"connections\": [{\"kind\": \"SUPPLIER\", \"via\": \"Granite Infrastructure India Private Limited\", \"hops\": 1, \"explanation\": \"Granite Infrastructure India Private Limited -[PAYS]->(USD 4.4m/yr USD supplier) Quantafin Software\", \"nodes\": [\"E0039\", \"X020\"]}, {\"kind\": \"FORMER_EMPLOYEE\", \"via\": \"Daniel Sato\", \"hops\": 2, \"explanation\": \"Granite Infrastructure India Private Limited <-[WORKS_AT]- Daniel Sato -[PREVIOUSLY_WORKED_AT]-> Quantafin Software\", \"nodes\": [\"E0039\", \"C0037\", \"X020\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Riverside Polymers\", \"hops\": 3, \"explanation\": \"Granite Infrastructure Asia Holdings (Singapore) Pte Ltd -[PAYS]->(USD 34.8m/yr MYR supplier) Riverside Polymers <-[PAYS]-(USD 34.3m/yr USD supplier) Willowmere Education Holdings Limited -[PAYS]->(USD 23.9m/yr USD supplier) Quantafin Software\", \"nodes\": [\"E0040\", \"X009\", \"E0120\", \"X020\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Harrowgate Steel Trading\", \"hops\": 3, \"explanation\": \"Granite Infrastructure (Thailand) Co., Ltd -[PAYS]->(USD 25.0m/yr AED supplier) Harrowgate Steel Trading <-[PAYS]-(USD 22.1m/yr USD supplier) Kestrel Auto Components Asia Holdings (Singapore) Pte Ltd -[PAYS]->(USD 36.9m/yr USD supplier) Quantafin Software\", \"nodes\": [\"E0041\", \"X021\", \"E0069\", \"X020\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Helixon Components\", \"hops\": 3, \"explanation\": \"Granite Infrastructure (Hong Kong) Limited -[PAYS]->(USD 60.2m/yr IDR supplier) Helixon Components <-[PAYS]-(USD 1.6m/yr USD supplier) Redcliff Packaging (M) Sdn Bhd -[PAYS]->(USD 2.7m/yr USD supplier) Quantafin Software\", \"nodes\": [\"E0043\", \"X001\", \"E0108\", \"X020\"]}]}",
+   "is_error": false,
+   "ms": 0.9
+  },
+  {
+   "role": "assistant",
+   "text": "**Granite Infrastructure Group [G007] is connected to Quantafin Software [X020] directly via a supplier payment flow and a former-employee link, plus several indirect payment chains.**\n\n**Direct**\n1. SUPPLIER: Granite Infrastructure India Private Limited [E0039] -PAYS-> Quantafin Software [X020] (USD 4.4m/yr, USD supplier)\n2. FORMER_EMPLOYEE: Granite Infrastructure India Private Limited [E0039] <-WORKS_AT- Daniel Sato [C0037] -PREVIOUSLY_WORKED_AT-> Quantafin Software [X020]\n\n**Indirect (3 hops, via shared suppliers)**\n- Granite Infrastructure Asia Holdings (Singapore) Pte Ltd [E0040] -PAYS-> Riverside Polymers [X009] <-PAYS- Willowmere Education Holdings Limited [E0120] -PAYS-> Quantafin Software [X020]\n- Granite Infrastructure (Thailand) Co., Ltd [E0041] -PAYS-> Harrowgate Steel Trading [X021] <-PAYS- Kestrel Auto Components Asia Holdings (Singapore) Pte Ltd [E0069] -PAYS-> Quantafin Software [X020]\n- Granite Infrastructure (Hong Kong) Limited [E0043] -PAYS-> Helixon Components [X001] <-PAYS- Redcliff Packaging (M) Sdn Bhd [E0108] -PAYS-> Quantafin Software [X020]\n\nSuggested next step: use Daniel Sato [C0037] as a warm contact to discuss supplier payment / SCF terms on the Quantafin flow.\n\nITEMS: SUPPLIER: Granite Infrastructure India Private Limited | FORMER_EMPLOYEE: Daniel Sato",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:54:58",
+ "finished": "2026-11-30T09:55:10",
+ "parsed": [
+  "SUPPLIER: Granite Infrastructure India Private Limited",
+  "FORMER_EMPLOYEE: Daniel Sato"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "FORMER_EMPLOYEE: Daniel Sato",
+   "SUPPLIER: Granite Infrastructure India Private Limited"
+  ]
+ }
+}

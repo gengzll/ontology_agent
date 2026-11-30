@@ -1,0 +1,80 @@
+{
+ "case": "LH2:EV031",
+ "lh": 2,
+ "arm": "without",
+ "driver": "claude-session",
+ "as_of": "2025-11-20",
+ "system": "You are Client Advisor, the bank's current GenAI assistant for frontline bankers in Corporate &\nInvestment Banking. You can search and read unstructured documents only: call reports, annual credit papers,\ndeal tombstones and news headlines. You have NO access to structured systems (payments, product holdings,\nCRM interaction logs, legal-entity ownership, wallet estimates, pipeline) and no client knowledge graph.\nAll data is synthetic demo data; today's date is 2025-11-20.\n\nRules:\n- Ground every statement in retrieved documents and cite document ids in square brackets, e.g. [CR0012].\n- If the documents do not contain the answer, say so plainly instead of guessing.\n- Be concise: a short answer first, then evidence bullets. Use Markdown.\n- Never use information dated after 2025-11-20.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "search_documents",
+  "get_document"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2025-11-20. News about our client Aurora Logistics Group: \"Aurora Logistics Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 1,200m\" [EV031]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE)."
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search for documents on Aurora and this acquisition.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "acquisition Pacific Rim Cold Chain Vietnam financing",
+     "client": "Aurora Logistics Group",
+     "latest": true,
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"acquisition Pacific Rim Cold Chain Vietnam financing\", \"filter_client\": \"Aurora Logistics Group\", \"hits\": [{\"doc_id\": \"EV031\", \"doc_type\": \"News\", \"date\": \"2025-11-20\", \"title\": \"Aurora Logistics Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 1,200m\", \"group_id\": \"G001\", \"score\": 0.636, \"snippet\": \"Aurora Logistics Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 1,200m\"}, {\"doc_id\": \"CR0001\", \"doc_type\": \"CallReport\", \"date\": \"2025-08-05\", \"title\": \"Call report - Aurora Logistics Group - 2025-08-05\", \"group_id\": \"G001\", \"score\": 0.0, \"snippet\": \"Attendees: Isabel Brown (Group CFO); Sarah Lim for the bank. General relationship review; management changes in the finance team were discussed. Walked through our latest digital banking features. Next steps: send market update.\"}, {\"doc_id\": \"D0079\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-02-13\", \"title\": \"Deal D0079\", \"group_id\": \"G001\", \"score\": 0.0, \"snippet\": \"Debt Capital Markets (Bonds) for Aurora Logistics Pty Ltd. Size USD 500m. Team: Sarah Lim, Arun Pillai.\"}, {\"doc_id\": \"D0002\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-06-24\", \"title\": \"Deal D0002\", \"group_id\": \"G001\", \"score\": 0.0, \"snippet\": \"FX Forwards & Hedging for Aurora Logistics UK Limited, following: Aurora Logistics Group agrees to acquire Corvid Analytics (United Kingdom) for USD 1,200m. Counterparty: Corvid Analytics. Size USD 50m. Team: Sarah Lim, Emily Zhou.\"}, {\"doc_id\": \"D0001\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-04-23\", \"title\": \"Deal D0001\", \"group_id\": \"G001\", \"score\": 0.0, \"snippet\": \"M&A Advisory for Aurora Logistics UK Limited, following: Aurora Logistics Group agrees to acquire Corvid Analytics (United Kingdom) for USD 1,200m. Counterparty: Corvid Analytics. Size USD 50m. Team: Sarah Lim, Laura Pereira.\"}, {\"doc_id\": \"EV001\", \"doc_type\": \"News\", \"date\": \"2024-03-12\", \"title\": \"Aurora Logistics Group agrees to acquire Corvid Analytics (United Kingdom) for USD 1,200m\", \"group_id\": \"G001\", \"score\": 0.0, \"snippet\": \"Aurora Logistics Group agrees to acquire Corvid Analytics (United Kingdom) for USD 1,200m\"}], \"note\": \"only documents dated on or before 2025-11-20 are visible\"}",
+   "is_error": false,
+   "ms": 1.4
+  },
+  {
+   "role": "assistant",
+   "text": "Let me read the latest call report for any stated needs.",
+   "tool_use": {
+    "name": "get_document",
+    "input": {
+     "doc_id": "CR0001"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_document",
+   "content": "{\"doc_id\": \"CR0001\", \"type\": \"CallReport\", \"title\": \"Call report - Aurora Logistics Group - 2025-08-05\", \"date\": \"2025-08-05\", \"text\": \"Attendees: Isabel Brown (Group CFO); Sarah Lim for the bank. General relationship review; management changes in the finance team were discussed. Walked through our latest digital banking features. Next steps: send market update.\", \"about\": \"Aurora Logistics Group\", \"author\": \"Sarah Lim\", \"attendees\": [\"Isabel Brown\"]}",
+   "is_error": false,
+   "ms": 0.4
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** The USD 1,200m acquisition of Pacific Rim Cold Chain (Vietnam) [EV031] calls for **Acquisition Finance**, **FX hedging** of the cross-border purchase price, and a **DCM take-out** of any bridge. All three follow patterns Aurora has used with us before.\n\n**Evidence**\n- Aurora has agreed to acquire Pacific Rim Cold Chain (Vietnam) for USD 1,200m [EV031].\n- On the previous USD 1,200m acquisition (Corvid Analytics, UK), we did M&A Advisory [D0001] and FX Forwards & Hedging (USD 50m) [D0002] for Aurora Logistics UK Limited.\n- Aurora Logistics Pty Ltd issued a USD 500m bond with us in Feb 2025 [D0079], so the group uses the bond market.\n- The latest call report (Aug 2025, Group CFO Isabel Brown) was a general relationship review and mentions no financing needs [CR0001].\n\n**Recommended pitch**\n- **ACQ_FIN**: A USD 1.2bn purchase price will very likely need committed acquisition / bridge financing [EV031].\n- **FX_HEDGE**: A cross-border acquisition in Vietnam creates currency exposure between signing and closing. Aurora hedged the previous acquisition with us [D0002].\n- **DCM**: A bond is the natural way to refinance an acquisition bridge, and the group has a recent USD 500m bond with us [D0079].\n\n**Not recommended:** M&A Advisory. The deal is already agreed [EV031], so the advisory mandate is most likely taken.\n\n**Gaps:** No document confirms how the deal will be funded or whether other banks are mandated. Raise this with the CFO, Isabel Brown [CR0001].\n\nRECOMMENDED: ACQ_FIN, FX_HEDGE, DCM",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:55:41",
+ "finished": "2026-11-30T09:55:59",
+ "parsed": [
+  "ACQ_FIN",
+  "FX_HEDGE",
+  "DCM"
+ ],
+ "score": {
+  "precision": 0.333,
+  "recall": 0.5,
+  "f1": 0.4,
+  "tp": 1,
+  "fp": 2,
+  "fn": 1,
+  "truth": [
+   "FX_HEDGE",
+   "MNA"
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "case": "LH3:G001-T5",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What deals have we executed for Aurora Logistics's JV partners and suppliers?\n\nFinish with one line: ITEMS: <deal id> | <deal id> | ...  (ITEMS: NONE if none)\n\n[Router hint] route=SIMILAR_DEALS technology=\"GraphRAG\"; linked entities=[{\"id\": \"G001\", \"name\": \"Aurora Logistics Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull Aurora Logistics related parties and the deals we executed for them.",
+   "tool_use": {
+    "name": "related_parties_and_deals",
+    "input": {
+     "client": "G001"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "related_parties_and_deals",
+   "content": "{\"client\": \"Aurora Logistics Group\", \"group_id\": \"G001\", \"related_parties\": [{\"id\": \"X021\", \"name\": \"Harrowgate Steel Trading\", \"type\": \"ExternalCompany\", \"relation\": \"JV partner\", \"why\": \"Aurora-Harrowgate JV with Aurora Logistics UK Limited\"}, {\"id\": \"X002\", \"name\": \"Monsoon Freight Lines\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"X005\", \"name\": \"Verdant Packaging Co\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"G010\", \"name\": \"Jadeport Maritime Group\", \"type\": \"ClientGroup\", \"relation\": \"trading partner\", \"why\": \"client-to-client payment flows\"}], \"deals_for_related_parties\": [{\"deal_id\": \"D0053\", \"date\": \"2026-04-20\", \"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"size_usd\": 50000000.0, \"summary\": \"Interest Rate Swaps for Jadeport Maritime (M) Sdn Bhd, following: Jadeport Maritime Group approves USD 400m capacity expansion in Malaysia. Size USD 50m. Team: Anna Schmidt, Emily Zhou.\", \"client\": \"Jadeport Maritime (M) Sdn Bhd\", \"related_via\": \"trading partner: client-to-client payment flows\", \"related_party\": \"Jadeport Maritime Group\"}, {\"deal_id\": \"D0052\", \"date\": \"2026-04-06\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"size_usd\": 100000000.0, \"summary\": \"Term Loan / Project Finance for Jadeport Maritime (M) Sdn Bhd, following: Jadeport Maritime Group approves USD 400m capacity expansion in Malaysia. Size USD 100m. Team: Anna Schmidt, Arun Pillai.\", \"client\": \"Jadeport Maritime (M) Sdn Bhd\", \"related_via\": \"trading partner: client-to-client payment flows\", \"related_party\": \"Jadeport Maritime Group\"}, {\"deal_id\": \"D0094\", \"date\": \"2024-11-09\", \"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"size_usd\": 100000000.0, \"summary\": \"FX Forwards & Hedging for Jadeport Maritime Vietnam Co., Ltd. Size USD 100m. Team: Anna Schmidt, Emily Zhou.\", \"client\": \"Jadeport Maritime Vietnam Co., Ltd\", \"related_via\": \"trading partner: client-to-client payment flows\", \"related_party\": \"Jadeport Maritime Group\"}], \"own_deals\": [{\"deal_id\": \"D0058\", \"date\": \"2026-03-24\", \"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"size_usd\": 20000000.0, \"summary\": \"M&A Advisory for Aurora Logistics Vietnam Co., Ltd, following: Aurora Logistics Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 1,200m. Counterparty: Pacific Rim Cold Chain. Size USD 20m. Team: Sarah Lim, David Ng.\", \"client\": \"Aurora Logistics Vietnam Co., Ltd\"}, {\"deal_id\": \"D0059\", \"date\": \"2025-12-26\", \"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"size_usd\": 50000000.0, \"summary\": \"FX Forwards & Hedging for Aurora Logistics Vietnam Co., Ltd, following: Aurora Logistics Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 1,200m. Counterparty: Pacific Rim Cold Chain. Size USD 50m. Team: Sarah Lim, Emily Zhou.\", \"client\": \"Aurora Logistics Vietnam Co., Ltd\"}, {\"deal_id\": \"D0079\", \"date\": \"2025-02-13\", \"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"size_usd\": 500000000.0, \"summary\": \"Debt Capital Markets (Bonds) for Aurora Logistics Pty Ltd. Size USD 500m. Team: Sarah Lim, Arun Pillai.\", \"client\": \"Aurora Logistics Pty Ltd\"}, {\"deal_id\": \"D0002\", \"date\": \"2024-06-24\", \"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"size_usd\": 50000000.0, \"summary\": \"FX Forwards & Hedging for Aurora Logistics UK Limited, following: Aurora Logistics Group agrees to acquire Corvid Analytics (United Kingdom) for USD 1,200m. Counterparty: Corvid Analytics. Size USD 50m. Team: Sarah Lim, Emily Zhou.\", \"client\": \"Aurora Logistics UK Limited\"}, {\"deal_id\": \"D0001\", \"date\": \"2024-04-23\", \"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"size_usd\": 50000000.0, \"summary\": \"M&A Advisory for Aurora Logistics UK Limited, following: Aurora Logistics Group agrees to acquire Corvid Analytics (United Kingdom) for USD 1,200m. Counterparty: Corvid Analytics. Size USD 50m. Team: Sarah Lim, Laura Pereira.\", \"client\": \"Aurora Logistics UK Limited\"}]}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check whether Jadeport Maritime is actually a supplier to Aurora Logistics or only a trading partner.",
+   "tool_use": {
+    "name": "find_connections",
+    "input": {
+     "a": "G001",
+     "b": "G010",
+     "max_hops": 2
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "find_connections",
+   "content": "{\"a\": \"Aurora Logistics Group\", \"b\": \"Jadeport Maritime Group\", \"connections\": [{\"kind\": \"SUPPLIER\", \"via\": \"Aurora Logistics Holdings Limited\", \"hops\": 1, \"explanation\": \"Aurora Logistics Holdings Limited <-[PAYS]-(USD 23.7m/yr USD supplier) Jadeport Maritime Asia Holdings (Hong Kong) Limited\", \"nodes\": [\"E0001\", \"E0063\"]}]}",
+   "is_error": false,
+   "ms": 0.4
+  },
+  {
+   "role": "assistant",
+   "text": "**We have executed no deals for Aurora Logistics' [G001] JV partners or suppliers.** All three are external companies with no deals recorded with us.\n\n**JV partners and suppliers (no deals with us)**\n- **JV partner:** Harrowgate Steel Trading [X021], through the Aurora-Harrowgate JV with Aurora Logistics UK Limited.\n- **Supplier:** Monsoon Freight Lines [X002], inferred from supplier payments.\n- **Supplier:** Verdant Packaging Co [X005], inferred from supplier payments.\n\n**Not in scope, but related: Jadeport Maritime Group [G010]**\n- Jadeport is a trading partner, not a supplier. The money flows the other way: Jadeport Maritime Asia Holdings (Hong Kong) Limited [E0063] -PAYS-> Aurora Logistics Holdings Limited [E0001], about USD 23.7m/yr. So Aurora is Jadeport's supplier.\n- We have executed three deals for Jadeport:\n  - [D0053] Interest Rate Swaps, USD 50m, 2026-04-20, for Jadeport Maritime (M) Sdn Bhd\n  - [D0052] Term Loan / Project Finance, USD 100m, 2026-04-06, for Jadeport Maritime (M) Sdn Bhd\n  - [D0094] FX Forwards & Hedging, USD 100m, 2024-11-09, for Jadeport Maritime Vietnam Co., Ltd\n\n**Suggested next step:** Treat Harrowgate [X021], Monsoon [X002] and Verdant [X005] as prospects. Use Aurora's supplier flows and the JV as the way in.\n\nITEMS: NONE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:55:53",
+ "finished": "2026-11-30T09:56:10",
+ "parsed": [],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": []
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "case": "LH1:G016",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Pinewood Steelworks Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G016\", \"name\": \"Pinewood Steelworks Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the graph cross-sell signals for this client.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G016",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Pinewood Steelworks Group\", \"group_id\": \"G016\", \"next_best_actions\": [{\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"score\": 0.689, \"signals\": [\"CALL_REPORT_INTENT\", \"PEER_ADOPTION\", \"PIPELINE\", \"UNHEDGED_FX_FLOWS\"], \"sources\": [\"call reports\", \"payments\", \"peers\", \"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"E0103\", \"X021\", \"X009\", \"X002\", \"CR0082\", \"OP017\"], \"evidence\": [\"USD 57.1m/yr of third-party payments in HKD (functional ccy INR)\", \"USD 44.6m/yr of third-party payments in AUD (functional ccy INR)\", \"USD 2.4m/yr of third-party payments in AED (functional ccy INR)\", \"No FX hedging product held with us\", \"Call report CR0082 (2026-09-07): \\\"Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes.\\\"\", \"Open pipeline OP017 at stage Qualified\", \"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"product_code\": \"VIRTUAL_ACCT\", \"product\": \"Virtual Accounts\", \"family\": \"TB\", \"score\": 0.16, \"signals\": [\"WALLET_GAP\"], \"sources\": [\"wallet\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"TB wallet USD 3.2m with only 6% share of wallet\"]}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"score\": 0.09, \"signals\": [\"FLOATING_DEBT_UNHEDGED\"], \"sources\": [\"holdings\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}], \"all_signals\": [{\"signal\": \"UNHEDGED_FX_FLOWS\", \"product\": \"FX_HEDGE\", \"strength\": 1, \"node_ids\": [\"E0103\", \"X021\", \"X009\", \"X002\"], \"evidence\": [\"USD 57.1m/yr of third-party payments in HKD (functional ccy INR)\", \"USD 44.6m/yr of third-party payments in AUD (functional ccy INR)\", \"USD 2.4m/yr of third-party payments in AED (functional ccy INR)\", \"No FX hedging product held with us\"]}, {\"signal\": \"FLOATING_DEBT_UNHEDGED\", \"product\": \"IRS_HEDGE\", \"strength\": 0.6, \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"VIRTUAL_ACCT\", \"strength\": 0.8, \"evidence\": [\"TB wallet USD 3.2m with only 6% share of wallet\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"FX_HEDGE\", \"strength\": 1.0, \"doc_id\": \"CR0082\", \"evidence\": [\"Call report CR0082 (2026-09-07): \\\"Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes.\\\"\"]}, {\"signal\": \"DECLINED_INTENT\", \"product\": \"SCF\", \"strength\": -1.0, \"doc_id\": \"CR0082\", \"evidence\": [\"Call report CR0082 (2026-09-07): \\\"Procurement declined supplier financing; suppliers are paid on cash terms by policy.\\\"\"]}, {\"signal\": \"PIPELINE\", \"product\": \"FX_HEDGE\", \"strength\": 0.8, \"opp_id\": \"OP017\", \"evidence\": [\"Open pipeline OP017 at stage Qualified\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"FX_HEDGE\", \"strength\": 0.5, \"evidence\": [\"15 of 30 client groups hold FX Forwards & Hedging\"]}], \"suppressed_by_client_statement\": [{\"signal\": \"DECLINED_INTENT\", \"product\": \"SCF\", \"strength\": -1.0, \"doc_id\": \"CR0082\", \"evidence\": [\"Call report CR0082 (2026-09-07): \\\"Procurement declined supplier financing; suppliers are paid on cash terms by policy.\\\"\"]}], \"recent_events\": [{\"event_id\": \"EV047\", \"group_id\": \"G016\", \"date\": \"2026-11-06\", \"event_type\": \"MGMT_CHANGE\", \"headline\": \"Pinewood Steelworks Group appoints new Group CFO\", \"country\": \"IN\", \"amount_usd\": 0.0, \"counterparty\": []}, {\"event_id\": \"EV016\", \"group_id\": \"G016\", \"date\": \"2024-07-29\", \"event_type\": \"IPO_PLAN\", \"headline\": \"Pinewood Steelworks Group hires advisers for potential USD 400m listing of its regional unit\", \"country\": \"IN\", \"amount_usd\": 400000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Pinewood Steelworks India Private Limited (IN)\", \"Pinewood Steelworks (M) Sdn Bhd (MY)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 5533560.0, \"share\": 0.135}, \"TB\": {\"wallet_usd\": 3194805.0, \"share\": 0.065}, \"Markets\": {\"wallet_usd\": 2658484.0, \"share\": 0.128}}}",
+   "is_error": false,
+   "ms": 1.3
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check what the recent CFO change [EV047] implies under the event playbook.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV047"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV047\", \"group_id\": \"G016\", \"date\": \"2026-11-06\", \"event_type\": \"MGMT_CHANGE\", \"headline\": \"Pinewood Steelworks Group appoints new Group CFO\", \"country\": \"IN\", \"amount_usd\": 0.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": null, \"product\": null, \"family\": \"Relationship\", \"rule\": \"Relationship action: brief and meet the new executive\", \"condition\": \"always\", \"evidence\": \"applies to every event of this type\"}], \"rejected_by_context\": [], \"relationship_context\": [\"Felix Walker (Group CFO) previously Group Treasurer at Aurora Logistics Holdings Limited - a client where Sarah Lim has 15 touchpoints; ask for a warm intro\"]}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Top 3 to pitch now for Pinewood Steelworks Group [G016]:** FX Forwards & Hedging (by far the strongest), Virtual Accounts, Interest Rate Swaps.\n\n1. **FX_HEDGE - FX Forwards & Hedging (Markets)** - score 0.689\n   - Source: payments. The group's functional currency is INR, but it makes third-party payments of USD 57.1m/yr in HKD, USD 44.6m/yr in AUD and USD 2.4m/yr in AED [E0103, X021, X009, X002]. It holds no FX hedging product with us.\n   - Source: call reports. In [CR0082] (2026-09-07): \"Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes.\"\n   - Source: pipeline. Opportunity [OP017] is open at the Qualified stage.\n   - Source: peers. 15 of 30 client groups hold this product.\n2. **VIRTUAL_ACCT - Virtual Accounts (TB)** - score 0.16\n   - Source: wallet. The TB wallet is USD 3.2m and our share of it is only 6.5%.\n3. **IRS_HEDGE - Interest Rate Swaps (Markets)** - score 0.09\n   - Source: holdings. The group has a term loan with us and no interest-rate hedge in place.\n\n**Suppressed:** SCF (Supply Chain Finance). In [CR0082] procurement declined supplier financing because suppliers are paid on cash terms by policy.\n\n**Context:** a new Group CFO was appointed on 2026-11-06 [EV047]. The playbook says to brief and meet the new executive. Felix Walker (Group CFO) was previously Group Treasurer at Aurora Logistics Holdings Limited, a client where Sarah Lim has 15 touchpoints, so a warm intro is possible.\n\n**Suggested next step:** Ask Sarah Lim for a warm intro to Felix Walker, and use that first meeting to progress the FX hedging programme [OP017].\n\nRECOMMENDED: FX_HEDGE, VIRTUAL_ACCT, IRS_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T09:55:31",
+ "finished": "2026-11-30T09:55:44",
+ "parsed": [
+  "FX_HEDGE",
+  "VIRTUAL_ACCT",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 3,
+  "fn": 0,
+  "hits": 0,
+  "truth": [],
+  "declined_pushed": 0
+ }
+}

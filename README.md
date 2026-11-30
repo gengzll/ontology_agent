@@ -164,6 +164,24 @@ Web 界面里有三个标签页，分别对应三个 lighthouse：**LH1 · Cross
 
 数据由 `ontology_agent/experiments/cases.py` 生成（接口为 `/api/lh?n=1|2|3`），和实验报告使用同一套计算，测试会校验逐案例数字加总后与报告一致。
 
+### 真实 Agent 循环记录（每个 LH 案例都有）
+
+三个 LH 标签页里的每个案例，底部都有一块"Actual agent loops"，展示同一个问题交给两个 LLM Agent 后的完整循环：
+
+```
+系统提示 → 银行家的问题（输入）→ Agent 发起工具调用 → 工具真实返回的结果 → ……（最多 10 次）→ Agent 的最终回答（输出）
+```
+
+| | 没有本体：Client Advisor Agent | 有本体：图谱 Agent |
+|---|---|---|
+| 可用工具 | 只有 `search_documents` 和 `get_document`（文档 RAG）；拿不到本体抽取的意图 | 17 个本体/图谱工具。LH2 只开放能"按事件当天"计算的工具，避免看到事后信息 |
+| 日期限制 | LH2 只能看到事件当天及之前的文档 | 同左 |
+| 输出 | 最后一行是机器可读的 `RECOMMENDED: ...` 或 `ITEMS: ...`，用来和隐藏的标准答案自动比对打分 | 同左 |
+
+- 循环记录存放在 `data/transcripts/LH{1,2,3}/<case>.{with,without}.json`，汇总指标在 `data/transcripts/summary.json`，共 142 个案例 × 2 个 Agent = 284 条。
+- **这些记录是怎么生成的：** 每一轮 LLM 的决策和回答由 Claude（开发会话中的子 Agent）充当 Agent 的模型来完成。它们通过 `python -m ontology_agent.agent.transcripts start/call/final` 逐步驱动循环；工具结果都是真实工具的原样输出。生成时的规则是：只能使用当前案例的工具结果，不读取任何文件，每个案例都视为全新对话。
+- **用 API 重跑：** 设置 `ANTHROPIC_API_KEY` 后执行 `python -m ontology_agent.agent.transcripts run-api`，会走同一个循环（`claude-opus-5-5`），生成格式完全相同的记录并覆盖原文件。
+
 ## 6. Demo 演示脚本（约 10 分钟）
 
 1. **Ask → Opportunity**："What opportunity is implied by Aurora Logistics' subsidiaries, flows, wallet and recent events?" 展示多源证据、事件驱动的推荐，以及被信贷闸门拦下的产品。
