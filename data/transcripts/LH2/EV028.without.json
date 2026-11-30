@@ -1,0 +1,39 @@
+{
+ "case": "LH2:EV028",
+ "lh": 2,
+ "arm": "without",
+ "driver": "claude-session",
+ "as_of": "2025-12-11",
+ "system": "You are Client Advisor, the bank's current GenAI assistant for frontline bankers in Corporate &\nInvestment Banking. You can search and read unstructured documents only: call reports, annual credit papers,\ndeal tombstones and news headlines. You have NO access to structured systems (payments, product holdings,\nCRM interaction logs, legal-entity ownership, wallet estimates, pipeline) and no client knowledge graph.\nAll data is synthetic demo data; today's date is 2025-12-11.\n\nRules:\n- Ground every statement in retrieved documents and cite document ids in square brackets, e.g. [CR0012].\n- If the documents do not contain the answer, say so plainly instead of guessing.\n- Be concise: a short answer first, then evidence bullets. Use Markdown.\n- Never use information dated after 2025-12-11.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "search_documents",
+  "get_document"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2025-12-11. News about our client Jadeport Maritime Group: \"Jadeport Maritime Group approves USD 400m capacity expansion in Malaysia\" [EV028]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE)."
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search the documents on Jadeport Maritime Group for context on the expansion.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Jadeport Maritime capacity expansion Malaysia financing capex",
+     "client": "Jadeport Maritime Group",
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Jadeport Maritime capacity expansion Malaysia financing capex\", \"filter_client\": \"Jadeport Maritime Group\", \"hits\": [{\"doc_id\": \"EV028\", \"doc_type\": \"News\", \"date\": \"2025-12-11\", \"title\": \"Jadeport Maritime Group approves USD 400m capacity expansion in Malaysia\", \"group_id\": \"G010\", \"score\": 0.77, \"snippet\": \"Jadeport Maritime Group approves USD 400m capacity expansion in Malaysia\"}, {\"doc_id\": \"D0094\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-11-09\", \"title\": \"Deal D0094\", \"group_id\": \"G010\", \"score\": 0.282, \"snippet\": \"FX Forwards & Hedging for Jadeport Maritime Vietnam Co., Ltd. Size USD 100m. Team: Anna Schmidt, Emily Zhou.\"}], \"note\": \"only documents dated on or before 2025-12-11 are visible\"}",
+   "is_error": false,
+   "ms": 1.4
+  }
+ ],
+ "status": "running",
+ "started": "2026-11-30T12:11:08"
+}

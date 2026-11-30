@@ -55,8 +55,32 @@
    "content": "{\"query\": \"acquisition financing M&A advisory FX hedging\", \"filter_client\": \"Banyan Foods Group\", \"hits\": [], \"note\": \"only documents dated on or before 2025-04-12 are visible\"}",
    "is_error": false,
    "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch buy-side M&A advisory, acquisition financing and FX hedging to Banyan Foods Group [G002] for the Orbiton Satellite [X012] acquisition.**\n\nEvent [EV014] (2025-04-12, ACQUISITION, US): Banyan Foods Group has agreed to acquire Orbiton Satellite for USD 1,200m.\n\n**Recommended**\n- **MNA - M&A Advisory (GB).** The playbook rule is \"Buy-side advisory on the acquisition\". We have had no M&A mandate with the group in the prior 18 months, so there is room to win the buy-side role.\n- **ACQ_FIN - Acquisition Finance (GB).** The playbook rule is \"Leverage headroom (<3.5x) to fund the deal\". Leverage is 2.0x against the 3.5x threshold, so the group can take on debt to fund the USD 1,200m purchase.\n- **FX_HEDGE - FX Forwards & Hedging (Markets).** The playbook rule is \"Target currency differs from functional currency\". Buying a US target creates USD exposure against the group's functional currency, MYR.\n\n**Rejected by context**\n- **CASH_MGMT.** The \"No TB footprint in target country\" rule does not apply: we already bank Banyan Foods Inc. in the United States.\n\n**Caveat:** I found no call reports for [G002] on or before 2025-04-12, so there is no client statement either supporting or declining these products.\n\n**Suggested next step:** Brief the CFO on a combined buy-side advisory, acquisition financing and USD/MYR deal-contingent hedging package.\n\nRECOMMENDED: MNA, ACQ_FIN, FX_HEDGE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:53"
+ "status": "done",
+ "started": "2026-11-30T12:10:53",
+ "finished": "2026-11-30T12:11:07",
+ "parsed": [
+  "MNA",
+  "ACQ_FIN",
+  "FX_HEDGE"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "truth": [
+   "ACQ_FIN",
+   "FX_HEDGE",
+   "MNA"
+  ]
+ }
 }
