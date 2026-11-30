@@ -46,8 +46,67 @@
    "content": "{\"client\": \"Umberstone Mining Group\", \"group_id\": \"G021\", \"next_best_actions\": [{\"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"family\": \"GB\", \"score\": 0.961, \"signals\": [\"CALL_REPORT_INTENT\", \"PIPELINE\"], \"sources\": [\"call reports\", \"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"CR0107\", \"CR0108\", \"CR0109\", \"CR0110\", \"CR0111\", \"CR0112\", \"OP021\"], \"evidence\": [\"Call report CR0107 (2026-06-25): \\\"The CFO indicated the group is evaluating refinancing of its bonds maturing next year and asked for our view on a new USD bond issue.\\\"\", \"Call report CR0108 (2026-07-26): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\", \"Call report CR0109 (2026-08-02): \\\"The CFO indicated the group is evaluating refinancing of its bonds maturing next year and asked for our view on a new USD bond issue.\\\"\", \"Call report CR0110 (2026-08-09): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\", \"Call report CR0111 (2026-10-07): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\", \"Call report CR0112 (2026-10-27): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\", \"Open pipeline OP021 at stage Identified\"]}, {\"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"family\": \"TB\", \"score\": 0.647, \"signals\": [\"CALL_REPORT_INTENT\", \"PIPELINE\", \"SUPPLIER_CONCENTRATION\"], \"sources\": [\"call reports\", \"payments\", \"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"X021\", \"X007\", \"X022\", \"X001\", \"X005\", \"X004\", \"CR0108\", \"OP020\"], \"evidence\": [\"6 suppliers >= USD 10m/yr, total USD 160m\", \"Supplier Mistral Chemicals Asia: USD 37.0m/yr\", \"Supplier Helixon Components: USD 35.8m/yr\", \"Supplier Verdant Packaging Co: USD 26.4m/yr\", \"No Supply Chain Finance programme\", \"Call report CR0108 (2026-07-26): \\\"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\\\"\", \"Open pipeline OP020 at stage Qualified\"]}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"score\": 0.09, \"signals\": [\"FLOATING_DEBT_UNHEDGED\"], \"sources\": [\"holdings\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}, {\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"score\": 0.05, \"signals\": [\"PEER_ADOPTION\"], \"sources\": [\"peers\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"all_signals\": [{\"signal\": \"SUPPLIER_CONCENTRATION\", \"product\": \"SCF\", \"strength\": 1, \"node_ids\": [\"X021\", \"X007\", \"X022\", \"X001\", \"X005\", \"X004\"], \"evidence\": [\"6 suppliers >= USD 10m/yr, total USD 160m\", \"Supplier Mistral Chemicals Asia: USD 37.0m/yr\", \"Supplier Helixon Components: USD 35.8m/yr\", \"Supplier Verdant Packaging Co: USD 26.4m/yr\", \"No Supply Chain Finance programme\"]}, {\"signal\": \"FLOATING_DEBT_UNHEDGED\", \"product\": \"IRS_HEDGE\", \"strength\": 0.6, \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"DCM\", \"strength\": 1.0, \"doc_id\": \"CR0107\", \"evidence\": [\"Call report CR0107 (2026-06-25): \\\"The CFO indicated the group is evaluating refinancing of its bonds maturing next year and asked for our view on a new USD bond issue.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"SCF\", \"strength\": 1.0, \"doc_id\": \"CR0108\", \"evidence\": [\"Call report CR0108 (2026-07-26): \\\"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"DCM\", \"strength\": 1.0, \"doc_id\": \"CR0108\", \"evidence\": [\"Call report CR0108 (2026-07-26): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"DCM\", \"strength\": 1.0, \"doc_id\": \"CR0109\", \"evidence\": [\"Call report CR0109 (2026-08-02): \\\"The CFO indicated the group is evaluating refinancing of its bonds maturing next year and asked for our view on a new USD bond issue.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"DCM\", \"strength\": 1.0, \"doc_id\": \"CR0110\", \"evidence\": [\"Call report CR0110 (2026-08-09): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"DCM\", \"strength\": 1.0, \"doc_id\": \"CR0111\", \"evidence\": [\"Call report CR0111 (2026-10-07): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"DCM\", \"strength\": 1.0, \"doc_id\": \"CR0112\", \"evidence\": [\"Call report CR0112 (2026-10-27): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\"]}, {\"signal\": \"PIPELINE\", \"product\": \"SCF\", \"strength\": 0.8, \"opp_id\": \"OP020\", \"evidence\": [\"Open pipeline OP020 at stage Qualified\"]}, {\"signal\": \"PIPELINE\", \"product\": \"DCM\", \"strength\": 0.8, \"opp_id\": \"OP021\", \"evidence\": [\"Open pipeline OP021 at stage Identified\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TRADE_FIN\", \"strength\": 0.5, \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"suppressed_by_client_statement\": [], \"recent_events\": [{\"event_id\": \"EV048\", \"group_id\": \"G021\", \"date\": \"2026-09-30\", \"event_type\": \"SUPPLY_CHAIN_SHIFT\", \"headline\": \"Umberstone Mining Group shifts sourcing of key inputs to suppliers in Singapore\", \"country\": \"SG\", \"amount_usd\": 50000000.0, \"counterparty\": []}, {\"event_id\": \"EV021\", \"group_id\": \"G021\", \"date\": \"2024-07-31\", \"event_type\": \"MARKET_EXPANSION\", \"headline\": \"Umberstone Mining Group announces entry into Thailand with new distribution hub\", \"country\": \"TH\", \"amount_usd\": 200000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Umberstone Mining Pty Ltd (AU)\", \"Umberstone Mining FZE (AE)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 12826138.0, \"share\": 0.158}, \"TB\": {\"wallet_usd\": 7099666.0, \"share\": 0.215}, \"Markets\": {\"wallet_usd\": 9762360.0, \"share\": 0.238}}}",
    "is_error": false,
    "ms": 1.0
+  },
+  {
+   "role": "assistant",
+   "text": "The recent sourcing shift to Singapore may imply TB or Markets needs, so I will check the event playbook for EV048.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV048"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV048\", \"group_id\": \"G021\", \"date\": \"2026-09-30\", \"event_type\": \"SUPPLY_CHAIN_SHIFT\", \"headline\": \"Umberstone Mining Group shifts sourcing of key inputs to suppliers in Singapore\", \"country\": \"SG\", \"amount_usd\": 50000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"family\": \"TB\", \"rule\": \"Onboard new supplier base onto SCF\", \"condition\": \"no_scf_product\", \"evidence\": \"no SCF programme\"}, {\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"rule\": \"Supplier invoices in new currency\", \"condition\": \"cross_currency\", \"evidence\": \"SGD exposure vs functional ccy AUD\"}], \"rejected_by_context\": [{\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"rule\": \"New import corridor\", \"condition\": \"trade_intensive_industry\", \"evidence\": \"industry Mining\"}], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check current holdings to see whether FX or rate hedging is already in place.",
+   "tool_use": {
+    "name": "get_product_holdings",
+    "input": {
+     "client": "G021"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_product_holdings",
+   "content": "{\"client\": \"Umberstone Mining Group\", \"group_id\": \"G021\", \"holdings\": [{\"entity_id\": \"E0115\", \"entity\": \"Umberstone Mining Pty Ltd\", \"country\": \"AU\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2019-12-23\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0115\", \"entity\": \"Umberstone Mining Pty Ltd\", \"country\": \"AU\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2022-10-31\", \"limit_usd\": 100000000.0}, {\"entity_id\": \"E0115\", \"entity\": \"Umberstone Mining Pty Ltd\", \"country\": \"AU\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"since\": \"2021-03-28\", \"limit_usd\": 50000000.0}, {\"entity_id\": \"E0115\", \"entity\": \"Umberstone Mining Pty Ltd\", \"country\": \"AU\", \"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"since\": \"2026-01-18\", \"limit_usd\": 0.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Revolving Credit Facility\", \"Term Loan / Project Finance\"], \"TB\": [\"Cash Management & Operating Accounts\"], \"Markets\": [\"FX Forwards & Hedging\"]}}",
+   "is_error": false,
+   "ms": 37.4
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** For Umberstone Mining Group [G021], pitch **DCM** first (the bond refinancing has come up repeatedly), then **Supply Chain Finance**, then **Interest Rate Swaps**.\n\n**1. DCM - Debt Capital Markets (Bonds) (GB), score 0.961**\n- **Client intent (call reports):** six call reports between June and October 2026 [CR0107, CR0108, CR0109, CR0110, CR0111, CR0112] record the same need. In them, \"The CFO indicated the group is evaluating refinancing of its bonds maturing next year and asked for our view on a new USD bond issue.\" They also record \"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\" The latest is from 2026-10-27.\n- **Pipeline:** opportunity [OP021] is still only at stage Identified, so it needs to move forward.\n\n**2. SCF - Supply Chain Finance (TB), score 0.647**\n- **Client intent:** [CR0108] (2026-07-26): \"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\"\n- **Payments:** 6 suppliers are each paid at least USD 10m/yr, USD 160m in total. The largest are Mistral Chemicals Asia (USD 37.0m), Helixon Components (USD 35.8m) and Verdant Packaging Co (USD 26.4m) [X021, X007, X022, X001, X005, X004].\n- **Event:** the client shifted sourcing of key inputs to suppliers in Singapore on 2026-09-30 [EV048]. The playbook says to onboard the new supplier base onto SCF because there is no SCF programme.\n- **Pipeline:** opportunity [OP020] is at stage Qualified.\n\n**3. IRS_HEDGE - Interest Rate Swaps (Markets), score 0.09**\n- **Holdings:** Umberstone Mining Pty Ltd [E0115] has a USD 50m term loan with us and no interest-rate hedge.\n- Rate hedging also fits the planned bond refinancing.\n\n**Other items**\n- **FX_HEDGE:** the [EV048] playbook flags new SGD exposure against the AUD functional currency. The client already holds FX Hedging with us at [E0115] (since 2026-01-18), so treat this as extending the existing programme to SGD, not as a new product.\n- **TRADE_FIN:** rejected by the [EV048] playbook because Mining is not a trade-intensive industry. Otherwise it has peer adoption only.\n- No product is suppressed by a client statement or a credit gate.\n\n**Suggested next step:** Move [OP021] forward by sending the CFO our view on a new USD bond issue for the refinancing, and progress [OP020] with an SCF proposal that includes the new Singapore suppliers.\n\nRECOMMENDED: DCM, SCF, IRS_HEDGE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:12:20"
+ "status": "done",
+ "started": "2026-11-30T12:12:20",
+ "finished": "2026-11-30T12:12:41",
+ "parsed": [
+  "DCM",
+  "SCF",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 1,
+  "fn": 0,
+  "hits": 2,
+  "truth": [
+   "DCM",
+   "SCF"
+  ],
+  "declined_pushed": 0
+ }
 }

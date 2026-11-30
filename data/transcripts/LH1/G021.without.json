@@ -67,8 +67,33 @@
    "content": "{\"doc_id\": \"CR0108\", \"type\": \"CallReport\", \"title\": \"Call report - Umberstone Mining Group - 2026-07-26\", \"date\": \"2026-07-26\", \"text\": \"Attendees: Omar Mueller (Group Treasurer), Sophie Walker (Group CFO); Sarah Lim for the bank. General relationship review; management changes in the finance team were discussed. Client appreciated the recent market update session. Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing. Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1. Next steps: send market update.\", \"about\": \"Umberstone Mining Group\", \"author\": \"Sarah Lim\", \"attendees\": [\"Omar Mueller\", \"Sophie Walker\"]}",
    "is_error": false,
    "ms": 0.3
+  },
+  {
+   "role": "assistant",
+   "text": "**Top pitches for Umberstone Mining Group:**\n1. Debt Capital Markets, to refinance the bonds maturing next year.\n2. Supply Chain Finance.\n3. Trade Finance, linked to the new Singapore suppliers.\n\n1. **DCM - Debt Capital Markets (Bonds)**\n   - The CFO said the group is evaluating refinancing of its bonds maturing next year and asked for our view on a new USD bond issue [CR0107] (2026-06-25), [CR0109] (2026-08-02).\n   - Treasury is preparing a refinancing plan and wants to tap the debt capital markets in H1. This was repeated at four calls: [CR0108], [CR0110], [CR0111], and [CR0112] (2026-10-27, CEO).\n   - Net debt is USD 4,802m at 3.1x leverage, rated BBB [CP021].\n\n2. **SCF - Supply Chain Finance**\n   - Procurement wants to extend supplier payment terms without hurting the supply base and is interested in supplier financing [CR0108].\n   - The group is also shifting sourcing of key inputs to suppliers in Singapore [EV048], discussed at [CR0111] and [CR0112]. That makes a supplier programme timely.\n\n3. **TRADE_FIN - Trade Finance (LC / Guarantees)**\n   - The move to new Singapore suppliers [EV048] may create cross-border LC or guarantee needs.\n   - This is my inference from the news. No explicit request is documented.\n\n**Context**\n- Existing facilities with us: RCF USD 100m and Term Loan USD 50m [CP021].\n- I have no access to product holdings or pipeline data, so I cannot confirm whether a DCM mandate is already in progress.\n\nRECOMMENDED: DCM, SCF, TRADE_FIN",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:12:14"
+ "status": "done",
+ "started": "2026-11-30T12:12:14",
+ "finished": "2026-11-30T12:12:30",
+ "parsed": [
+  "DCM",
+  "SCF",
+  "TRADE_FIN"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 1,
+  "fn": 0,
+  "hits": 2,
+  "truth": [
+   "DCM",
+   "SCF"
+  ],
+  "declined_pushed": 0
+ }
 }
