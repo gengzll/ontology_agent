@@ -1,0 +1,70 @@
+{
+ "case": "LH1:G024",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Xenara Battery Tech Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G024\", \"name\": \"Xenara Battery Tech Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the graph-based cross-sell signals for Xenara Battery Tech Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G024",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Xenara Battery Tech Group\", \"group_id\": \"G024\", \"next_best_actions\": [{\"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"family\": \"GB\", \"score\": 0.698, \"signals\": [\"CALL_REPORT_INTENT\", \"PIPELINE\"], \"sources\": [\"call reports\", \"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"CR0127\", \"CR0128\", \"OP023\"], \"evidence\": [\"Call report CR0127 (2026-06-28): \\\"Management is actively screening acquisition targets in Southeast Asia and would welcome M&A ideas.\\\"\", \"Call report CR0128 (2026-09-06): \\\"The CEO hinted at a bolt-on acquisition to consolidate the regional market.\\\"\", \"Open pipeline OP023 at stage Proposal\"]}, {\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"score\": 0.629, \"signals\": [\"CALL_REPORT_INTENT\", \"PEER_ADOPTION\", \"UNHEDGED_FX_FLOWS\"], \"sources\": [\"call reports\", \"payments\", \"peers\"], \"in_pipeline\": false, \"node_ids\": [\"E0123\", \"X002\", \"X005\", \"X007\", \"E0124\", \"X010\", \"CR0128\"], \"evidence\": [\"USD 49.3m/yr of third-party payments in HKD (functional ccy CNY)\", \"USD 40.3m/yr of third-party payments in MXN (functional ccy CNY)\", \"USD 3.3m/yr of third-party payments in IDR (functional ccy CNY)\", \"No FX hedging product held with us\", \"Call report CR0128 (2026-09-06): \\\"Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes.\\\"\", \"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"score\": 0.16, \"signals\": [\"WALLET_GAP\"], \"sources\": [\"wallet\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"TB wallet USD 3.0m with only 7% share of wallet\"]}, {\"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"family\": \"GB\", \"score\": 0.16, \"signals\": [\"PIPELINE\"], \"sources\": [\"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"OP024\"], \"evidence\": [\"Open pipeline OP024 at stage Proposal\"]}], \"all_signals\": [{\"signal\": \"UNHEDGED_FX_FLOWS\", \"product\": \"FX_HEDGE\", \"strength\": 1, \"node_ids\": [\"E0123\", \"X002\", \"X005\", \"X007\", \"E0124\", \"X010\"], \"evidence\": [\"USD 49.3m/yr of third-party payments in HKD (functional ccy CNY)\", \"USD 40.3m/yr of third-party payments in MXN (functional ccy CNY)\", \"USD 3.3m/yr of third-party payments in IDR (functional ccy CNY)\", \"No FX hedging product held with us\"]}, {\"signal\": \"SUBSIDIARY_BANKS_ELSEWHERE\", \"product\": \"CASH_MGMT\", \"strength\": 1.0, \"target_entity\": \"E0124\", \"node_ids\": [\"E0123\", \"E0124\"], \"evidence\": [\"Xenara Battery Tech (Shanghai) Co., Ltd funds Xenara Battery Tech UK Limited (USD 2.8m/yr) into an account at another bank\", \"Xenara Battery Tech UK Limited has no operating account with us\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"LIQUIDITY\", \"strength\": 0.8, \"evidence\": [\"TB wallet USD 3.0m with only 7% share of wallet\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"MNA\", \"strength\": 1.0, \"doc_id\": \"CR0127\", \"evidence\": [\"Call report CR0127 (2026-06-28): \\\"Management is actively screening acquisition targets in Southeast Asia and would welcome M&A ideas.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"FX_HEDGE\", \"strength\": 1.0, \"doc_id\": \"CR0128\", \"evidence\": [\"Call report CR0128 (2026-09-06): \\\"Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"CASH_MGMT\", \"strength\": 1.0, \"doc_id\": \"CR0128\", \"evidence\": [\"Call report CR0128 (2026-09-06): \\\"Subsidiaries still use several local banks; the Treasurer wants to consolidate operating accounts.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"MNA\", \"strength\": 1.0, \"doc_id\": \"CR0128\", \"evidence\": [\"Call report CR0128 (2026-09-06): \\\"The CEO hinted at a bolt-on acquisition to consolidate the regional market.\\\"\"]}, {\"signal\": \"DECLINED_INTENT\", \"product\": \"SCF\", \"strength\": -1.0, \"doc_id\": \"CR0128\", \"evidence\": [\"Call report CR0128 (2026-09-06): \\\"Procurement declined supplier financing; suppliers are paid on cash terms by policy.\\\"\"]}, {\"signal\": \"PIPELINE\", \"product\": \"MNA\", \"strength\": 0.8, \"opp_id\": \"OP023\", \"evidence\": [\"Open pipeline OP023 at stage Proposal\"]}, {\"signal\": \"PIPELINE\", \"product\": \"DCM\", \"strength\": 0.8, \"opp_id\": \"OP024\", \"evidence\": [\"Open pipeline OP024 at stage Proposal\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TERM_LOAN\", \"strength\": 0.5, \"evidence\": [\"21 of 30 client groups hold Term Loan / Project Finance\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"FX_HEDGE\", \"strength\": 0.5, \"evidence\": [\"15 of 30 client groups hold FX Forwards & Hedging\"]}], \"suppressed_by_client_statement\": [{\"signal\": \"DECLINED_INTENT\", \"product\": \"SCF\", \"strength\": -1.0, \"doc_id\": \"CR0128\", \"evidence\": [\"Call report CR0128 (2026-09-06): \\\"Procurement declined supplier financing; suppliers are paid on cash terms by policy.\\\"\"]}, {\"signal\": \"CREDIT_GATE\", \"product\": \"TERM_LOAN\", \"strength\": -1, \"evidence\": [\"leverage 3.7x >= 3.5x - no new leverage products\"]}], \"recent_events\": [{\"event_id\": \"EV030\", \"group_id\": \"G024\", \"date\": \"2024-11-22\", \"event_type\": \"RATING_DOWNGRADE\", \"headline\": \"Rating agency downgrades Xenara Battery Tech Group by one notch on weaker cash flow\", \"country\": \"CN\", \"amount_usd\": 0.0, \"counterparty\": []}], \"subsidiaries\": [\"Xenara Battery Tech (Shanghai) Co., Ltd (CN)\", \"Xenara Battery Tech UK Limited (GB)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 4068100.0, \"share\": 0.233}, \"TB\": {\"wallet_usd\": 2968827.0, \"share\": 0.067}, \"Markets\": {\"wallet_usd\": 2328821.0, \"share\": 0.147}}}",
+   "is_error": false,
+   "ms": 1.3
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check current holdings per legal entity to validate the signals.",
+   "tool_use": {
+    "name": "get_product_holdings",
+    "input": {
+     "client": "G024"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_product_holdings",
+   "content": "{\"client\": \"Xenara Battery Tech Group\", \"group_id\": \"G024\", \"holdings\": [{\"entity_id\": \"E0123\", \"entity\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2019-11-19\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0123\", \"entity\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2021-12-03\", \"limit_usd\": 250000000.0}, {\"entity_id\": \"E0123\", \"entity\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"CUSTODY\", \"product\": \"Custody & Securities Services\", \"family\": \"Markets\", \"since\": \"2025-04-18\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0124\", \"entity\": \"Xenara Battery Tech UK Limited\", \"country\": \"GB\", \"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"since\": \"2021-05-15\", \"limit_usd\": 50000000.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Revolving Credit Facility\"], \"TB\": [\"Cash Management & Operating Accounts\", \"Trade Finance (LC / Guarantees)\"], \"Markets\": [\"Custody & Securities Services\"]}}",
+   "is_error": false,
+   "ms": 38.0
+  }
+ ],
+ "status": "running",
+ "started": "2026-11-30T12:09:54"
+}

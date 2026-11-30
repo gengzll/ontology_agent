@@ -28,8 +28,47 @@
   {
    "role": "user",
    "content": "How are Cobalt Semicon and Riverside Polymers connected?\n\nFinish with one line: ITEMS: <TYPE>: <via> | ...  listing only DIRECT connections, where TYPE is one of SUPPLIER (via = the client's paying legal entity), SHARED_DIRECTOR (via = person), FORMER_EMPLOYEE (via = person) or JV (via = joint-venture name). ITEMS: NONE if you cannot establish any.\n\n[Router hint] route=CONNECTION technology=\"Graph\"; linked entities=[{\"id\": \"G003\", \"name\": \"Cobalt Semicon Group\", \"type\": \"ClientGroup\"}, {\"id\": \"X009\", \"name\": \"Riverside Polymers\", \"type\": \"ExternalCompany\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will look for explainable graph paths between Cobalt Semicon and Riverside Polymers.",
+   "tool_use": {
+    "name": "find_connections",
+    "input": {
+     "a": "G003",
+     "b": "X009"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "find_connections",
+   "content": "{\"a\": \"Cobalt Semicon Group\", \"b\": \"Riverside Polymers\", \"connections\": [{\"kind\": \"FORMER_EMPLOYEE\", \"via\": \"Leila Santos\", \"hops\": 2, \"explanation\": \"Cobalt Semicon Holdings Limited <-[WORKS_AT]- Leila Santos -[PREVIOUSLY_WORKED_AT]-> Riverside Polymers\", \"nodes\": [\"E0013\", \"C0013\", \"X009\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Mistral Chemicals Asia\", \"hops\": 3, \"explanation\": \"Cobalt Semicon India Private Limited -[PAYS]->(USD 15.0m/yr SGD supplier) Mistral Chemicals Asia <-[PAYS]-(USD 2.1m/yr SGD supplier) Evergreen Textiles Holdings Limited -[PAYS]->(USD 58.5m/yr IDR supplier) Riverside Polymers\", \"nodes\": [\"E0015\", \"X022\", \"E0027\", \"X009\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Harrowgate Steel Trading\", \"hops\": 3, \"explanation\": \"Cobalt Semicon KK -[PAYS]->(USD 22.2m/yr AED supplier) Harrowgate Steel Trading <-[PAYS]-(USD 2.4m/yr AED supplier) Pinewood Steelworks India Private Limited -[PAYS]->(USD 44.6m/yr AUD supplier) Riverside Polymers\", \"nodes\": [\"E0017\", \"X021\", \"E0103\", \"X009\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Saltmarsh Agro\", \"hops\": 3, \"explanation\": \"Cobalt Semicon (Thailand) Co., Ltd -[PAYS]->(USD 16.4m/yr IDR supplier) Saltmarsh Agro <-[PAYS]-(USD 3.1m/yr IDR supplier) Deltawave Apparel Sourcing Holdings Limited -[PAYS]->(USD 4.1m/yr MYR supplier) Riverside Polymers\", \"nodes\": [\"E0019\", \"X010\", \"E0138\", \"X009\"]}]}",
+   "is_error": false,
+   "ms": 1.0
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Cobalt Semicon Group [G003] has one **direct** link to Riverside Polymers [X009]: a former employee. There are also three indirect (3-hop) payment-chain links via shared suppliers.\n\n**Direct connections**\n- **Former employee \u2013 Leila Santos [C0013]:** Cobalt Semicon Holdings Limited [E0013] <-WORKS_AT- Leila Santos [C0013] -PREVIOUSLY_WORKED_AT-> Riverside Polymers [X009]\n\n**Indirect connections (3 hops, via shared suppliers)**\n- Cobalt Semicon India Private Limited [E0015] -PAYS (USD 15.0m/yr)-> Mistral Chemicals Asia [X022] <-PAYS (USD 2.1m/yr)- Evergreen Textiles Holdings Limited [E0027] -PAYS (USD 58.5m/yr)-> Riverside Polymers [X009]\n- Cobalt Semicon KK [E0017] -PAYS (USD 22.2m/yr)-> Harrowgate Steel Trading [X021] <-PAYS (USD 2.4m/yr)- Pinewood Steelworks India Private Limited [E0103] -PAYS (USD 44.6m/yr)-> Riverside Polymers [X009]\n- Cobalt Semicon (Thailand) Co., Ltd [E0019] -PAYS (USD 16.4m/yr)-> Saltmarsh Agro [X010] <-PAYS (USD 3.1m/yr)- Deltawave Apparel Sourcing Holdings Limited [E0138] -PAYS (USD 4.1m/yr)-> Riverside Polymers [X009]\n\nNo direct supplier payment, shared director or JV between the two was found.\n\n**Suggested next step:** Use Leila Santos [C0013] for a warm introduction to Riverside Polymers.\n\nITEMS: FORMER_EMPLOYEE: Leila Santos",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:34"
+ "status": "done",
+ "started": "2026-11-30T12:09:34",
+ "finished": "2026-11-30T12:09:47",
+ "parsed": [
+  "FORMER_EMPLOYEE: Leila Santos"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "FORMER_EMPLOYEE: Leila Santos"
+  ]
+ }
 }

@@ -13,8 +13,88 @@
   {
    "role": "user",
    "content": "What deals have we executed for Ironwood Pharma's JV partners and suppliers?\n\nFinish with one line: ITEMS: <deal id> | <deal id> | ...  (ITEMS: NONE if none)"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search the documents for Ironwood Pharmas JV partners and suppliers.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "JV partner supplier deal",
+     "client": "Ironwood Pharma",
+     "doc_type": "",
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"JV partner supplier deal\", \"filter_client\": \"Ironwood Pharma Group\", \"hits\": [{\"doc_id\": \"D0093\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-11-20\", \"title\": \"Deal D0093\", \"group_id\": \"G009\", \"score\": 0.025, \"snippet\": \"Cash Management & Operating Accounts for Ironwood Pharma India Private Limited. Size USD 500m. Team: Rohan Mehta, Kevin Tan.\"}, {\"doc_id\": \"D0027\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-08-26\", \"title\": \"Deal D0027\", \"group_id\": \"G009\", \"score\": 0.018, \"snippet\": \"Cash Management & Operating Accounts for Ironwood Pharma India Private Limited, following: Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub. Size USD 250m. Team: Rohan Mehta, Kevin Tan.\"}, {\"doc_id\": \"D0028\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-07-29\", \"title\": \"Deal D0028\", \"group_id\": \"G009\", \"score\": 0.018, \"snippet\": \"FX Forwards & Hedging for Ironwood Pharma India Private Limited, following: Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub. Size USD 250m. Team: Rohan Mehta, Hiroshi Mori.\"}, {\"doc_id\": \"CR0040\", \"doc_type\": \"CallReport\", \"date\": \"2026-02-06\", \"title\": \"Call report - Ironwood Pharma Group - 2026-02-06\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Attendees: Chloe Reddy (CEO), Yuki Tran (Finance Director, China); Fatima Al-Sayed for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Reviewed service levels on payments; no major issues raised. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0041\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-06\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-06\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Attendees: Lina Santos (Group CFO), Arjun Reddy (Group Treasurer); Rohan Mehta for the bank. Reviewed service levels on payments; no major issues raised. Client shared their sustainability targets for 2030. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0042\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-16\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-16\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Attendees: Arjun Reddy (Group Treasurer); Rohan Mehta for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Client shared their sustainability targets for 2030. Next steps: no action required.\"}, {\"doc_id\": \"CR0043\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-23\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-23\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Attendees: Yuki Tran (Finance Director, China); Rohan Mehta for the bank. Client shared their sustainability targets for 2030. General relationship review; management changes in the finance team were discussed. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0044\", \"doc_type\": \"CallReport\", \"date\": \"2026-08-11\", \"title\": \"Call report - Ironwood Pharma Group - 2026-08-11\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Attendees: Lina Santos (Group CFO); Laura Pereira for the bank. Client appreciated the recent market update session. Client shared their sustainability targets for 2030. Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1. Next steps: no action required.\"}, {\"doc_id\": \"CP009\", \"doc_type\": \"CreditPaper\", \"date\": \"2026-09-15\", \"title\": \"Annual credit review - Ironwood Pharma Group\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"BORROWER: Ironwood Pharma Group (Healthcare & Pharma), headquartered in India. Group comprises 8 legal entities including Ironwood Pharma India Private Limited and Ironwood Pharma Inc.. FINANCIALS FY2025: revenue USD 7,189m, EBITDA USD 1,376m, net debt USD 2,100m, leverage 1.5x. FACILITIES: Revolving Credit Facility USD 400m to Ironwood Pharma India Private Limited; Term Loan / Project Finance USD\"}, {\"doc_id\": \"EV015\", \"doc_type\": \"News\", \"date\": \"2025-05-18\", \"title\": \"Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub\"}]}",
+   "is_error": false,
+   "ms": 1.4
+  },
+  {
+   "role": "assistant",
+   "text": "The credit paper may name JV partners or key suppliers, so let me read it.",
+   "tool_use": {
+    "name": "get_document",
+    "input": {
+     "doc_id": "CP009"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_document",
+   "content": "{\"doc_id\": \"CP009\", \"type\": \"CreditPaper\", \"title\": \"Annual credit review - Ironwood Pharma Group\", \"date\": \"2026-09-15\", \"text\": \"BORROWER: Ironwood Pharma Group (Healthcare & Pharma), headquartered in India. Group comprises 8 legal entities including Ironwood Pharma India Private Limited and Ironwood Pharma Inc.. FINANCIALS FY2025: revenue USD 7,189m, EBITDA USD 1,376m, net debt USD 2,100m, leverage 1.5x. FACILITIES: Revolving Credit Facility USD 400m to Ironwood Pharma India Private Limited; Term Loan / Project Finance USD 50m to Ironwood Pharma India Private Limited. RATING: internal rating A. KEY RISKS: execution risk on expansion; customer concentration. RECOMMENDATION: Approve renewal with leverage covenant at 3.5x.\", \"about\": \"Ironwood Pharma Group\", \"author\": \"Rohan Mehta\", \"attendees\": []}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search across all clients for mentions of Ironwood Pharma joint ventures or suppliers.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Ironwood Pharma joint venture partner supplier",
+     "client": "",
+     "doc_type": "",
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Ironwood Pharma joint venture partner supplier\", \"filter_client\": null, \"hits\": [{\"doc_id\": \"D0027\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-08-26\", \"title\": \"Deal D0027\", \"group_id\": \"G009\", \"score\": 0.454, \"snippet\": \"Cash Management & Operating Accounts for Ironwood Pharma India Private Limited, following: Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub. Size USD 250m. Team: Rohan Mehta, Kevin Tan.\"}, {\"doc_id\": \"CP009\", \"doc_type\": \"CreditPaper\", \"date\": \"2026-09-15\", \"title\": \"Annual credit review - Ironwood Pharma Group\", \"group_id\": \"G009\", \"score\": 0.451, \"snippet\": \"BORROWER: Ironwood Pharma Group (Healthcare & Pharma), headquartered in India. Group comprises 8 legal entities including Ironwood Pharma India Private Limited and Ironwood Pharma Inc.. FINANCIALS FY2025: revenue USD 7,189m, EBITDA USD 1,376m, net debt USD 2,100m, leverage 1.5x. FACILITIES: Revolving Credit Facility USD 400m to Ironwood Pharma India Private Limited; Term Loan / Project Finance USD\"}, {\"doc_id\": \"D0028\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-07-29\", \"title\": \"Deal D0028\", \"group_id\": \"G009\", \"score\": 0.45, \"snippet\": \"FX Forwards & Hedging for Ironwood Pharma India Private Limited, following: Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub. Size USD 250m. Team: Rohan Mehta, Hiroshi Mori.\"}, {\"doc_id\": \"EV015\", \"doc_type\": \"News\", \"date\": \"2025-05-18\", \"title\": \"Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub\", \"group_id\": \"G009\", \"score\": 0.432, \"snippet\": \"Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub\"}, {\"doc_id\": \"D0093\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-11-20\", \"title\": \"Deal D0093\", \"group_id\": \"G009\", \"score\": 0.371, \"snippet\": \"Cash Management & Operating Accounts for Ironwood Pharma India Private Limited. Size USD 500m. Team: Rohan Mehta, Kevin Tan.\"}, {\"doc_id\": \"CR0042\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-16\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-16\", \"group_id\": \"G009\", \"score\": 0.33, \"snippet\": \"Attendees: Arjun Reddy (Group Treasurer); Rohan Mehta for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Client shared their sustainability targets for 2030. Next steps: no action required.\"}, {\"doc_id\": \"CR0043\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-23\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-23\", \"group_id\": \"G009\", \"score\": 0.328, \"snippet\": \"Attendees: Yuki Tran (Finance Director, China); Rohan Mehta for the bank. Client shared their sustainability targets for 2030. General relationship review; management changes in the finance team were discussed. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0041\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-06\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-06\", \"group_id\": \"G009\", \"score\": 0.289, \"snippet\": \"Attendees: Lina Santos (Group CFO), Arjun Reddy (Group Treasurer); Rohan Mehta for the bank. Reviewed service levels on payments; no major issues raised. Client shared their sustainability targets for 2030. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0040\", \"doc_type\": \"CallReport\", \"date\": \"2026-02-06\", \"title\": \"Call report - Ironwood Pharma Group - 2026-02-06\", \"group_id\": \"G009\", \"score\": 0.287, \"snippet\": \"Attendees: Chloe Reddy (CEO), Yuki Tran (Finance Director, China); Fatima Al-Sayed for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Reviewed service levels on payments; no major issues raised. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0044\", \"doc_type\": \"CallReport\", \"date\": \"2026-08-11\", \"title\": \"Call report - Ironwood Pharma Group - 2026-08-11\", \"group_id\": \"G009\", \"score\": 0.27, \"snippet\": \"Attendees: Lina Santos (Group CFO); Laura Pereira for the bank. Client appreciated the recent market update session. Client shared their sustainability targets for 2030. Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1. Next steps: no action required.\"}]}",
+   "is_error": false,
+   "ms": 0.4
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** I cannot identify any deals for Ironwood Pharma's JV partners or suppliers. None of the documents I can access (call reports, credit paper, deal tombstones, news) name any JV partner or supplier of Ironwood Pharma Group. Counterparty and ownership links sit in structured systems (legal-entity ownership, payments) that I do not have access to.\n\n**What the documents do show:**\n- The annual credit review describes the group's own 8 legal entities, e.g. Ironwood Pharma India Private Limited and Ironwood Pharma Inc. It names no JV partners or suppliers [CP009].\n- The only deal tombstones I found are for Ironwood's own entity, Ironwood Pharma India Private Limited. They are not for third parties:\n  - [D0093] Cash Management, USD 500m (2025-11-20)\n  - [D0027] Cash Management, USD 250m (2025-08-26)\n  - [D0028] FX Forwards & Hedging, USD 250m (2025-07-29)\n- The call reports [CR0040]\u2013[CR0044] and the news item [EV015] do not mention any JV partner or supplier.\n\n**Suggestion:** Check the legal-entity ownership data and payment flows in the structured systems to find the JV partners and suppliers. Then search for deals for each of them by name.\n\nITEMS: NONE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:34"
+ "status": "done",
+ "started": "2026-11-30T12:09:34",
+ "finished": "2026-11-30T12:09:52",
+ "parsed": [],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 5,
+  "exact": false,
+  "truth": [
+   "D0034",
+   "D0035",
+   "D0036",
+   "D0060",
+   "D0061"
+  ]
+ }
 }

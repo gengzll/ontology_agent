@@ -1,0 +1,41 @@
+{
+ "case": "LH2:EV039",
+ "lh": 2,
+ "arm": "without",
+ "driver": "claude-session",
+ "as_of": "2025-12-20",
+ "system": "You are Client Advisor, the bank's current GenAI assistant for frontline bankers in Corporate &\nInvestment Banking. You can search and read unstructured documents only: call reports, annual credit papers,\ndeal tombstones and news headlines. You have NO access to structured systems (payments, product holdings,\nCRM interaction logs, legal-entity ownership, wallet estimates, pipeline) and no client knowledge graph.\nAll data is synthetic demo data; today's date is 2025-12-20.\n\nRules:\n- Ground every statement in retrieved documents and cite document ids in square brackets, e.g. [CR0012].\n- If the documents do not contain the answer, say so plainly instead of guessing.\n- Be concise: a short answer first, then evidence bullets. Use Markdown.\n- Never use information dated after 2025-12-20.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "search_documents",
+  "get_document"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2025-12-20. News about our client Atlasrock Cement Group: \"Atlasrock Cement Group hires advisers for potential USD 800m listing of its regional unit\" [EV039]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE)."
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search the documents for Atlasrock Cement Group and the planned listing.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "listing IPO regional unit advisers",
+     "client": "Atlasrock Cement Group",
+     "doc_type": "",
+     "latest": true,
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"listing IPO regional unit advisers\", \"filter_client\": \"Atlasrock Cement Group\", \"hits\": [{\"doc_id\": \"EV039\", \"doc_type\": \"News\", \"date\": \"2025-12-20\", \"title\": \"Atlasrock Cement Group hires advisers for potential USD 800m listing of its regional unit\", \"group_id\": \"G027\", \"score\": 0.568, \"snippet\": \"Atlasrock Cement Group hires advisers for potential USD 800m listing of its regional unit\"}, {\"doc_id\": \"CR0141\", \"doc_type\": \"CallReport\", \"date\": \"2025-09-17\", \"title\": \"Call report - Atlasrock Cement Group - 2025-09-17\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Attendees: Lucas Ho (Group Treasurer); Kevin Tan for the bank. Client shared their sustainability targets for 2030. Walked through our latest digital banking features. Next steps: no action required.\"}, {\"doc_id\": \"D0131\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-12-21\", \"title\": \"Deal D0131\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Cash Management & Operating Accounts for Atlasrock Cement (M) Sdn Bhd. Size USD 50m. Team: James Okafor, Fatima Al-Sayed.\"}, {\"doc_id\": \"CR0140\", \"doc_type\": \"CallReport\", \"date\": \"2024-10-24\", \"title\": \"Call report - Atlasrock Cement Group - 2024-10-24\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Attendees: Chloe Tran (CEO), Kenji Martin (Group CFO); Kevin Tan for the bank. Client appreciated the recent market update session. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: send market update.\"}, {\"doc_id\": \"D0132\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-10-06\", \"title\": \"Deal D0132\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"FX Forwards & Hedging for Atlasrock Cement Vietnam Co., Ltd. Size USD 20m. Team: James Okafor, Emily Zhou.\"}, {\"doc_id\": \"D0133\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-09-01\", \"title\": \"Deal D0133\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Term Loan / Project Finance for Atlasrock Cement Inc.. Size USD 50m. Team: James Okafor, Laura Pereira.\"}, {\"doc_id\": \"D0015\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-04-17\", \"title\": \"Deal D0015\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Supply Chain Finance for Atlasrock Cement Inc., following: Atlasrock Cement Group shifts sourcing of key inputs to suppliers in United States. Size USD 500m. Team: James Okafor, Fatima Al-Sayed.\"}, {\"doc_id\": \"D0016\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-03-11\", \"title\": \"Deal D0016\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"FX Forwards & Hedging for Atlasrock Cement Inc., following: Atlasrock Cement Group shifts sourcing of key inputs to suppliers in United States. Size USD 250m. Team: James Okafor, Emily Zhou.\"}, {\"doc_id\": \"EV009\", \"doc_type\": \"News\", \"date\": \"2024-01-19\", \"title\": \"Atlasrock Cement Group shifts sourcing of key inputs to suppliers in United States\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Atlasrock Cement Group shifts sourcing of key inputs to suppliers in United States\"}], \"note\": \"only documents dated on or before 2025-12-20 are visible\"}",
+   "is_error": false,
+   "ms": 1.2
+  }
+ ],
+ "status": "running",
+ "started": "2026-11-30T12:10:05"
+}

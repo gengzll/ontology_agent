@@ -28,8 +28,47 @@
   {
    "role": "user",
    "content": "Who has the strongest relationship with the CFO of Cobalt Semicon?\n\nFinish with one line: ITEMS: <banker name>  (ITEMS: NONE if unknown)\n\n[Router hint] route=RELATIONSHIP technology=\"Graph (multi-hop)\"; linked entities=[{\"id\": \"G003\", \"name\": \"Cobalt Semicon Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the contacts and banker touchpoints at Cobalt Semicon.",
+   "tool_use": {
+    "name": "relationship_coverage",
+    "input": {
+     "client": "G003",
+     "days": 180
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "relationship_coverage",
+   "content": "{\"client\": \"Cobalt Semicon Group\", \"group_id\": \"G003\", \"as_of\": \"2026-11-15\", \"contacts\": [{\"contact_id\": \"C0012\", \"name\": \"Sophie Ong\", \"title\": \"Group CFO\", \"entity\": \"Cobalt Semicon Holdings Limited\", \"touchpoints\": 9, \"last_touchpoint\": \"2026-06-12\", \"bankers\": [[\"Mei Chen\", 7, \"2026-06-12\"], [\"Fatima Al-Sayed\", 2, \"2025-12-09\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0013\", \"name\": \"Leila Santos\", \"title\": \"Group Treasurer\", \"entity\": \"Cobalt Semicon Holdings Limited\", \"touchpoints\": 6, \"last_touchpoint\": \"2026-01-14\", \"bankers\": [[\"Fatima Al-Sayed\", 3, \"2026-01-14\"], [\"Mei Chen\", 3, \"2025-09-09\"]], \"prior_employers\": [\"Riverside Polymers\"], \"board_seats\": []}, {\"contact_id\": \"C0014\", \"name\": \"Maya Nakamura\", \"title\": \"CEO\", \"entity\": \"Cobalt Semicon Holdings Limited\", \"touchpoints\": 5, \"last_touchpoint\": \"2026-02-14\", \"bankers\": [[\"Mei Chen\", 5, \"2026-02-14\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0015\", \"name\": \"Rina Mueller\", \"title\": \"Head of Procurement\", \"entity\": \"Cobalt Semicon Holdings Limited\", \"touchpoints\": 5, \"last_touchpoint\": \"2026-11-08\", \"bankers\": [[\"Fatima Al-Sayed\", 3, \"2026-06-07\"], [\"Mei Chen\", 2, \"2026-11-08\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0016\", \"name\": \"Wei Martin\", \"title\": \"Finance Director, India\", \"entity\": \"Cobalt Semicon India Private Limited\", \"touchpoints\": 5, \"last_touchpoint\": \"2025-09-12\", \"bankers\": [[\"Mei Chen\", 4, \"2025-09-12\"], [\"Fatima Al-Sayed\", 1, \"2025-03-23\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0017\", \"name\": \"Grace Gupta\", \"title\": \"Finance Director, United Kingdom\", \"entity\": \"Cobalt Semicon UK Limited\", \"touchpoints\": 6, \"last_touchpoint\": \"2026-11-11\", \"bankers\": [[\"Fatima Al-Sayed\", 4, \"2026-11-11\"], [\"Mei Chen\", 2, \"2026-02-10\"]], \"prior_employers\": [], \"board_seats\": []}], \"not_met_in_window\": [{\"contact_id\": \"C0013\", \"name\": \"Leila Santos\", \"title\": \"Group Treasurer\", \"entity\": \"Cobalt Semicon Holdings Limited\", \"last_touchpoint\": \"2026-01-14\", \"last_banker\": \"Fatima Al-Sayed\"}, {\"contact_id\": \"C0014\", \"name\": \"Maya Nakamura\", \"title\": \"CEO\", \"entity\": \"Cobalt Semicon Holdings Limited\", \"last_touchpoint\": \"2026-02-14\", \"last_banker\": \"Mei Chen\"}, {\"contact_id\": \"C0016\", \"name\": \"Wei Martin\", \"title\": \"Finance Director, India\", \"entity\": \"Cobalt Semicon India Private Limited\", \"last_touchpoint\": \"2025-09-12\", \"last_banker\": \"Mei Chen\"}], \"entities_by_product\": {\"CASH_MGMT\": [{\"entity\": \"Cobalt Semicon Holdings Limited\", \"country\": \"SG\", \"since\": \"2020-05-10\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Cobalt Semicon Asia Holdings (Hong Kong) Limited\", \"country\": \"HK\", \"since\": \"2022-08-28\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Cobalt Semicon KK\", \"country\": \"JP\", \"since\": \"2019-06-30\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Cobalt Semicon FZE\", \"country\": \"AE\", \"since\": \"2020-10-24\", \"coverage_banker\": \"Mei Chen\"}], \"LIQUIDITY\": [{\"entity\": \"Cobalt Semicon Holdings Limited\", \"country\": \"SG\", \"since\": \"2025-01-10\", \"coverage_banker\": \"Mei Chen\"}], \"RCF\": [{\"entity\": \"Cobalt Semicon Holdings Limited\", \"country\": \"SG\", \"since\": \"2019-09-06\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Cobalt Semicon Asia Holdings (Hong Kong) Limited\", \"country\": \"HK\", \"since\": \"2025-12-23\", \"coverage_banker\": \"Mei Chen\"}, {\"entity\": \"Cobalt Semicon India Private Limited\", \"country\": \"IN\", \"since\": \"2024-08-24\", \"coverage_banker\": \"Mei Chen\"}]}}",
+   "is_error": false,
+   "ms": 0.4
+  },
+  {
+   "role": "assistant",
+   "text": "**Mei Chen** has the strongest relationship with Cobalt Semicon's Group CFO, Sophie Ong [C0012].\n\n- Sophie Ong [C0012], Group CFO, Cobalt Semicon Holdings Limited: 9 touchpoints in total, last on 2026-06-12.\n- Mei Chen: 7 touchpoints, most recent 2026-06-12.\n- Fatima Al-Sayed: 2 touchpoints, last on 2025-12-09.\n- Source: relationship coverage for Cobalt Semicon Group [G003], as of 2026-11-15.\n\n**Suggested next step:** Mei Chen last met the CFO more than five months ago, so she should book a follow-up meeting.\n\nITEMS: Mei Chen",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:34"
+ "status": "done",
+ "started": "2026-11-30T12:09:34",
+ "finished": "2026-11-30T12:09:46",
+ "parsed": [
+  "Mei Chen"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Mei Chen"
+  ]
+ }
 }

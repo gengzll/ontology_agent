@@ -1,0 +1,75 @@
+{
+ "case": "LH3:G006-T2",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "How are Falcon Petrochem and Verdant Packaging Co connected?\n\nFinish with one line: ITEMS: <TYPE>: <via> | ...  listing only DIRECT connections, where TYPE is one of SUPPLIER (via = the client's paying legal entity), SHARED_DIRECTOR (via = person), FORMER_EMPLOYEE (via = person) or JV (via = joint-venture name). ITEMS: NONE if you cannot establish any.\n\n[Router hint] route=CONNECTION technology=\"Graph\"; linked entities=[{\"id\": \"G006\", \"name\": \"Falcon Petrochem Group\", \"type\": \"ClientGroup\"}, {\"id\": \"X005\", \"name\": \"Verdant Packaging Co\", \"type\": \"ExternalCompany\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will look for explainable graph paths between Falcon Petrochem and Verdant Packaging Co.",
+   "tool_use": {
+    "name": "find_connections",
+    "input": {
+     "a": "G006",
+     "b": "X005"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "find_connections",
+   "content": "{\"a\": \"Falcon Petrochem Group\", \"b\": \"Verdant Packaging Co\", \"connections\": [{\"kind\": \"SUPPLIER\", \"via\": \"Falcon Petrochem Asia Holdings (Singapore) Pte Ltd\", \"hops\": 1, \"explanation\": \"Falcon Petrochem Asia Holdings (Singapore) Pte Ltd -[PAYS]->(USD 19.0m/yr VND supplier) Verdant Packaging Co\", \"nodes\": [\"E0033\", \"X005\"]}, {\"kind\": \"SHARED_DIRECTOR\", \"via\": \"Maya Reddy\", \"hops\": 2, \"explanation\": \"Falcon Petrochem Holdings Limited <-[WORKS_AT]- Maya Reddy -[DIRECTOR_OF]-> Verdant Packaging Co\", \"nodes\": [\"E0032\", \"C0030\", \"X005\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Quantafin Software\", \"hops\": 3, \"explanation\": \"Falcon Petrochem Asia Holdings (Singapore) Pte Ltd -[PAYS]->(USD 41.4m/yr INR supplier) Quantafin Software <-[PAYS]-(USD 1.6m/yr INR supplier) Cedarvale Properties de Mexico SA de CV -[PAYS]->(USD 2.2m/yr VND supplier) Verdant Packaging Co\", \"nodes\": [\"E0033\", \"X020\", \"E0137\", \"X005\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Monsoon Freight Lines\", \"hops\": 3, \"explanation\": \"Falcon Petrochem Inc. -[PAYS]->(USD 38.4m/yr INR supplier) Monsoon Freight Lines <-[PAYS]-(USD 2.6m/yr INR supplier) Xenara Battery Tech (Shanghai) Co., Ltd -[PAYS]->(USD 40.3m/yr MXN supplier) Verdant Packaging Co\", \"nodes\": [\"E0034\", \"X002\", \"E0123\", \"X005\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Harrowgate Steel Trading\", \"hops\": 3, \"explanation\": \"Falcon Petrochem (Hong Kong) Limited -[PAYS]->(USD 57.8m/yr INR supplier) Harrowgate Steel Trading <-[JV_PARTNER_WITH]-(Aurora-Harrowgate JV) Aurora Logistics UK Limited -[PAYS]->(USD 2.9m/yr USD supplier) Verdant Packaging Co\", \"nodes\": [\"E0035\", \"X021\", \"E0005\", \"X005\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Bluefin Seafood Trading\", \"hops\": 3, \"explanation\": \"Falcon Petrochem Pty Ltd -[PAYS]->(USD 22.5m/yr THB supplier) Bluefin Seafood Trading <-[PAYS]-(USD 23.1m/yr THB supplier) Yarrowfield Chemicals UK Limited -[PAYS]->(USD 16.2m/yr VND supplier) Verdant Packaging Co\", \"nodes\": [\"E0036\", \"X007\", \"E0126\", \"X005\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Polarion Mining Equipment\", \"hops\": 3, \"explanation\": \"Falcon Petrochem KK -[PAYS]->(USD 32.0m/yr AUD supplier) Polarion Mining Equipment <-[PAYS]-(USD 57.0m/yr AED supplier) Yarrowfield Chemicals UK Limited -[PAYS]->(USD 16.2m/yr VND supplier) Verdant Packaging Co\", \"nodes\": [\"E0037\", \"X003\", \"E0126\", \"X005\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Helixon Components\", \"hops\": 3, \"explanation\": \"Falcon Petrochem UK Limited -[PAYS]->(USD 16.3m/yr CNY supplier) Helixon Components <-[PAYS]-(USD 29.9m/yr CNY supplier) Yarrowfield Chemicals UK Limited -[PAYS]->(USD 16.2m/yr VND supplier) Verdant Packaging Co\", \"nodes\": [\"E0038\", \"X001\", \"E0126\", \"X005\"]}]}",
+   "is_error": false,
+   "ms": 1.0
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Falcon Petrochem Group [G006] and Verdant Packaging Co [X005] have two **direct** connections: a supplier payment flow and a shared director. Several further indirect (3-hop) links run via shared suppliers.\n\n**Direct connections**\n1. **Supplier (1 hop):** Falcon Petrochem Asia Holdings (Singapore) Pte Ltd [E0033] -PAYS (USD 19.0m/yr, VND)-> Verdant Packaging Co [X005]\n2. **Shared director (2 hops):** Falcon Petrochem Holdings Limited [E0032] <-WORKS_AT- Maya Reddy [C0030] -DIRECTOR_OF-> Verdant Packaging Co [X005]\n\n**Indirect connections (3 hops)**\n- [E0033] -PAYS-> Quantafin Software [X020] <-PAYS- Cedarvale Properties de Mexico SA de CV [E0137] -PAYS-> [X005]\n- Falcon Petrochem Inc. [E0034] -PAYS-> Monsoon Freight Lines [X002] <-PAYS- Xenara Battery Tech (Shanghai) Co., Ltd [E0123] -PAYS-> [X005]\n- Falcon Petrochem (Hong Kong) Limited [E0035] -PAYS-> Harrowgate Steel Trading [X021] <-JV_PARTNER_WITH (Aurora-Harrowgate JV)- Aurora Logistics UK Limited [E0005] -PAYS-> [X005]\n- Falcon Petrochem Pty Ltd [E0036] -PAYS-> Bluefin Seafood Trading [X007] <-PAYS- Yarrowfield Chemicals UK Limited [E0126] -PAYS-> [X005]\n- Falcon Petrochem KK [E0037] -PAYS-> Polarion Mining Equipment [X003] <-PAYS- [E0126] -PAYS-> [X005]\n- Falcon Petrochem UK Limited [E0038] -PAYS-> Helixon Components [X001] <-PAYS- [E0126] -PAYS-> [X005]\n\n**Suggested next step:** Review the USD 19.0m/yr supplier flow from [E0033] for supply chain finance potential, and use Maya Reddy [C0030] as the relationship bridge.\n\nITEMS: SUPPLIER: Falcon Petrochem Asia Holdings (Singapore) Pte Ltd | SHARED_DIRECTOR: Maya Reddy",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:09:56",
+ "finished": "2026-11-30T12:10:09",
+ "parsed": [
+  "SUPPLIER: Falcon Petrochem Asia Holdings (Singapore) Pte Ltd",
+  "SHARED_DIRECTOR: Maya Reddy"
+ ],
+ "score": {
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.667,
+  "tp": 1,
+  "fp": 1,
+  "fn": 0,
+  "exact": false,
+  "truth": [
+   "SHARED_DIRECTOR: Maya Reddy"
+  ]
+ }
+}

@@ -34,8 +34,50 @@
    "content": "{\"event\": {\"event_id\": \"EV013\", \"group_id\": \"G025\", \"date\": \"2024-08-08\", \"event_type\": \"ACQUISITION\", \"headline\": \"Yarrowfield Chemicals Group agrees to acquire Tessellate Robotics (Germany) for USD 300m\", \"country\": \"DE\", \"amount_usd\": 300000000.0, \"counterparty\": [\"Tessellate Robotics\"]}, \"recommended\": [{\"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"family\": \"GB\", \"rule\": \"Buy-side advisory on the acquisition\", \"condition\": \"no_recent_mna_mandate\", \"evidence\": \"no M&A mandate with us in prior 18m\"}, {\"product_code\": \"ACQ_FIN\", \"product\": \"Acquisition Finance\", \"family\": \"GB\", \"rule\": \"Leverage headroom (<3.5x) to fund the deal\", \"condition\": \"leverage_headroom\", \"evidence\": \"leverage 1.5x vs 3.5x threshold (credit paper / financials)\"}], \"rejected_by_context\": [{\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"rule\": \"Target currency differs from functional currency\", \"condition\": \"cross_currency\", \"evidence\": \"EUR exposure vs functional ccy EUR\"}, {\"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"rule\": \"No TB footprint in target country\", \"condition\": \"no_tb_presence_in_country\", \"evidence\": \"already bank Yarrowfield Chemicals GmbH in Germany\"}], \"relationship_context\": []}",
    "is_error": false,
    "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "I will check recent documents for client context on the acquisition.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Tessellate Robotics acquisition financing advisory",
+     "client": "G025",
+     "doc_type": "",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Tessellate Robotics acquisition financing advisory\", \"filter_client\": \"Yarrowfield Chemicals Group\", \"hits\": [{\"doc_id\": \"EV013\", \"doc_type\": \"News\", \"date\": \"2024-08-08\", \"title\": \"Yarrowfield Chemicals Group agrees to acquire Tessellate Robotics (Germany) for USD 300m\", \"group_id\": \"G025\", \"score\": 0.492, \"snippet\": \"Yarrowfield Chemicals Group agrees to acquire Tessellate Robotics (Germany) for USD 300m\"}, {\"doc_id\": \"D0128\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-04-04\", \"title\": \"Deal D0128\", \"group_id\": \"G025\", \"score\": 0.0, \"snippet\": \"Debt Capital Markets (Bonds) for Yarrowfield Chemicals GmbH. Size USD 100m. Team: Anna Schmidt, Arun Pillai.\"}, {\"doc_id\": \"D0127\", \"doc_type\": \"DealTombstone\", \"date\": \"2023-07-25\", \"title\": \"Deal D0127\", \"group_id\": \"G025\", \"score\": 0.0, \"snippet\": \"Trade Finance (LC / Guarantees) for Yarrowfield Chemicals GmbH. Size USD 50m. Team: Anna Schmidt, Kevin Tan.\"}], \"note\": \"only documents dated on or before 2024-08-08 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch M&A Advisory and Acquisition Finance** to Yarrowfield Chemicals Group [G025] on its USD 300m acquisition of Tessellate Robotics [X011] in Germany [EV013].\n\n**Recommended**\n- **MNA \u2013 M&A Advisory (GB):** buy-side advisory on the acquisition. We have had no M&A mandate with the client in the prior 18 months (event playbook [EV013]).\n- **ACQ_FIN \u2013 Acquisition Finance (GB):** leverage is 1.5x, well inside the 3.5x headroom threshold, so the client has room to fund the deal with debt (playbook, credit paper / financials).\n\n**Not recommended (rejected by context)**\n- **FX_HEDGE:** the target's exposure is in EUR, and so is the group's functional currency. There is no cross-currency mismatch to hedge.\n- **CASH_MGMT:** we already bank Yarrowfield Chemicals GmbH in Germany, so there is no TB gap in the target country.\n\n**Supporting context:** recent deals for Yarrowfield Chemicals GmbH include a USD 100m DCM bond [D0128] (2024-04-04) and USD 50m Trade Finance [D0127] (2023-07-25). No call report or credit paper flags a client decline.\n\n**Suggested next step:** have the coverage team (Anna Schmidt) offer buy-side advisory and an acquisition financing term sheet before signing/closing.\n\nRECOMMENDED: MNA, ACQ_FIN",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:34"
+ "status": "done",
+ "started": "2026-11-30T12:09:34",
+ "finished": "2026-11-30T12:09:48",
+ "parsed": [
+  "MNA",
+  "ACQ_FIN"
+ ],
+ "score": {
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.667,
+  "tp": 1,
+  "fp": 1,
+  "fn": 0,
+  "truth": [
+   "MNA"
+  ]
+ }
 }

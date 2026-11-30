@@ -1,0 +1,83 @@
+{
+ "case": "LH2:EV038",
+ "lh": 2,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-02-11",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-02-11.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-02-11.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "event_opportunities",
+  "list_events",
+  "search_documents",
+  "get_document",
+  "resolve_entity",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2026-02-11. News about our client Tidewell Shipping Group: \"Tidewell Shipping Group announces entry into China with new distribution hub\" [EV038]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE).\n\n[Router hint] route=EVENT technology=\"Graph + ontology playbook\"; linked entities=[{\"id\": \"G020\", \"name\": \"Tidewell Shipping Group\", \"type\": \"ClientGroup\"}, {\"id\": \"EV038\", \"name\": \"Tidewell Shipping Group announces entry into China with new distribution hub\", \"type\": \"CorporateEvent\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me evaluate the event playbook for EV038.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV038"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV038\", \"group_id\": \"G020\", \"date\": \"2026-02-11\", \"event_type\": \"MARKET_EXPANSION\", \"headline\": \"Tidewell Shipping Group announces entry into China with new distribution hub\", \"country\": \"CN\", \"amount_usd\": 50000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"rule\": \"Trade-intensive industry entering new market\", \"condition\": \"trade_intensive_industry\", \"evidence\": \"industry Shipping\"}, {\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"rule\": \"New currency exposure\", \"condition\": \"cross_currency\", \"evidence\": \"CNY exposure vs functional ccy USD\"}], \"rejected_by_context\": [{\"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"rule\": \"New country without TB coverage\", \"condition\": \"no_tb_presence_in_country\", \"evidence\": \"already bank Tidewell Shipping (Shanghai) Co., Ltd in China\"}], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "I will check recent documents for any client context such as declines.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "China expansion distribution hub trade finance FX",
+     "client": "G020",
+     "doc_type": "",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"China expansion distribution hub trade finance FX\", \"filter_client\": \"Tidewell Shipping Group\", \"hits\": [{\"doc_id\": \"EV038\", \"doc_type\": \"News\", \"date\": \"2026-02-11\", \"title\": \"Tidewell Shipping Group announces entry into China with new distribution hub\", \"group_id\": \"G020\", \"score\": 0.439, \"snippet\": \"Tidewell Shipping Group announces entry into China with new distribution hub\"}, {\"doc_id\": \"CR0101\", \"doc_type\": \"CallReport\", \"date\": \"2025-06-19\", \"title\": \"Call report - Tidewell Shipping Group - 2025-06-19\", \"group_id\": \"G020\", \"score\": 0.011, \"snippet\": \"Attendees: Grace Walker (Group Treasurer), Zara Tran (CEO); Anna Schmidt for the bank. General relationship review; management changes in the finance team were discussed. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"D0014\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-03-12\", \"title\": \"Deal D0014\", \"group_id\": \"G020\", \"score\": 0.0, \"snippet\": \"Interest Rate Swaps for Tidewell Shipping Holdings Limited, following: Tidewell Shipping Group's USD 500m notes fall due in 2026; refinancing under review. Size USD 500m. Team: Anna Schmidt, Emily Zhou.\"}, {\"doc_id\": \"EV008\", \"doc_type\": \"News\", \"date\": \"2025-01-04\", \"title\": \"Tidewell Shipping Group's USD 500m notes fall due in 2026; refinancing under review\", \"group_id\": \"G020\", \"score\": 0.0, \"snippet\": \"Tidewell Shipping Group's USD 500m notes fall due in 2026; refinancing under review\"}, {\"doc_id\": \"D0116\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-10-16\", \"title\": \"Deal D0116\", \"group_id\": \"G020\", \"score\": 0.0, \"snippet\": \"Cash Management & Operating Accounts for Tidewell Shipping (Shanghai) Co., Ltd. Size USD 100m. Team: Anna Schmidt, Kevin Tan.\"}], \"note\": \"only documents dated on or before 2026-02-11 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check call reports for any stated client preferences or declines.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "client declined not interested hedging trade finance",
+     "client": "G020",
+     "doc_type": "CallReport",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"client declined not interested hedging trade finance\", \"filter_client\": \"Tidewell Shipping Group\", \"hits\": [{\"doc_id\": \"CR0101\", \"doc_type\": \"CallReport\", \"date\": \"2025-06-19\", \"title\": \"Call report - Tidewell Shipping Group - 2025-06-19\", \"group_id\": \"G020\", \"score\": 0.01, \"snippet\": \"Attendees: Grace Walker (Group Treasurer), Zara Tran (CEO); Anna Schmidt for the bank. General relationship review; management changes in the finance team were discussed. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: set up follow-up with product specialists.\"}], \"note\": \"only documents dated on or before 2026-02-11 are visible\"}",
+   "is_error": false,
+   "ms": 1.0
+  }
+ ],
+ "status": "running",
+ "started": "2026-11-30T12:09:56"
+}

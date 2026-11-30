@@ -28,8 +28,90 @@
   {
    "role": "user",
    "content": "What are the next best cross-sell opportunities for Falcon Petrochem Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G006\", \"name\": \"Falcon Petrochem Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will pull the graph cross-sell signals for Falcon Petrochem Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G006",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Falcon Petrochem Group\", \"group_id\": \"G006\", \"next_best_actions\": [{\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"score\": 0.383, \"signals\": [\"PEER_ADOPTION\", \"UNHEDGED_FX_FLOWS\"], \"sources\": [\"payments\", \"peers\"], \"in_pipeline\": false, \"node_ids\": [\"E0033\", \"X005\", \"X020\", \"E0034\", \"X017\", \"X002\", \"E0035\", \"X021\"], \"evidence\": [\"USD 163.2m/yr of third-party payments in INR (functional ccy USD)\", \"USD 35.2m/yr of third-party payments in EUR (functional ccy USD)\", \"USD 32.0m/yr of third-party payments in AUD (functional ccy USD)\", \"No FX hedging product held with us\", \"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"family\": \"TB\", \"score\": 0.3, \"signals\": [\"SUPPLIER_CONCENTRATION\"], \"sources\": [\"payments\"], \"in_pipeline\": false, \"node_ids\": [\"X005\", \"X020\", \"X017\", \"X002\", \"X021\", \"X007\", \"X003\", \"X001\"], \"evidence\": [\"8 suppliers >= USD 10m/yr, total USD 288m\", \"Supplier Harrowgate Steel Trading: USD 57.8m/yr\", \"Supplier Verdant Packaging Co: USD 54.2m/yr\", \"Supplier Quantafin Software: USD 41.4m/yr\", \"No Supply Chain Finance programme\"]}, {\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"score\": 0.202, \"signals\": [\"PEER_ADOPTION\", \"WALLET_GAP\"], \"sources\": [\"peers\", \"wallet\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"TB wallet USD 10.4m with only 5% share of wallet\", \"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}, {\"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"score\": 0.05, \"signals\": [\"PEER_ADOPTION\"], \"sources\": [\"peers\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"21 of 30 client groups hold Term Loan / Project Finance\"]}], \"all_signals\": [{\"signal\": \"UNHEDGED_FX_FLOWS\", \"product\": \"FX_HEDGE\", \"strength\": 1, \"node_ids\": [\"E0033\", \"X005\", \"X020\", \"E0034\", \"X017\", \"X002\", \"E0035\", \"X021\"], \"evidence\": [\"USD 163.2m/yr of third-party payments in INR (functional ccy USD)\", \"USD 35.2m/yr of third-party payments in EUR (functional ccy USD)\", \"USD 32.0m/yr of third-party payments in AUD (functional ccy USD)\", \"No FX hedging product held with us\"]}, {\"signal\": \"SUPPLIER_CONCENTRATION\", \"product\": \"SCF\", \"strength\": 1, \"node_ids\": [\"X005\", \"X020\", \"X017\", \"X002\", \"X021\", \"X007\", \"X003\", \"X001\"], \"evidence\": [\"8 suppliers >= USD 10m/yr, total USD 288m\", \"Supplier Harrowgate Steel Trading: USD 57.8m/yr\", \"Supplier Verdant Packaging Co: USD 54.2m/yr\", \"Supplier Quantafin Software: USD 41.4m/yr\", \"No Supply Chain Finance programme\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"TRADE_FIN\", \"strength\": 0.8, \"evidence\": [\"TB wallet USD 10.4m with only 5% share of wallet\"]}, {\"signal\": \"PIPELINE\", \"product\": \"VIRTUAL_ACCT\", \"strength\": 0.8, \"opp_id\": \"OP009\", \"evidence\": [\"Open pipeline OP009 at stage Mandated\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TERM_LOAN\", \"strength\": 0.5, \"evidence\": [\"21 of 30 client groups hold Term Loan / Project Finance\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"FX_HEDGE\", \"strength\": 0.5, \"evidence\": [\"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TRADE_FIN\", \"strength\": 0.5, \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"suppressed_by_client_statement\": [], \"recent_events\": [{\"event_id\": \"EV045\", \"group_id\": \"G006\", \"date\": \"2026-10-18\", \"event_type\": \"RATING_DOWNGRADE\", \"headline\": \"Rating agency downgrades Falcon Petrochem Group by one notch on weaker cash flow\", \"country\": \"AE\", \"amount_usd\": 0.0, \"counterparty\": []}, {\"event_id\": \"EV036\", \"group_id\": \"G006\", \"date\": \"2026-02-22\", \"event_type\": \"ACQUISITION\", \"headline\": \"Falcon Petrochem Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 600m\", \"country\": \"VN\", \"amount_usd\": 600000000.0, \"counterparty\": [\"Pacific Rim Cold Chain\"]}, {\"event_id\": \"EV006\", \"group_id\": \"G006\", \"date\": \"2024-06-20\", \"event_type\": \"NEW_SUBSIDIARY\", \"headline\": \"Falcon Petrochem Group incorporates new subsidiary in Vietnam\", \"country\": \"VN\", \"amount_usd\": 100000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Falcon Petrochem Holdings Limited (AE)\", \"Falcon Petrochem Asia Holdings (Singapore) Pte Ltd (SG)\", \"Falcon Petrochem Inc. (US)\", \"Falcon Petrochem (Hong Kong) Limited (HK)\", \"Falcon Petrochem Pty Ltd (AU)\", \"Falcon Petrochem KK (JP)\", \"Falcon Petrochem UK Limited (GB)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 14195624.0, \"share\": 0.169}, \"TB\": {\"wallet_usd\": 10422871.0, \"share\": 0.048}, \"Markets\": {\"wallet_usd\": 10021770.0, \"share\": 0.252}}}",
+   "is_error": false,
+   "ms": 1.3
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check recent call reports for client statements that confirm or rule out these products.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "client needs hedging supply chain trade finance",
+     "client": "G006",
+     "doc_type": "CallReport",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"client needs hedging supply chain trade finance\", \"filter_client\": \"Falcon Petrochem Group\", \"hits\": [{\"doc_id\": \"CR0028\", \"doc_type\": \"CallReport\", \"date\": \"2025-08-10\", \"title\": \"Call report - Falcon Petrochem Group - 2025-08-10\", \"group_id\": \"G006\", \"score\": 0.023, \"snippet\": \"Attendees: Maya Iyer (Group Treasurer); Sarah Lim for the bank. Client shared their sustainability targets for 2030. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0027\", \"doc_type\": \"CallReport\", \"date\": \"2025-08-07\", \"title\": \"Call report - Falcon Petrochem Group - 2025-08-07\", \"group_id\": \"G006\", \"score\": 0.0, \"snippet\": \"Attendees: Maya Iyer (Group Treasurer); Kevin Tan for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Reviewed service levels on payments; no major issues raised. Next steps: no action required.\"}, {\"doc_id\": \"CR0025\", \"doc_type\": \"CallReport\", \"date\": \"2025-06-28\", \"title\": \"Call report - Falcon Petrochem Group - 2025-06-28\", \"group_id\": \"G006\", \"score\": 0.029, \"snippet\": \"Attendees: Aisha Suzuki (Finance Director, Hong Kong), Omar Wong (CEO); Sarah Lim for the bank. Walked through our latest digital banking features. Client shared their sustainability targets for 2030. Next steps: send market update.\"}, {\"doc_id\": \"CR0026\", \"doc_type\": \"CallReport\", \"date\": \"2025-06-28\", \"title\": \"Call report - Falcon Petrochem Group - 2025-06-28\", \"group_id\": \"G006\", \"score\": 0.022, \"snippet\": \"Attendees: Aisha Suzuki (Finance Director, Hong Kong); Sarah Lim for the bank. Discussed H1 trading performance; revenue broadly in line with budget. General relationship review; management changes in the finance team were discussed. Next steps: send market update.\"}]}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "The recent rating downgrade may gate credit products, so I will check the event playbook for EV045.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV045"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV045\", \"group_id\": \"G006\", \"date\": \"2026-10-18\", \"event_type\": \"RATING_DOWNGRADE\", \"headline\": \"Rating agency downgrades Falcon Petrochem Group by one notch on weaker cash flow\", \"country\": \"AE\", \"amount_usd\": 0.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": null, \"product\": null, \"family\": \"Relationship\", \"rule\": \"Risk action: review limits; suppress new leverage asks\", \"condition\": \"always\", \"evidence\": \"applies to every event of this type\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Pitch **FX Hedging** first, then **Supply Chain Finance**, then **Trade Finance** to Falcon Petrochem Group [G006]. Hold off on new lending (Term Loan) because of the recent rating downgrade [EV045].\n\n**1. FX_HEDGE - FX Forwards & Hedging (Markets), score 0.383**\n- Unhedged FX flows (source: payments). Third-party payments with a USD functional currency: USD 163.2m/yr in INR, USD 35.2m/yr in EUR and USD 32.0m/yr in AUD [E0033, E0034, E0035].\n- The client holds no FX hedging product with us.\n- Peer adoption: 15 of 30 client groups hold FX Hedging.\n\n**2. SCF - Supply Chain Finance (TB), score 0.30**\n- Supplier concentration (source: payments). 8 suppliers are each paid at least USD 10m/yr, USD 288m in total. The largest are Harrowgate Steel Trading (USD 57.8m), Verdant Packaging Co (USD 54.2m) and Quantafin Software (USD 41.4m) [X005, X020, X017, X002, X021, X007, X003, X001].\n- The client has no SCF programme with us.\n\n**3. TRADE_FIN - Trade Finance (LC / Guarantees) (TB), score 0.202**\n- Wallet gap (source: wallet). The 2025 TB wallet is USD 10.4m and our share is only about 5%.\n- Peer adoption: 16 of 30 client groups hold Trade Finance.\n\n**Context and suppressions**\n- **Rating downgrade [EV045] (2026-10-18):** the playbook says to review limits and not to make new leverage asks. So I left out TERM_LOAN, which only had a weak peer-adoption signal. SCF and Trade Finance still need credit limits, so check those limits before pitching.\n- **Virtual Accounts:** already in the pipeline at stage Mandated [OP009]. Progress it there; it is not a new pitch.\n- **Other events:** acquisition of Pacific Rim Cold Chain (Vietnam) for USD 600m [EV036], and a new Vietnam subsidiary [EV006].\n- **Client statements:** none suppress these products. The latest call reports [CR0028, CR0027] show no product intents.\n\n**Suggested next step:** Bring a hedging proposal for the INR/EUR/AUD flows to the Group Treasurer. In parallel, ask Credit for a limit review that covers an SCF programme and trade lines.\n\nRECOMMENDED: FX_HEDGE, SCF, TRADE_FIN",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:34"
+ "status": "done",
+ "started": "2026-11-30T12:09:34",
+ "finished": "2026-11-30T12:09:58",
+ "parsed": [
+  "FX_HEDGE",
+  "SCF",
+  "TRADE_FIN"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 0.667,
+  "f1": 0.667,
+  "tp": 2,
+  "fp": 1,
+  "fn": 1,
+  "hits": 2,
+  "truth": [
+   "CUSTODY",
+   "FX_HEDGE",
+   "SCF"
+  ],
+  "declined_pushed": 0
+ }
 }
