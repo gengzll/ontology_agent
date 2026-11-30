@@ -77,8 +77,40 @@
    "content": "{\"sql\": \"SELECT d.deal_id, d.date, d.entity_id, e.name, d.product_code, d.size_usd, d.counterparty_name FROM deals d JOIN legal_entities e ON e.entity_id=d.entity_id WHERE e.group_id=(SELECT group_id FROM legal_entities WHERE entity_id=\\\"E0001\\\") OR d.counterparty_name IN (\\\"Kinetica Motors\\\", \\\"Riverside Polymers\\\") ORDER BY d.date DESC\", \"columns\": [\"deal_id\", \"date\", \"entity_id\", \"name\", \"product_code\", \"size_usd\", \"counterparty_name\"], \"rows\": [{\"deal_id\": \"D0058\", \"date\": \"2026-03-24\", \"entity_id\": \"E0004\", \"name\": \"Aurora Logistics Vietnam Co., Ltd\", \"product_code\": \"MNA\", \"size_usd\": 20000000, \"counterparty_name\": \"Pacific Rim Cold Chain\"}, {\"deal_id\": \"D0059\", \"date\": \"2025-12-26\", \"entity_id\": \"E0004\", \"name\": \"Aurora Logistics Vietnam Co., Ltd\", \"product_code\": \"FX_HEDGE\", \"size_usd\": 50000000, \"counterparty_name\": \"Pacific Rim Cold Chain\"}, {\"deal_id\": \"D0062\", \"date\": \"2025-09-27\", \"entity_id\": \"E0096\", \"name\": \"Orchidfield Agri Holdings Limited\", \"product_code\": \"MNA\", \"size_usd\": 250000000, \"counterparty_name\": \"Kinetica Motors\"}, {\"deal_id\": \"D0064\", \"date\": \"2025-09-24\", \"entity_id\": \"E0096\", \"name\": \"Orchidfield Agri Holdings Limited\", \"product_code\": \"CUSTODY\", \"size_usd\": 100000000, \"counterparty_name\": \"Kinetica Motors\"}, {\"deal_id\": \"D0063\", \"date\": \"2025-09-11\", \"entity_id\": \"E0096\", \"name\": \"Orchidfield Agri Holdings Limited\", \"product_code\": \"FX_HEDGE\", \"size_usd\": 500000000, \"counterparty_name\": \"Kinetica Motors\"}, {\"deal_id\": \"D0079\", \"date\": \"2025-02-13\", \"entity_id\": \"E0007\", \"name\": \"Aurora Logistics Pty Ltd\", \"product_code\": \"DCM\", \"size_usd\": 500000000, \"counterparty_name\": \"\"}, {\"deal_id\": \"D0002\", \"date\": \"2024-06-24\", \"entity_id\": \"E0005\", \"name\": \"Aurora Logistics UK Limited\", \"product_code\": \"FX_HEDGE\", \"size_usd\": 50000000, \"counterparty_name\": \"Corvid Analytics\"}, {\"deal_id\": \"D0001\", \"date\": \"2024-04-23\", \"entity_id\": \"E0005\", \"name\": \"Aurora Logistics UK Limited\", \"product_code\": \"MNA\", \"size_usd\": 50000000, \"counterparty_name\": \"Corvid Analytics\"}]}",
    "is_error": false,
    "ms": 39.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** We have executed **5 deals** for the Aurora Logistics group. Its entity Aurora Logistics Holdings Limited [E0001] is a supplier to Jadeport Maritime Group [G010], and Aurora Logistics Group [G001] is also a trading partner. We have executed **no deals for** JV partner Kinetica Motors [X014]. It appears only as the **counterparty** in 3 deals we did for another client.\n\n**Deals executed for the supplier's group (Aurora Logistics)**\n| Deal | Date | Entity | Product | Size (USD) |\n|---|---|---|---|---|\n| [D0058] | 2026-03-24 | Aurora Logistics Vietnam Co., Ltd [E0004] | M&A Advisory (Pacific Rim Cold Chain acquisition) | 20m |\n| [D0059] | 2025-12-26 | Aurora Logistics Vietnam Co., Ltd [E0004] | FX Forwards & Hedging (Pacific Rim Cold Chain) | 50m |\n| [D0079] | 2025-02-13 | Aurora Logistics Pty Ltd [E0007] | DCM (Bonds) | 500m |\n| [D0002] | 2024-06-24 | Aurora Logistics UK Limited [E0005] | FX Forwards & Hedging (counterparty Corvid Analytics) | 50m |\n| [D0001] | 2024-04-23 | Aurora Logistics UK Limited [E0005] | M&A Advisory (counterparty Corvid Analytics) | 50m |\n\n**JV partner: Kinetica Motors [X014]** (Jadeport-Kinetica JV with Jadeport Maritime Asia Holdings (Hong Kong) Limited)\n- No deals were executed for Kinetica Motors. It was the acquisition target or counterparty in [D0062] (M&A Advisory, USD 250m), [D0063] (FX Hedging, USD 500m) and [D0064] (Custody, USD 100m). All 3 were executed for Orchidfield Agri Holdings Limited [E0096].\n\n**Other suppliers:** Riverside Polymers [X009] is an external company, with no deals executed for it or naming it as counterparty.\n\n*Sources:* GraphRAG related parties (JV, supplier payments, trading flows) and the deals table. The tool also listed deals for industry peer Tidewell Shipping Group [G020] (e.g., [D0073], [D0014]). These are excluded because Tidewell is neither a JV partner nor a supplier.\n\n**Suggested next step:** Use the Aurora Logistics deal history (Sarah Lim's team) as reference credentials with Jadeport, and explore the Jadeport-Kinetica JV for financing needs.\n\nITEMS: D0058 | D0059 | D0079 | D0002 | D0001",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:11:41"
+ "status": "done",
+ "started": "2026-11-30T12:11:41",
+ "finished": "2026-11-30T12:12:08",
+ "parsed": [
+  "D0058",
+  "D0059",
+  "D0079",
+  "D0002",
+  "D0001"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 0.625,
+  "f1": 0.769,
+  "tp": 5,
+  "fp": 0,
+  "fn": 3,
+  "exact": false,
+  "truth": [
+   "D0001",
+   "D0002",
+   "D0058",
+   "D0059",
+   "D0062",
+   "D0063",
+   "D0064",
+   "D0079"
+  ]
+ }
 }

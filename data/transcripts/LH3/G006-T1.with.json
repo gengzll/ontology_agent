@@ -45,8 +45,31 @@
    "content": "{\"client\": \"Falcon Petrochem Group\", \"group_id\": \"G006\", \"holdings\": [{\"entity_id\": \"E0032\", \"entity\": \"Falcon Petrochem Holdings Limited\", \"country\": \"AE\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2021-03-06\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0032\", \"entity\": \"Falcon Petrochem Holdings Limited\", \"country\": \"AE\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2019-11-30\", \"limit_usd\": 250000000.0}, {\"entity_id\": \"E0032\", \"entity\": \"Falcon Petrochem Holdings Limited\", \"country\": \"AE\", \"product_code\": \"VIRTUAL_ACCT\", \"product\": \"Virtual Accounts\", \"family\": \"TB\", \"since\": \"2024-08-14\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0032\", \"entity\": \"Falcon Petrochem Holdings Limited\", \"country\": \"AE\", \"product_code\": \"ACQ_FIN\", \"product\": \"Acquisition Finance\", \"family\": \"GB\", \"since\": \"2026-07-11\", \"limit_usd\": 100000000.0}, {\"entity_id\": \"E0036\", \"entity\": \"Falcon Petrochem Pty Ltd\", \"country\": \"AU\", \"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"family\": \"GB\", \"since\": \"2025-12-23\", \"limit_usd\": 500000000.0}, {\"entity_id\": \"E0038\", \"entity\": \"Falcon Petrochem UK Limited\", \"country\": \"GB\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2022-06-19\", \"limit_usd\": 0.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Acquisition Finance\", \"Debt Capital Markets (Bonds)\", \"Revolving Credit Facility\"], \"TB\": [\"Cash Management & Operating Accounts\", \"Virtual Accounts\"], \"Markets\": []}}",
    "is_error": false,
    "ms": 36.6
+  },
+  {
+   "role": "assistant",
+   "text": "**Two legal entities of Falcon Petrochem Group [G006] hold Cash Management & Operating Accounts (CASH_MGMT) with us.**\n\n| Entity | Country | CASH_MGMT since |\n|---|---|---|\n| Falcon Petrochem Holdings Limited [E0032] | AE | 2021-03-06 |\n| Falcon Petrochem UK Limited [E0038] | GB | 2022-06-19 |\n\n**Evidence:** product holdings by legal entity (SQL / graph).\n- Falcon Petrochem Holdings Limited [E0032] also holds Virtual Accounts, RCF and Acquisition Finance with us.\n- Falcon Petrochem Pty Ltd [E0036] holds only DCM and has **no** cash management.\n\n**Suggested next step:** pitch operating accounts to Falcon Petrochem Pty Ltd [E0036] (AU), which is the TB gap.\n\nITEMS: Falcon Petrochem Holdings Limited | Falcon Petrochem UK Limited",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:11:59"
+ "status": "done",
+ "started": "2026-11-30T12:11:59",
+ "finished": "2026-11-30T12:12:08",
+ "parsed": [
+  "Falcon Petrochem Holdings Limited",
+  "Falcon Petrochem UK Limited"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Falcon Petrochem Holdings Limited",
+   "Falcon Petrochem UK Limited"
+  ]
+ }
 }

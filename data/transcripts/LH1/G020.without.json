@@ -50,8 +50,32 @@
    "content": "{\"doc_id\": \"CP020\", \"type\": \"CreditPaper\", \"title\": \"Annual credit review - Tidewell Shipping Group\", \"date\": \"2026-09-15\", \"text\": \"BORROWER: Tidewell Shipping Group (Shipping), headquartered in Hong Kong. Group comprises 2 legal entities including Tidewell Shipping Holdings Limited and Tidewell Shipping (Shanghai) Co., Ltd. FINANCIALS FY2025: revenue USD 8,232m, EBITDA USD 1,449m, net debt USD 4,508m, leverage 3.1x. FACILITIES: Revolving Credit Facility USD 150m to Tidewell Shipping Holdings Limited. RATING: internal rating A-. KEY RISKS: commodity input costs; key-person dependency. RECOMMENDATION: Approve renewal with leverage covenant at 4.1x.\", \"about\": \"Tidewell Shipping Group\", \"author\": \"Anna Schmidt\", \"attendees\": []}",
    "is_error": false,
    "ms": 0.3
+  },
+  {
+   "role": "assistant",
+   "text": "**Top pitches for Tidewell Shipping Group:**\n1. Interest Rate Swaps, which the client has asked about repeatedly.\n2. Commodity Hedging.\n3. Cash Management for the new Shanghai entity.\n\nThe second and third are inferred from risks and news in the documents, not client requests.\n\n1. **IRS_HEDGE - Interest Rate Swaps**\n   - At four calls between 2026-09-15 and 2026-10-27, the Group CFO said that with rates uncertain he is keen to fix the interest rate on floating-rate debt [CR0103], [CR0104], [CR0105], [CR0106].\n   - The next steps were \"circulate proposal\" [CR0103] and \"set up follow-up with product specialists\" [CR0104]. No swap deal appears in the documents yet.\n   - Net debt is USD 4,508m at 3.1x leverage [CP020].\n\n2. **COMMODITY_HEDGE - Commodity Hedging**\n   - The annual credit review (2026-09-15) lists commodity input costs as a key risk [CP020].\n   - No explicit client request is documented, so this is a risk-driven pitch.\n\n3. **CASH_MGMT - Cash Management & Operating Accounts**\n   - The group entered China with a new distribution hub [EV038], [CR0102] and has a Shanghai entity [CP020].\n   - The bank's only product there in the documents is FX hedging USD 20m [D0073]. The only other facility is an RCF USD 150m to the holding company [CP020].\n   - Operating accounts for the Shanghai entity are my inference. The client has not asked for them.\n\n**Not recommended**\n- DCM: the CFO confirmed there is no plan to issue bonds because the group is deleveraging [CR0106].\n\nRECOMMENDED: IRS_HEDGE, COMMODITY_HEDGE, CASH_MGMT",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:11:56"
+ "status": "done",
+ "started": "2026-11-30T12:11:56",
+ "finished": "2026-11-30T12:12:10",
+ "parsed": [
+  "IRS_HEDGE",
+  "COMMODITY_HEDGE",
+  "CASH_MGMT"
+ ],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 3,
+  "fn": 1,
+  "hits": 0,
+  "truth": [
+   "CUSTODY"
+  ],
+  "declined_pushed": 0
+ }
 }
