@@ -1,0 +1,114 @@
+{
+ "case": "LH1:G012",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Lotusbay Hospitality Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G012\", \"name\": \"Lotusbay Hospitality Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will pull the graph cross-sell signals for Lotusbay Hospitality Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G012",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Lotusbay Hospitality Group\", \"group_id\": \"G012\", \"next_best_actions\": [{\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"score\": 0.689, \"signals\": [\"CALL_REPORT_INTENT\", \"PEER_ADOPTION\", \"UNHEDGED_FX_FLOWS\", \"WALLET_GAP\"], \"sources\": [\"call reports\", \"payments\", \"peers\", \"wallet\"], \"in_pipeline\": false, \"node_ids\": [\"E0077\", \"X002\", \"X001\", \"E0080\", \"CR0062\"], \"evidence\": [\"USD 52.0m/yr of third-party payments in MYR (functional ccy THB)\", \"USD 33.5m/yr of third-party payments in HKD (functional ccy THB)\", \"USD 4.3m/yr of third-party payments in INR (functional ccy THB)\", \"No FX hedging product held with us\", \"Markets wallet USD 6.3m with only 9% share of wallet\", \"Call report CR0062 (2026-09-25): \\\"Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes.\\\"\", \"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"score\": 0.202, \"signals\": [\"PEER_ADOPTION\", \"WALLET_GAP\"], \"sources\": [\"peers\", \"wallet\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"TB wallet USD 13.1m with only 6% share of wallet\", \"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"all_signals\": [{\"signal\": \"UNHEDGED_FX_FLOWS\", \"product\": \"FX_HEDGE\", \"strength\": 1, \"node_ids\": [\"E0077\", \"X002\", \"X001\", \"E0080\"], \"evidence\": [\"USD 52.0m/yr of third-party payments in MYR (functional ccy THB)\", \"USD 33.5m/yr of third-party payments in HKD (functional ccy THB)\", \"USD 4.3m/yr of third-party payments in INR (functional ccy THB)\", \"No FX hedging product held with us\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"TRADE_FIN\", \"strength\": 0.8, \"evidence\": [\"TB wallet USD 13.1m with only 6% share of wallet\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"FX_HEDGE\", \"strength\": 0.8, \"evidence\": [\"Markets wallet USD 6.3m with only 9% share of wallet\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"FX_HEDGE\", \"strength\": 1.0, \"doc_id\": \"CR0062\", \"evidence\": [\"Call report CR0062 (2026-09-25): \\\"Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes.\\\"\"]}, {\"signal\": \"PIPELINE\", \"product\": \"RCF\", \"strength\": 0.8, \"opp_id\": \"OP015\", \"evidence\": [\"Open pipeline OP015 at stage Mandated\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TERM_LOAN\", \"strength\": 0.5, \"evidence\": [\"21 of 30 client groups hold Term Loan / Project Finance\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"FX_HEDGE\", \"strength\": 0.5, \"evidence\": [\"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"TRADE_FIN\", \"strength\": 0.5, \"evidence\": [\"16 of 30 client groups hold Trade Finance (LC / Guarantees)\"]}], \"suppressed_by_client_statement\": [{\"signal\": \"CREDIT_GATE\", \"product\": \"RCF\", \"strength\": -1, \"evidence\": [\"leverage 4.2x >= 3.5x - no new leverage products\"]}, {\"signal\": \"CREDIT_GATE\", \"product\": \"TERM_LOAN\", \"strength\": -1, \"evidence\": [\"leverage 4.2x >= 3.5x - no new leverage products\"]}], \"recent_events\": [{\"event_id\": \"EV024\", \"group_id\": \"G012\", \"date\": \"2025-02-15\", \"event_type\": \"DIVESTMENT\", \"headline\": \"Lotusbay Hospitality Group explores sale of its Singapore business\", \"country\": \"SG\", \"amount_usd\": 100000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Lotusbay Hospitality (Thailand) Co., Ltd (TH)\", \"Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd (SG)\", \"Lotusbay Hospitality Pty Ltd (AU)\", \"Lotusbay Hospitality India Private Limited (IN)\", \"Lotusbay Hospitality KK (JP)\", \"Lotusbay Hospitality Inc. (US)\", \"Lotusbay Hospitality (Shanghai) Co., Ltd (CN)\", \"Lotusbay Hospitality UK Limited (GB)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 9596769.0, \"share\": 0.188}, \"TB\": {\"wallet_usd\": 13062526.0, \"share\": 0.056}, \"Markets\": {\"wallet_usd\": 6313526.0, \"share\": 0.089}}}",
+   "is_error": false,
+   "ms": 1.6
+  },
+  {
+   "role": "assistant",
+   "text": "Only two products rank, so I will check whether the Singapore divestment event EV024 implies a third.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV024"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV024\", \"group_id\": \"G012\", \"date\": \"2025-02-15\", \"event_type\": \"DIVESTMENT\", \"headline\": \"Lotusbay Hospitality Group explores sale of its Singapore business\", \"country\": \"SG\", \"amount_usd\": 100000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"family\": \"GB\", \"rule\": \"Sell-side advisory\", \"condition\": \"no_recent_mna_mandate\", \"evidence\": \"no M&A mandate with us in prior 18m\"}, {\"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"rule\": \"Deploy disposal proceeds\", \"condition\": \"no_liquidity_product\", \"evidence\": \"no liquidity structure\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "The divestment news is from February 2025, so let me check recent documents to see whether the sale is still live.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "sale of Singapore business divestment advisory",
+     "client": "G012",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"sale of Singapore business divestment advisory\", \"filter_client\": \"Lotusbay Hospitality Group\", \"hits\": [{\"doc_id\": \"CR0062\", \"doc_type\": \"CallReport\", \"date\": \"2026-09-25\", \"title\": \"Call report - Lotusbay Hospitality Group - 2026-09-25\", \"group_id\": \"G012\", \"score\": 0.0, \"snippet\": \"Attendees: Zara Gupta (Group Treasurer), Wei Ho (Group CFO); James Okafor for the bank. Client shared their sustainability targets for 2030. Reviewed service levels on payments; no major issues raised. Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes. Next steps: send market update.\"}, {\"doc_id\": \"CR0061\", \"doc_type\": \"CallReport\", \"date\": \"2026-09-03\", \"title\": \"Call report - Lotusbay Hospitality Group - 2026-09-03\", \"group_id\": \"G012\", \"score\": 0.0, \"snippet\": \"Attendees: Chloe Kaur (Finance Director, India), Wei Gupta (Finance Director, Australia); Laura Pereira for the bank. Client shared their sustainability targets for 2030. General relationship review; management changes in the finance team were discussed. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0060\", \"doc_type\": \"CallReport\", \"date\": \"2026-08-26\", \"title\": \"Call report - Lotusbay Hospitality Group - 2026-08-26\", \"group_id\": \"G012\", \"score\": 0.0, \"snippet\": \"Attendees: Zara Gupta (Group Treasurer), Wei Ho (Group CFO); James Okafor for the bank. Reviewed service levels on payments; no major issues raised. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: send market update.\"}, {\"doc_id\": \"CP012\", \"doc_type\": \"CreditPaper\", \"date\": \"2026-03-15\", \"title\": \"Annual credit review - Lotusbay Hospitality Group\", \"group_id\": \"G012\", \"score\": 0.0, \"snippet\": \"BORROWER: Lotusbay Hospitality Group (Hospitality), headquartered in Thailand. Group comprises 8 legal entities including Lotusbay Hospitality (Thailand) Co., Ltd and Lotusbay Hospitality UK Limited. FINANCIALS FY2025: revenue USD 7,934m, EBITDA USD 852m, net debt USD 3,598m, leverage 4.2x. FACILITIES: Revolving Credit Facility USD 400m to Lotusbay Hospitality (Thailand) Co., Ltd; Revolving Credit\"}, {\"doc_id\": \"CR0059\", \"doc_type\": \"CallReport\", \"date\": \"2025-12-22\", \"title\": \"Call report - Lotusbay Hospitality Group - 2025-12-22\", \"group_id\": \"G012\", \"score\": 0.0, \"snippet\": \"Attendees: Wei Gupta (Finance Director, Australia), Wei Ho (Group CFO); Laura Pereira for the bank. Client shared their sustainability targets for 2030. Reviewed service levels on payments; no major issues raised. Next steps: circulate proposal.\"}]}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** For Lotusbay Hospitality Group [G012], pitch **FX Hedging** first; it is clearly the strongest case. Second is **Trade Finance**. Third is **M&A Advisory**, which depends on whether the Singapore sale is still live. New lending is blocked by the credit gate.\n\n**1. FX_HEDGE - FX Forwards & Hedging (Markets), score 0.689**\n- **Client intent (call report):** [CR0062] (2026-09-25), from a meeting with the Group Treasurer and Group CFO: \"Treasurer mentioned FX volatility is hurting margins and asked about hedging programmes.\"\n- **Payments:** with a THB functional currency, the client pays USD 52.0m/yr in MYR, USD 33.5m/yr in HKD and USD 4.3m/yr in INR [E0077, E0080, X001, X002]. It holds no FX hedge with us.\n- **Wallet:** the Markets wallet is USD 6.3m and our share is only about 9%.\n- **Peers:** 15 of 30 client groups hold FX Hedging.\n\n**2. TRADE_FIN - Trade Finance (LC / Guarantees) (TB), score 0.202**\n- **Wallet:** the TB wallet is USD 13.1m and our share is only about 6%, the largest family wallet with the lowest share.\n- **Peers:** 16 of 30 client groups hold Trade Finance.\n- Trade lines still use credit limits, so check headroom given leverage of 4.2x.\n\n**3. MNA - M&A Advisory (GB): event-driven, lower conviction**\n- **Event:** the client was exploring a sale of its Singapore business [EV024] (2025-02-15).\n- **Playbook:** recommends sell-side advisory because there has been no M&A mandate with us in the prior 18 months. It also suggests LIQUIDITY to deploy the disposal proceeds.\n- **Caveat:** the event is about 21 months old, and no recent call report mentions the sale [CR0059-CR0062]. Confirm it is still live before pitching. A disposal would also help the leverage position.\n\n**Suppressed: credit gate**\n- **RCF and TERM_LOAN:** suppressed because leverage is 4.2x, at or above the 3.5x limit, so no new leverage products. This is confirmed by the FY2025 credit review [CP012] (net debt USD 3,598m, EBITDA USD 852m).\n- Open RCF pipeline [OP015] at stage Mandated should be reviewed against this gate.\n\n**Suggested next step:** Send the Group Treasurer an FX hedging programme proposal for the MYR and HKD flows, and on the same call ask whether the Singapore sale is still active.\n\nRECOMMENDED: FX_HEDGE, TRADE_FIN, MNA",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:11:41",
+ "finished": "2026-11-30T12:12:02",
+ "parsed": [
+  "FX_HEDGE",
+  "TRADE_FIN",
+  "MNA"
+ ],
+ "score": {
+  "precision": 0.333,
+  "recall": 1.0,
+  "f1": 0.5,
+  "tp": 1,
+  "fp": 2,
+  "fn": 0,
+  "hits": 1,
+  "truth": [
+   "FX_HEDGE"
+  ],
+  "declined_pushed": 0
+ }
+}

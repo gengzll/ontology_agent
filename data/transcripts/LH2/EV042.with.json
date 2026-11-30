@@ -76,8 +76,29 @@
    "content": "{\"query\": \"client declined not interested supply chain finance\", \"filter_client\": \"Redcliff Packaging Group\", \"hits\": [], \"note\": \"only documents dated on or before 2024-07-03 are visible\"}",
    "is_error": false,
    "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch Supply Chain Finance and FX Hedging** to Redcliff Packaging Group [G018] as it shifts sourcing of key inputs to suppliers in the United Kingdom (approx. USD 50m) [EV042].\n\n**Recommended**\n- **SCF \u2013 Supply Chain Finance (TB):** onboard the new UK supplier base onto an SCF programme. The client has no SCF programme with us today (event playbook [EV042]).\n- **FX_HEDGE \u2013 FX Forwards & Hedging (Markets):** UK supplier invoices create GBP exposure against the group's MYR functional currency (playbook [EV042]). There is precedent: we executed FX hedging for Redcliff Packaging (M) Sdn Bhd [D0022] after the earlier sourcing shift to the UAE [EV012]. We can extend that set-up to GBP.\n\n**Not recommended (rejected by context)**\n- **TRADE_FIN:** the playbook rule for a new import corridor only applies to trade-intensive industries. The client's industry, Paper & Packaging, is not flagged as one, so the rule does not apply [EV042].\n\n**Supporting context**\n- We also have a UK relationship through the USD 250m DCM bond for Redcliff Packaging UK Limited [D0114].\n- We found no call reports up to 2024-07-03, so there is no recorded client decline.\n\n**Suggested next step:** Mei Chen to propose an SCF programme for the UK suppliers and a GBP hedging extension to the existing FX set-up.\n\nRECOMMENDED: SCF, FX_HEDGE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:59"
+ "status": "done",
+ "started": "2026-11-30T12:10:59",
+ "finished": "2026-11-30T12:11:13",
+ "parsed": [
+  "SCF",
+  "FX_HEDGE"
+ ],
+ "score": {
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.667,
+  "tp": 1,
+  "fp": 1,
+  "fn": 0,
+  "truth": [
+   "FX_HEDGE"
+  ]
+ }
 }

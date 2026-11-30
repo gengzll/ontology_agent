@@ -34,8 +34,29 @@
    "content": "{\"query\": \"Group CFO meeting attendees\", \"filter_client\": \"Kestrel Auto Components Group\", \"hits\": [{\"doc_id\": \"CR0056\", \"doc_type\": \"CallReport\", \"date\": \"2026-10-27\", \"title\": \"Call report - Kestrel Auto Components Group - 2026-10-27\", \"group_id\": \"G011\", \"score\": 0.024, \"snippet\": \"Attendees: Mei Ling Suzuki (Finance Director, Hong Kong); Sarah Lim for the bank. Reviewed service levels on payments; no major issues raised. General relationship review; management changes in the finance team were discussed. The board is considering a listing of the regional business; they asked about IPO readiness. Next steps: send market update.\"}, {\"doc_id\": \"CR0055\", \"doc_type\": \"CallReport\", \"date\": \"2026-09-23\", \"title\": \"Call report - Kestrel Auto Components Group - 2026-09-23\", \"group_id\": \"G011\", \"score\": 0.019, \"snippet\": \"Attendees: Ahmed Ho (Group Treasurer), Nguyen Sato (Finance Director, Indonesia); Sarah Lim for the bank. Reviewed service levels on payments; no major issues raised. Client shared their sustainability targets for 2030. Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing. The board is considering a listing of the regional busi\"}, {\"doc_id\": \"CR0054\", \"doc_type\": \"CallReport\", \"date\": \"2026-07-11\", \"title\": \"Call report - Kestrel Auto Components Group - 2026-07-11\", \"group_id\": \"G011\", \"score\": 0.101, \"snippet\": \"Attendees: Daniel Patel (Group CFO); Sarah Lim for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Client shared their sustainability targets for 2030. The board is considering a listing of the regional business; they asked about IPO readiness. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0053\", \"doc_type\": \"CallReport\", \"date\": \"2025-12-29\", \"title\": \"Call report - Kestrel Auto Components Group - 2025-12-29\", \"group_id\": \"G011\", \"score\": 0.034, \"snippet\": \"Attendees: Rina Reddy (CEO); Sarah Lim for the bank. General relationship review; management changes in the finance team were discussed. Walked through our latest digital banking features. Next steps: no action required.\"}, {\"doc_id\": \"CR0052\", \"doc_type\": \"CallReport\", \"date\": \"2025-11-08\", \"title\": \"Call report - Kestrel Auto Components Group - 2025-11-08\", \"group_id\": \"G011\", \"score\": 0.033, \"snippet\": \"Attendees: Rina Reddy (CEO); Sarah Lim for the bank. General relationship review; management changes in the finance team were discussed. Client shared their sustainability targets for 2030. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0051\", \"doc_type\": \"CallReport\", \"date\": \"2025-09-10\", \"title\": \"Call report - Kestrel Auto Components Group - 2025-09-10\", \"group_id\": \"G011\", \"score\": 0.132, \"snippet\": \"Attendees: Daniel Patel (Group CFO), Rina Reddy (CEO); Sarah Lim for the bank. Walked through our latest digital banking features. Client shared their sustainability targets for 2030. Next steps: send market update.\"}]}",
    "is_error": false,
    "ms": 1.5
+  },
+  {
+   "role": "assistant",
+   "text": "**Sarah Lim appears to have the strongest relationship with Daniel Patel, the Group CFO of Kestrel Auto Components.**\n\nSarah Lim is the only banker recorded meeting him in the call reports I can see. This is based only on call reports. I have no access to CRM interaction logs, so other contacts with the CFO (emails, calls, other bankers' meetings) are not visible to me.\n\n**Evidence**\n- [CR0054] (2026-07-11): Daniel Patel (Group CFO) met Sarah Lim. They discussed H1 trading and the board's IPO readiness questions.\n- [CR0051] (2025-09-10): Daniel Patel (Group CFO) and Rina Reddy (CEO) met Sarah Lim.\n- Sarah Lim is also the bank attendee on every other Kestrel call report [CR0052] [CR0053] [CR0055] [CR0056].\n\nITEMS: Sarah Lim",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:11:04"
+ "status": "done",
+ "started": "2026-11-30T12:11:04",
+ "finished": "2026-11-30T12:11:12",
+ "parsed": [
+  "Sarah Lim"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Sarah Lim"
+  ]
+ }
 }

@@ -1,0 +1,102 @@
+{
+ "case": "LH2:EV036",
+ "lh": 2,
+ "arm": "without",
+ "driver": "claude-session",
+ "as_of": "2026-02-22",
+ "system": "You are Client Advisor, the bank's current GenAI assistant for frontline bankers in Corporate &\nInvestment Banking. You can search and read unstructured documents only: call reports, annual credit papers,\ndeal tombstones and news headlines. You have NO access to structured systems (payments, product holdings,\nCRM interaction logs, legal-entity ownership, wallet estimates, pipeline) and no client knowledge graph.\nAll data is synthetic demo data; today's date is 2026-02-22.\n\nRules:\n- Ground every statement in retrieved documents and cite document ids in square brackets, e.g. [CR0012].\n- If the documents do not contain the answer, say so plainly instead of guessing.\n- Be concise: a short answer first, then evidence bullets. Use Markdown.\n- Never use information dated after 2026-02-22.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "search_documents",
+  "get_document"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2026-02-22. News about our client Falcon Petrochem Group: \"Falcon Petrochem Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 600m\" [EV036]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE)."
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search the documents on Falcon Petrochem Group for context on this acquisition.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Falcon Petrochem acquisition Pacific Rim Cold Chain Vietnam financing",
+     "client": "Falcon Petrochem Group",
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Falcon Petrochem acquisition Pacific Rim Cold Chain Vietnam financing\", \"filter_client\": \"Falcon Petrochem Group\", \"hits\": [{\"doc_id\": \"EV036\", \"doc_type\": \"News\", \"date\": \"2026-02-22\", \"title\": \"Falcon Petrochem Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 600m\", \"group_id\": \"G006\", \"score\": 0.762, \"snippet\": \"Falcon Petrochem Group agrees to acquire Pacific Rim Cold Chain (Vietnam) for USD 600m\"}, {\"doc_id\": \"EV006\", \"doc_type\": \"News\", \"date\": \"2024-06-20\", \"title\": \"Falcon Petrochem Group incorporates new subsidiary in Vietnam\", \"group_id\": \"G006\", \"score\": 0.376, \"snippet\": \"Falcon Petrochem Group incorporates new subsidiary in Vietnam\"}, {\"doc_id\": \"D0010\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-08-14\", \"title\": \"Deal D0010\", \"group_id\": \"G006\", \"score\": 0.31, \"snippet\": \"Virtual Accounts for Falcon Petrochem Holdings Limited, following: Falcon Petrochem Group incorporates new subsidiary in Vietnam. Size USD 250m. Team: Sarah Lim, Fatima Al-Sayed.\"}, {\"doc_id\": \"D0088\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-12-23\", \"title\": \"Deal D0088\", \"group_id\": \"G006\", \"score\": 0.19, \"snippet\": \"Debt Capital Markets (Bonds) for Falcon Petrochem Pty Ltd. Size USD 500m. Team: Sarah Lim, Laura Pereira.\"}, {\"doc_id\": \"CR0028\", \"doc_type\": \"CallReport\", \"date\": \"2025-08-10\", \"title\": \"Call report - Falcon Petrochem Group - 2025-08-10\", \"group_id\": \"G006\", \"score\": 0.185, \"snippet\": \"Attendees: Maya Iyer (Group Treasurer); Sarah Lim for the bank. Client shared their sustainability targets for 2030. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0027\", \"doc_type\": \"CallReport\", \"date\": \"2025-08-07\", \"title\": \"Call report - Falcon Petrochem Group - 2025-08-07\", \"group_id\": \"G006\", \"score\": 0.172, \"snippet\": \"Attendees: Maya Iyer (Group Treasurer); Kevin Tan for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Reviewed service levels on payments; no major issues raised. Next steps: no action required.\"}, {\"doc_id\": \"CR0026\", \"doc_type\": \"CallReport\", \"date\": \"2025-06-28\", \"title\": \"Call report - Falcon Petrochem Group - 2025-06-28\", \"group_id\": \"G006\", \"score\": 0.156, \"snippet\": \"Attendees: Aisha Suzuki (Finance Director, Hong Kong); Sarah Lim for the bank. Discussed H1 trading performance; revenue broadly in line with budget. General relationship review; management changes in the finance team were discussed. Next steps: send market update.\"}, {\"doc_id\": \"CR0025\", \"doc_type\": \"CallReport\", \"date\": \"2025-06-28\", \"title\": \"Call report - Falcon Petrochem Group - 2025-06-28\", \"group_id\": \"G006\", \"score\": 0.143, \"snippet\": \"Attendees: Aisha Suzuki (Finance Director, Hong Kong), Omar Wong (CEO); Sarah Lim for the bank. Walked through our latest digital banking features. Client shared their sustainability targets for 2030. Next steps: send market update.\"}], \"note\": \"only documents dated on or before 2026-02-22 are visible\"}",
+   "is_error": false,
+   "ms": 1.3
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check the latest credit paper for balance-sheet context.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Falcon Petrochem credit paper leverage headroom facilities",
+     "client": "G006",
+     "doc_type": "CreditPaper",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Falcon Petrochem credit paper leverage headroom facilities\", \"filter_client\": \"Falcon Petrochem Group\", \"hits\": [], \"note\": \"only documents dated on or before 2026-02-22 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "Let me read the latest call report with the Group Treasurer.",
+   "tool_use": {
+    "name": "get_document",
+    "input": {
+     "doc_id": "CR0028"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_document",
+   "content": "{\"doc_id\": \"CR0028\", \"type\": \"CallReport\", \"title\": \"Call report - Falcon Petrochem Group - 2025-08-10\", \"date\": \"2025-08-10\", \"text\": \"Attendees: Maya Iyer (Group Treasurer); Sarah Lim for the bank. Client shared their sustainability targets for 2030. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: circulate proposal.\", \"about\": \"Falcon Petrochem Group\", \"author\": \"Sarah Lim\", \"attendees\": [\"Maya Iyer\"]}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Lead with **Acquisition Finance** for the USD 600m purchase of Pacific Rim Cold Chain (Vietnam), add **FX hedging** for the Vietnam exposure, and offer **DCM** for a later bond takeout. The client recently issued a bond, so the funding gap may be smaller. The documents do not state how the deal will be funded, and I found no credit paper.\n\n**Evidence**\n- Falcon Petrochem Group agreed to buy Pacific Rim Cold Chain (Vietnam) for USD 600m [EV036]. This is a sizeable acquisition that likely needs bridge or term acquisition funding \u2192 **ACQ_FIN**.\n- The target is in Vietnam, so the group takes on local-currency earnings and integration flows. The group already has a footprint there: it incorporated a Vietnam subsidiary in 2024 [EV006] \u2192 **FX_HEDGE**.\n- The client is an active bond issuer: USD 500m DCM for Falcon Petrochem Pty Ltd in December 2025 [D0088]. That makes a bond refinancing of acquisition debt plausible \u2192 **DCM**. That recent issue may also fund part of the price, which is not confirmed.\n- The bank already provides Virtual Accounts to Falcon Petrochem Holdings Limited (USD 250m), set up after the Vietnam subsidiary was formed [D0010]. Folding the target's cash flows into this structure is an integration point rather than a new product.\n- Recent call reports cover trading performance, sustainability targets and payments service, with no specific financing need recorded [CR0025, CR0026, CR0027, CR0028]. A proposal was due to be circulated after the Treasurer meeting [CR0028], but its content is not stated.\n\nRECOMMENDED: ACQ_FIN, FX_HEDGE, DCM",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:11:34",
+ "finished": "2026-11-30T12:11:51",
+ "parsed": [
+  "ACQ_FIN",
+  "FX_HEDGE",
+  "DCM"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 0.5,
+  "f1": 0.571,
+  "tp": 2,
+  "fp": 1,
+  "fn": 2,
+  "truth": [
+   "ACQ_FIN",
+   "CASH_MGMT",
+   "FX_HEDGE",
+   "MNA"
+  ]
+ }
+}

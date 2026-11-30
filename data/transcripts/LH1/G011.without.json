@@ -67,8 +67,33 @@
    "content": "{\"doc_id\": \"CR0055\", \"type\": \"CallReport\", \"title\": \"Call report - Kestrel Auto Components Group - 2026-09-23\", \"date\": \"2026-09-23\", \"text\": \"Attendees: Ahmed Ho (Group Treasurer), Nguyen Sato (Finance Director, Indonesia); Sarah Lim for the bank. Reviewed service levels on payments; no major issues raised. Client shared their sustainability targets for 2030. Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing. The board is considering a listing of the regional business; they asked about IPO readiness. Next steps: set up follow-up with product specialists.\", \"about\": \"Kestrel Auto Components Group\", \"author\": \"Sarah Lim\", \"attendees\": [\"Ahmed Ho\", \"Nguyen Sato\"]}",
    "is_error": false,
    "ms": 0.3
+  },
+  {
+   "role": "assistant",
+   "text": "**Top pitches for Kestrel Auto Components Group:**\n1. Equity Capital Markets, for the planned IPO of the regional business.\n2. Debt Capital Markets, to refinance the 2027 notes.\n3. Supply Chain Finance.\n\n1. **ECM - Equity Capital Markets (IPO / Placement)**\n   - The board is considering a listing of the regional business and has asked about IPO readiness. This came up at three calls in a row: [CR0054] (2026-07-11, Group CFO), [CR0055] (2026-09-23, Group Treasurer) and [CR0056] (2026-10-27).\n   - The next step after [CR0055] was \"set up follow-up with product specialists\".\n\n2. **DCM - Debt Capital Markets (Bonds)**\n   - News dated 2026-11-11 says the group's USD 750m notes fall due in 2027 and refinancing is under review [EV046]. That is an immediate refinancing trigger.\n   - We already have a DCM relationship (USD 100m bond for the Shanghai entity) [CP011] to build on.\n   - Leverage is 4.2x, rated BBB+, with covenants tightened at renewal [CP011].\n\n3. **SCF - Supply Chain Finance**\n   - Procurement wants to extend supplier payment terms without hurting the supply base and is interested in supplier financing [CR0055].\n\n**Context**\n- Existing facilities: RCF USD 250m, Term Loans USD 200m and USD 100m, and DCM USD 100m [CP011].\n- FX translation risk is listed as a key risk [CP011], but the client has not asked about hedging in the documents.\n- I have no access to product holdings or pipeline data, so I cannot confirm whether any of these are already being worked on.\n\nRECOMMENDED: ECM, DCM, SCF",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:11:01"
+ "status": "done",
+ "started": "2026-11-30T12:11:01",
+ "finished": "2026-11-30T12:11:15",
+ "parsed": [
+  "ECM",
+  "DCM",
+  "SCF"
+ ],
+ "score": {
+  "precision": 0.333,
+  "recall": 0.5,
+  "f1": 0.4,
+  "tp": 1,
+  "fp": 2,
+  "fn": 1,
+  "hits": 1,
+  "truth": [
+   "LIQUIDITY",
+   "SCF"
+  ],
+  "declined_pushed": 0
+ }
 }

@@ -1,0 +1,95 @@
+{
+ "case": "LH1:G011",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Kestrel Auto Components Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G011\", \"name\": \"Kestrel Auto Components Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will pull the graph cross-sell signals for Kestrel Auto Components Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G011",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Kestrel Auto Components Group\", \"group_id\": \"G011\", \"next_best_actions\": [{\"product_code\": \"ECM\", \"product\": \"Equity Capital Markets (IPO / Placement)\", \"family\": \"GB\", \"score\": 0.784, \"signals\": [\"CALL_REPORT_INTENT\"], \"sources\": [\"call reports\"], \"in_pipeline\": false, \"node_ids\": [\"CR0054\", \"CR0055\", \"CR0056\"], \"evidence\": [\"Call report CR0054 (2026-07-11): \\\"The board is considering a listing of the regional business; they asked about IPO readiness.\\\"\", \"Call report CR0055 (2026-09-23): \\\"The board is considering a listing of the regional business; they asked about IPO readiness.\\\"\", \"Call report CR0056 (2026-10-27): \\\"The board is considering a listing of the regional business; they asked about IPO readiness.\\\"\"]}, {\"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"family\": \"TB\", \"score\": 0.58, \"signals\": [\"CALL_REPORT_INTENT\", \"SUPPLIER_CONCENTRATION\"], \"sources\": [\"call reports\", \"payments\"], \"in_pipeline\": false, \"node_ids\": [\"X003\", \"X002\", \"X021\", \"X020\", \"X005\", \"X017\", \"X010\", \"CR0055\"], \"evidence\": [\"7 suppliers >= USD 10m/yr, total USD 199m\", \"Supplier Monsoon Freight Lines: USD 40.1m/yr\", \"Supplier Quantafin Software: USD 36.9m/yr\", \"Supplier Polarion Mining Equipment: USD 27.5m/yr\", \"No Supply Chain Finance programme\", \"Call report CR0055 (2026-09-23): \\\"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\\\"\"]}, {\"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"score\": 0.225, \"signals\": [\"MULTI_COUNTRY_NO_POOLING\"], \"sources\": [\"holdings+ownership\"], \"in_pipeline\": false, \"node_ids\": [\"E0068\", \"E0069\", \"E0073\"], \"evidence\": [\"Operating accounts with us in 3 countries: CN, JP, SG\", \"No cash pooling / liquidity structure\"]}, {\"product_code\": \"CUSTODY\", \"product\": \"Custody & Securities Services\", \"family\": \"Markets\", \"score\": 0.16, \"signals\": [\"WALLET_GAP\"], \"sources\": [\"wallet\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"Markets wallet USD 2.5m with only 8% share of wallet\"]}, {\"product_code\": \"VIRTUAL_ACCT\", \"product\": \"Virtual Accounts\", \"family\": \"TB\", \"score\": 0.16, \"signals\": [\"PIPELINE\"], \"sources\": [\"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"OP014\"], \"evidence\": [\"Open pipeline OP014 at stage Qualified\"]}], \"all_signals\": [{\"signal\": \"SUPPLIER_CONCENTRATION\", \"product\": \"SCF\", \"strength\": 1, \"node_ids\": [\"X003\", \"X002\", \"X021\", \"X020\", \"X005\", \"X017\", \"X010\"], \"evidence\": [\"7 suppliers >= USD 10m/yr, total USD 199m\", \"Supplier Monsoon Freight Lines: USD 40.1m/yr\", \"Supplier Quantafin Software: USD 36.9m/yr\", \"Supplier Polarion Mining Equipment: USD 27.5m/yr\", \"No Supply Chain Finance programme\"]}, {\"signal\": \"MULTI_COUNTRY_NO_POOLING\", \"product\": \"LIQUIDITY\", \"node_ids\": [\"E0068\", \"E0069\", \"E0073\"], \"strength\": 0.75, \"evidence\": [\"Operating accounts with us in 3 countries: CN, JP, SG\", \"No cash pooling / liquidity structure\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"CUSTODY\", \"strength\": 0.8, \"evidence\": [\"Markets wallet USD 2.5m with only 8% share of wallet\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"ECM\", \"strength\": 1.0, \"doc_id\": \"CR0054\", \"evidence\": [\"Call report CR0054 (2026-07-11): \\\"The board is considering a listing of the regional business; they asked about IPO readiness.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"SCF\", \"strength\": 1.0, \"doc_id\": \"CR0055\", \"evidence\": [\"Call report CR0055 (2026-09-23): \\\"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"ECM\", \"strength\": 1.0, \"doc_id\": \"CR0055\", \"evidence\": [\"Call report CR0055 (2026-09-23): \\\"The board is considering a listing of the regional business; they asked about IPO readiness.\\\"\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"ECM\", \"strength\": 1.0, \"doc_id\": \"CR0056\", \"evidence\": [\"Call report CR0056 (2026-10-27): \\\"The board is considering a listing of the regional business; they asked about IPO readiness.\\\"\"]}, {\"signal\": \"PIPELINE\", \"product\": \"VIRTUAL_ACCT\", \"strength\": 0.8, \"opp_id\": \"OP014\", \"evidence\": [\"Open pipeline OP014 at stage Qualified\"]}], \"suppressed_by_client_statement\": [], \"recent_events\": [{\"event_id\": \"EV046\", \"group_id\": \"G011\", \"date\": \"2026-11-11\", \"event_type\": \"BOND_MATURITY\", \"headline\": \"Kestrel Auto Components Group's USD 750m notes fall due in 2027; refinancing under review\", \"country\": \"CN\", \"amount_usd\": 750000000.0, \"counterparty\": []}, {\"event_id\": \"EV041\", \"group_id\": \"G011\", \"date\": \"2025-02-14\", \"event_type\": \"SUPPLY_CHAIN_SHIFT\", \"headline\": \"Kestrel Auto Components Group shifts sourcing of key inputs to suppliers in Malaysia\", \"country\": \"MY\", \"amount_usd\": 50000000.0, \"counterparty\": []}, {\"event_id\": \"EV011\", \"group_id\": \"G011\", \"date\": \"2024-04-20\", \"event_type\": \"BOND_MATURITY\", \"headline\": \"Kestrel Auto Components Group's USD 750m notes fall due in 2025; refinancing under review\", \"country\": \"CN\", \"amount_usd\": 750000000.0, \"counterparty\": []}], \"subsidiaries\": [\"Kestrel Auto Components (Shanghai) Co., Ltd (CN)\", \"Kestrel Auto Components Asia Holdings (Singapore) Pte Ltd (SG)\", \"PT Kestrel Auto Components Indonesia (ID)\", \"Kestrel Auto Components (Hong Kong) Limited (HK)\", \"Kestrel Auto Components (Thailand) Co., Ltd (TH)\", \"Kestrel Auto Components KK (JP)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 3898218.0, \"share\": 0.221}, \"TB\": {\"wallet_usd\": 3676741.0, \"share\": 0.222}, \"Markets\": {\"wallet_usd\": 2534577.0, \"share\": 0.075}}}",
+   "is_error": false,
+   "ms": 1.6
+  },
+  {
+   "role": "assistant",
+   "text": "A USD 750m bond maturity was just flagged, so I will check what the event playbook implies for EV046.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV046"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV046\", \"group_id\": \"G011\", \"date\": \"2026-11-11\", \"event_type\": \"BOND_MATURITY\", \"headline\": \"Kestrel Auto Components Group's USD 750m notes fall due in 2027; refinancing under review\", \"country\": \"CN\", \"amount_usd\": 750000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"family\": \"GB\", \"rule\": \"IG issuer can refinance in bond market\", \"condition\": \"investment_grade\", \"evidence\": \"internal rating BBB+\"}], \"rejected_by_context\": [{\"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"rule\": \"Sub-IG: refinance via loan market\", \"condition\": \"sub_investment_grade\", \"evidence\": \"internal rating BBB+\"}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"rule\": \"New debt with no rates hedging in place\", \"condition\": \"no_rates_hedge\", \"evidence\": \"IRS hedge already held\"}], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** For Kestrel Auto Components Group [G011], pitch **ECM** first (IPO readiness for the regional business), then **Supply Chain Finance**, then **DCM** to refinance the USD 750m notes that fall due in 2027.\n\n**1. ECM - Equity Capital Markets (IPO / Placement) (GB), score 0.784**\n- **Client intent (call reports):** three consecutive call reports record the same statement: \"The board is considering a listing of the regional business; they asked about IPO readiness.\" They are [CR0054] (2026-07-11), [CR0055] (2026-09-23) and [CR0056] (2026-10-27).\n- No ECM opportunity is in the pipeline yet.\n\n**2. SCF - Supply Chain Finance (TB), score 0.58**\n- **Client intent:** [CR0055] (2026-09-23): \"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\"\n- **Payments:** 7 suppliers are each paid at least USD 10m/yr, USD 199m in total. The largest are Monsoon Freight Lines (USD 40.1m), Quantafin Software (USD 36.9m) and Polarion Mining Equipment (USD 27.5m) [X003, X002, X021, X020, X005, X017, X010].\n- The client has no SCF programme with us.\n\n**3. DCM - Debt Capital Markets (Bonds) (GB): event-driven**\n- **Event:** news on 2026-11-11 says the client's USD 750m notes fall due in 2027 and refinancing is under review [EV046].\n- **Playbook:** an investment-grade issuer can refinance in the bond market, and the internal rating is BBB+.\n- **Playbook rejections:** TERM_LOAN was rejected because the client is not sub-IG, and IRS_HEDGE because an IRS hedge is already held.\n\n**Also considered**\n- **LIQUIDITY (score 0.225):** the client has operating accounts in CN, JP and SG [E0068, E0069, E0073] and no pooling structure.\n- **VIRTUAL_ACCT:** already in the pipeline [OP014] at stage Qualified.\n- **CUSTODY:** wallet-gap signal only (Markets wallet USD 2.5m with an 8% share).\n- No product is suppressed by a client statement.\n\n**Suggested next step:** Arrange an ECM/IPO-readiness session with the board sponsors, and include the DCM refinancing options for the 2027 maturity in the same meeting.\n\nRECOMMENDED: ECM, SCF, DCM",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:11:23",
+ "finished": "2026-11-30T12:11:38",
+ "parsed": [
+  "ECM",
+  "SCF",
+  "DCM"
+ ],
+ "score": {
+  "precision": 0.333,
+  "recall": 0.5,
+  "f1": 0.4,
+  "tp": 1,
+  "fp": 2,
+  "fn": 1,
+  "hits": 1,
+  "truth": [
+   "LIQUIDITY",
+   "SCF"
+  ],
+  "declined_pushed": 0
+ }
+}
