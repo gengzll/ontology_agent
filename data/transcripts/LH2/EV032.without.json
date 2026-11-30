@@ -55,11 +55,6 @@
   },
   {
    "role": "assistant",
-   "text": "**Short answer:** The USD 1,200m acquisition of Coralbay Resorts (Indonesia) [EV032] points to **Acquisition Finance** and **FX hedging** of the cross-border consideration. The headline is the only document we hold on Harbourline, so everything else is unverified.\n\n**Evidence**\n- Harbourline Retail Group has agreed to acquire Coralbay Resorts (Indonesia) for USD 1,200m [EV032].\n- No call reports, credit papers or deal tombstones on Harbourline were found.\n\n**Recommended pitch**\n- **ACQ_FIN**: A USD 1.2bn purchase price will most likely need committed acquisition / bridge financing [EV031 is not relevant here; source: EV032].\n- **FX_HEDGE**: Buying an Indonesian business creates currency exposure on the consideration between signing and closing, and on future cash flows from the target [EV032].\n\n**Not recommended (no evidence):** M&A Advisory, because the deal is already agreed and the mandate is likely placed. Also DCM, TB and other Markets products, because nothing in the documents supports them yet. DCM could become relevant later to refinance a bridge.\n\n**Gaps:** We have no internal record of the client's existing banks, funding plan or treasury set-up. Confirm these with the coverage team.\n\nRECOMMENDED: ACQ_FIN, FX_HEDGE",
-   "final": true
-  },
-  {
-   "role": "assistant",
    "text": "**Short answer:** The USD 1,200m acquisition of Coralbay Resorts (Indonesia) [EV032] points to **Acquisition Finance** and **FX hedging** of the cross-border consideration. The headline is the only document we hold on Harbourline, so everything else is unverified.\n\n**Evidence**\n- Harbourline Retail Group has agreed to acquire Coralbay Resorts (Indonesia) for USD 1,200m [EV032].\n- No call reports, credit papers or deal tombstones on Harbourline were found.\n\n**Recommended pitch**\n- **ACQ_FIN**: A USD 1.2bn purchase price will most likely need committed acquisition / bridge financing [EV032].\n- **FX_HEDGE**: Buying an Indonesian business creates currency exposure on the consideration between signing and closing, and on future cash flows from the target [EV032].\n\n**Not recommended (no evidence):** M&A Advisory, because the deal is already agreed and the mandate is likely placed. Also DCM, TB and other Markets products, because nothing in the documents supports them yet. DCM could become relevant later to refinance a bridge.\n\n**Gaps:** We have no internal record of the client's existing banks, funding plan or treasury set-up. Confirm these with the coverage team.\n\nRECOMMENDED: ACQ_FIN, FX_HEDGE",
    "final": true
   }
@@ -82,5 +77,6 @@
    "CASH_MGMT",
    "MNA"
   ]
- }
+ },
+ "final_revisions": 1
 }

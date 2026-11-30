@@ -559,7 +559,8 @@ function renderTr(tr, arm) {
   const calls = tr.messages.filter(m => m.tool_use).length;
   let h = `<div class="how">Tools available: ${tr.tools.map(t => `<code>${esc(t)}</code>`).join(" ")}<br>
     ${calls} tool call(s) · final line: ${parsed || '<span class="muted">none</span>'}
-    ${sc.precision !== undefined ? ` · P ${sc.precision} R ${sc.recall}` : ""}</div>
+    ${sc.precision !== undefined ? ` · P ${sc.precision} R ${sc.recall}` : ""}
+    ${tr.final_revisions ? ` · final answer re-submitted ${tr.final_revisions}× (last version kept)` : ""}</div>
     <details class="msg"><summary><span class="who" style="display:inline">SYSTEM PROMPT</span></summary><pre>${esc(tr.system)}</pre></details>`;
   for (const m of tr.messages) {
     if (m.role === "user") h += `<div class="msg user"><span class="who">BANKER (input)</span><pre>${esc(m.content)}</pre></div>`;

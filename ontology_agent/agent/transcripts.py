@@ -208,6 +208,10 @@ def record_call(case: str, arm: str, name: str, args: dict, say: str = "") -> tu
 
 def finish(case: str, arm: str, answer: str):
     tr = load(case, arm)
+    prev = [m for m in tr["messages"] if m.get("final")]
+    if prev:  # a re-submitted final answer replaces the earlier one; keep a count for transparency
+        tr["messages"] = [m for m in tr["messages"] if not m.get("final")]
+        tr["final_revisions"] = tr.get("final_revisions", 0) + len(prev)
     tr["messages"].append({"role": "assistant", "text": answer.strip(), "final": True})
     tr["status"] = "done"
     tr["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")

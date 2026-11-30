@@ -180,6 +180,15 @@ Web 界面里有三个标签页，分别对应三个 lighthouse：**LH1 · Cross
 
 - 循环记录存放在 `data/transcripts/LH{1,2,3}/<case>.{with,without}.json`，汇总指标在 `data/transcripts/summary.json`，共 142 个案例 × 2 个 Agent = 284 条。
 - **这些记录是怎么生成的：** 每一轮 LLM 的决策和回答由 Claude（开发会话中的子 Agent）充当 Agent 的模型来完成。它们通过 `python -m ontology_agent.agent.transcripts start/call/final` 逐步驱动循环；工具结果都是真实工具的原样输出。生成时的规则是：只能使用当前案例的工具结果，不读取任何文件，每个案例都视为全新对话。
+- **生成过程中的问题和处理：** 第一轮生成时，有的子 Agent 连续处理同一个客户的多个案例，审计发现 4 条记录把前面案例的信息带了进来，这 4 条已经用全新的子 Agent 重跑。最终 284 条记录全部通过审计（`python -m ontology_agent.agent.audit`）。审计规则是：Agent 最终回答里出现的每个节点 id 和人名、公司名，都必须出现在它这次循环的工具结果里。另外，有 1 条记录的 Agent 提交了两次最终回答，只保留了最后一次。
+- **结果**（详见 `reports/experiment_results.md` 第 4 节）：
+
+| Lighthouse | 无本体 LLM Agent（P / R） | 有本体 LLM Agent（P / R） |
+|---|---|---|
+| LH1 交叉销售 | P@3 0.253，召回 0.594 | P@3 0.333，召回 0.781 |
+| LH2 事件 → 商机 | 0.455 / 0.59 | 0.805 / 0.897 |
+| LH3 多跳关系 | 0.672 / 0.197，完全正确 12/75 | 0.99 / 0.933，完全正确 70/75 |
+
 - **用 API 重跑：** 设置 `ANTHROPIC_API_KEY` 后执行 `python -m ontology_agent.agent.transcripts run-api`，会走同一个循环（`claude-opus-5-5`），生成格式完全相同的记录并覆盖原文件。
 
 ## 6. Demo 演示脚本（约 10 分钟）

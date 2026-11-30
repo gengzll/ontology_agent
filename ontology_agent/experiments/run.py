@@ -373,12 +373,42 @@ def to_markdown(res: dict) -> str:
         a, b = e3["graph_agent"][t], e3["baseline_doc_rag"][t]
         L.append(f"| {t} | {a['precision']} / {a['recall']} / {a['exact_match']} | "
                  f"{b['precision']} / {b['recall']} / {b['exact_match']} |")
+    ag = res.get("agent_loops") or {}
+    if ag:
+        L += ["", "## 4. LLM agent loops: same question, agent without vs with the ontology", "",
+              "Every case was also answered by two LLM agents in a real tool-use loop (transcripts in "
+              "`data/transcripts/`, shown per case in the LH tabs). *Without*: document RAG tools only "
+              "(today's Client Advisor). *With*: the ontology / knowledge-graph tools. Scored from the agents' "
+              "machine-readable final line against the same hidden ground truth.", "",
+              "| Lighthouse | Agent | Runs | Precision | Recall | F1 | Extra | Avg tool calls |",
+              "|---|---|---|---|---|---|---|---|"]
+        for lh in (1, 2, 3):
+            for arm in ("without", "with"):
+                m = ag.get(f"LH{lh}.{arm}")
+                if not m:
+                    continue
+                extra = (f"P@3 {m['precision_at_3']}" if lh == 1 else f"exact {m['exact']}" if lh == 3 else "")
+                L.append(f"| LH{lh} | {arm} ontology | {m['done']}/{m['total']} | {m['precision']} | {m['recall']} | "
+                         f"{m['f1']} | {extra} | {m['avg_tool_calls']} |")
+        L += ["", f"Grounding audit (every id / name in a final answer must appear in that loop's tool results): "
+                  f"{res.get('agent_audit', {}).get('with_ungrounded_ids', '?')} of "
+                  f"{res.get('agent_audit', {}).get('transcripts_checked', '?')} transcripts flagged."]
     return "\n".join(L) + "\n"
+
+
+def agent_loop_results() -> tuple[dict, dict]:
+    from ..agent.audit import audit_all
+    from ..agent.transcripts import TDIR, score_all
+    if not TDIR.exists():
+        return {}, {}
+    return score_all(), audit_all()
 
 
 def main():
     REPORT_DIR.mkdir(exist_ok=True)
     res = {"kg_quality": kg_quality(), "exp1": exp1_nba(), "exp2": exp2_events(), "exp3": exp3_relationship()}
+    res["agent_loops"], audit = agent_loop_results()
+    res["agent_audit"] = {k: v for k, v in audit.items() if k != "details"}
     (REPORT_DIR / "experiment_results.json").write_text(json.dumps(res, indent=2, default=str))
     md = to_markdown(res)
     (REPORT_DIR / "experiment_results.md").write_text(md)
