@@ -34,8 +34,50 @@
    "content": "{\"event\": {\"event_id\": \"EV024\", \"group_id\": \"G012\", \"date\": \"2025-02-15\", \"event_type\": \"DIVESTMENT\", \"headline\": \"Lotusbay Hospitality Group explores sale of its Singapore business\", \"country\": \"SG\", \"amount_usd\": 100000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"MNA\", \"product\": \"M&A Advisory\", \"family\": \"GB\", \"rule\": \"Sell-side advisory\", \"condition\": \"no_recent_mna_mandate\", \"evidence\": \"no M&A mandate with us in prior 18m\"}, {\"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"rule\": \"Deploy disposal proceeds\", \"condition\": \"no_liquidity_product\", \"evidence\": \"no liquidity structure\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
    "is_error": false,
    "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check recent documents for client preferences or declines on the sale.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "sale Singapore business divestment advisory",
+     "client": "G012",
+     "latest": true,
+     "k": 4
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"sale Singapore business divestment advisory\", \"filter_client\": \"Lotusbay Hospitality Group\", \"hits\": [{\"doc_id\": \"EV024\", \"doc_type\": \"News\", \"date\": \"2025-02-15\", \"title\": \"Lotusbay Hospitality Group explores sale of its Singapore business\", \"group_id\": \"G012\", \"score\": 0.596, \"snippet\": \"Lotusbay Hospitality Group explores sale of its Singapore business\"}, {\"doc_id\": \"D0097\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-05-04\", \"title\": \"Deal D0097\", \"group_id\": \"G012\", \"score\": 0.0, \"snippet\": \"Cash Management & Operating Accounts for Lotusbay Hospitality Inc.. Size USD 500m. Team: James Okafor, Kevin Tan.\"}], \"note\": \"only documents dated on or before 2025-02-15 are visible\"}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch M&A Advisory and Liquidity Management** to Lotusbay Hospitality Group [G012] as it explores selling its Singapore business [EV024].\n\n**Recommended**\n- **MNA (GB)**: Sell-side advisory on the disposal. The group has had no M&A mandate with us in the prior 18 months, and the sale is still at the exploration stage, so it is early enough to compete for the mandate.\n- **LIQUIDITY (TB)**: The group has no liquidity structure with us, and it will need one to deploy the disposal proceeds (rule \"Deploy disposal proceeds\").\n\n**Evidence**\n- Event [EV024]: DIVESTMENT, country SG, dated 2025-02-15, USD 100m.\n- The playbook rejected nothing in context.\n- Existing TB relationship: Cash Management mandate [D0097] (2024-05-04, USD 500m) for Lotusbay Hospitality Inc., with James Okafor and Kevin Tan on the team. A liquidity overlay can sit on top of these accounts.\n- I found no call reports showing declines.\n\nSuggested next step: Have coverage approach management with a sell-side advisory pitch and a liquidity proposal built on the existing [D0097] cash management set-up.\n\nRECOMMENDED: MNA, LIQUIDITY",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T09:57:09"
+ "status": "done",
+ "started": "2026-11-30T09:57:09",
+ "finished": "2026-11-30T09:57:24",
+ "parsed": [
+  "MNA",
+  "LIQUIDITY"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "truth": [
+   "LIQUIDITY",
+   "MNA"
+  ]
+ }
 }

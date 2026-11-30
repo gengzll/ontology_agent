@@ -13,6 +13,46 @@
   {
    "role": "user",
    "content": "Today is 2025-10-28. News about our client Cedarvale Properties Group: \"Cedarvale Properties Group approves USD 900m capacity expansion in Singapore\" [EV035]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE)."
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search for documents on Cedarvale and its Singapore expansion.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "capacity expansion Singapore financing",
+     "client": "Cedarvale Properties Group",
+     "latest": true,
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"capacity expansion Singapore financing\", \"filter_client\": \"Cedarvale Properties Group\", \"hits\": [{\"doc_id\": \"EV035\", \"doc_type\": \"News\", \"date\": \"2025-10-28\", \"title\": \"Cedarvale Properties Group approves USD 900m capacity expansion in Singapore\", \"group_id\": \"G029\", \"score\": 0.436, \"snippet\": \"Cedarvale Properties Group approves USD 900m capacity expansion in Singapore\"}, {\"doc_id\": \"D0136\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-03-07\", \"title\": \"Deal D0136\", \"group_id\": \"G029\", \"score\": 0.0, \"snippet\": \"FX Forwards & Hedging for Cedarvale Properties UK Limited. Size USD 500m. Team: Rohan Mehta, Emily Zhou.\"}], \"note\": \"only documents dated on or before 2025-10-28 are visible\"}",
+   "is_error": false,
+   "ms": 7.1
+  },
+  {
+   "role": "assistant",
+   "text": "I will check for any other call reports or credit papers on the client.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Cedarvale call report credit paper funding needs",
+     "client": "G029",
+     "latest": true,
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Cedarvale call report credit paper funding needs\", \"filter_client\": \"Cedarvale Properties Group\", \"hits\": [{\"doc_id\": \"EV035\", \"doc_type\": \"News\", \"date\": \"2025-10-28\", \"title\": \"Cedarvale Properties Group approves USD 900m capacity expansion in Singapore\", \"group_id\": \"G029\", \"score\": 0.184, \"snippet\": \"Cedarvale Properties Group approves USD 900m capacity expansion in Singapore\"}, {\"doc_id\": \"D0136\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-03-07\", \"title\": \"Deal D0136\", \"group_id\": \"G029\", \"score\": 0.146, \"snippet\": \"FX Forwards & Hedging for Cedarvale Properties UK Limited. Size USD 500m. Team: Rohan Mehta, Emily Zhou.\"}], \"note\": \"only documents dated on or before 2025-10-28 are visible\"}",
+   "is_error": false,
+   "ms": 0.2
   }
  ],
  "status": "running",

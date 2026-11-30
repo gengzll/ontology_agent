@@ -34,8 +34,30 @@
    "content": "{\"query\": \"call report attendees meeting\", \"filter_client\": \"Kestrel Auto Components Group\", \"hits\": [{\"doc_id\": \"CR0056\", \"doc_type\": \"CallReport\", \"date\": \"2026-10-27\", \"title\": \"Call report - Kestrel Auto Components Group - 2026-10-27\", \"group_id\": \"G011\", \"score\": 0.083, \"snippet\": \"Attendees: Mei Ling Suzuki (Finance Director, Hong Kong); Sarah Lim for the bank. Reviewed service levels on payments; no major issues raised. General relationship review; management changes in the finance team were discussed. The board is considering a listing of the regional business; they asked about IPO readiness. Next steps: send market update.\"}, {\"doc_id\": \"CR0055\", \"doc_type\": \"CallReport\", \"date\": \"2026-09-23\", \"title\": \"Call report - Kestrel Auto Components Group - 2026-09-23\", \"group_id\": \"G011\", \"score\": 0.064, \"snippet\": \"Attendees: Ahmed Ho (Group Treasurer), Nguyen Sato (Finance Director, Indonesia); Sarah Lim for the bank. Reviewed service levels on payments; no major issues raised. Client shared their sustainability targets for 2030. Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing. The board is considering a listing of the regional busi\"}, {\"doc_id\": \"CR0054\", \"doc_type\": \"CallReport\", \"date\": \"2026-07-11\", \"title\": \"Call report - Kestrel Auto Components Group - 2026-07-11\", \"group_id\": \"G011\", \"score\": 0.084, \"snippet\": \"Attendees: Daniel Patel (Group CFO); Sarah Lim for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Client shared their sustainability targets for 2030. The board is considering a listing of the regional business; they asked about IPO readiness. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0053\", \"doc_type\": \"CallReport\", \"date\": \"2025-12-29\", \"title\": \"Call report - Kestrel Auto Components Group - 2025-12-29\", \"group_id\": \"G011\", \"score\": 0.116, \"snippet\": \"Attendees: Rina Reddy (CEO); Sarah Lim for the bank. General relationship review; management changes in the finance team were discussed. Walked through our latest digital banking features. Next steps: no action required.\"}, {\"doc_id\": \"CR0052\", \"doc_type\": \"CallReport\", \"date\": \"2025-11-08\", \"title\": \"Call report - Kestrel Auto Components Group - 2025-11-08\", \"group_id\": \"G011\", \"score\": 0.112, \"snippet\": \"Attendees: Rina Reddy (CEO); Sarah Lim for the bank. General relationship review; management changes in the finance team were discussed. Client shared their sustainability targets for 2030. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0051\", \"doc_type\": \"CallReport\", \"date\": \"2025-09-10\", \"title\": \"Call report - Kestrel Auto Components Group - 2025-09-10\", \"group_id\": \"G011\", \"score\": 0.109, \"snippet\": \"Attendees: Daniel Patel (Group CFO), Rina Reddy (CEO); Sarah Lim for the bank. Walked through our latest digital banking features. Client shared their sustainability targets for 2030. Next steps: send market update.\"}]}",
    "is_error": false,
    "ms": 13.6
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Based on call reports only, **Rina Reddy (CEO)** is the one Kestrel Auto Components contact we have not met in the last 6 months (since 2026-05-15). Our last recorded meeting with her was on 2025-12-29 [CR0053].\n\nCaveat: I cannot see the CRM contact list or interaction logs. Contacts who never appear in a call report would not show up here.\n\n**Evidence (last call report each contact attended)**\n- Rina Reddy (CEO): 2025-12-29 [CR0053], also 2025-11-08 [CR0052] and 2025-09-10 [CR0051]. All of these are outside the window.\n- Mei Ling Suzuki (Finance Director, Hong Kong): 2026-10-27 [CR0056]\n- Ahmed Ho (Group Treasurer): 2026-09-23 [CR0055]\n- Nguyen Sato (Finance Director, Indonesia): 2026-09-23 [CR0055]\n- Daniel Patel (Group CFO): 2026-07-11 [CR0054]\n\nITEMS: Rina Reddy",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T09:57:04"
+ "status": "done",
+ "started": "2026-11-30T09:57:04",
+ "finished": "2026-11-30T09:57:15",
+ "parsed": [
+  "Rina Reddy"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 0.5,
+  "f1": 0.667,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "exact": false,
+  "truth": [
+   "Nguyen Sato",
+   "Rina Reddy"
+  ]
+ }
 }

@@ -77,8 +77,51 @@
    "content": "{\"sql\": \"SELECT d.deal_id, d.date, d.entity_id, e.name AS entity, d.group_name, d.product_code, d.size_usd, d.counterparty_name FROM deals d LEFT JOIN legal_entities e ON e.entity_id = d.entity_id WHERE d.counterparty_name IN (\\\"Orbiton Satellite\\\", \\\"Mistral Chemicals Asia\\\", \\\"Riverside Polymers\\\", \\\"Ember Coal Trading\\\") OR e.group_id = \\\"G030\\\" OR d.entity_id = \\\"E0139\\\" ORDER BY d.date DESC\", \"columns\": [\"deal_id\", \"date\", \"entity_id\", \"entity\", \"group_name\", \"product_code\", \"size_usd\", \"counterparty_name\"], \"rows\": [{\"deal_id\": \"D0031\", \"date\": \"2025-12-14\", \"entity_id\": \"E0138\", \"entity\": \"Deltawave Apparel Sourcing Holdings Limited\", \"group_name\": \"Deltawave Apparel Sourcing Group\", \"product_code\": \"CASH_MGMT\", \"size_usd\": 20000000, \"counterparty_name\": \"\"}, {\"deal_id\": \"D0011\", \"date\": \"2025-12-05\", \"entity_id\": \"E0086\", \"entity\": \"Meridale Telecom Inc.\", \"group_name\": \"Meridale Telecom Group\", \"product_code\": \"MNA\", \"size_usd\": 500000000, \"counterparty_name\": \"Orbiton Satellite\"}, {\"deal_id\": \"D0013\", \"date\": \"2025-11-30\", \"entity_id\": \"E0086\", \"entity\": \"Meridale Telecom Inc.\", \"group_name\": \"Meridale Telecom Group\", \"product_code\": \"FX_HEDGE\", \"size_usd\": 100000000, \"counterparty_name\": \"Orbiton Satellite\"}, {\"deal_id\": \"D0032\", \"date\": \"2025-11-05\", \"entity_id\": \"E0138\", \"entity\": \"Deltawave Apparel Sourcing Holdings Limited\", \"group_name\": \"Deltawave Apparel Sourcing Group\", \"product_code\": \"VIRTUAL_ACCT\", \"size_usd\": 100000000, \"counterparty_name\": \"\"}, {\"deal_id\": \"D0033\", \"date\": \"2025-10-28\", \"entity_id\": \"E0138\", \"entity\": \"Deltawave Apparel Sourcing Holdings Limited\", \"group_name\": \"Deltawave Apparel Sourcing Group\", \"product_code\": \"RCF\", \"size_usd\": 100000000, \"counterparty_name\": \"\"}, {\"deal_id\": \"D0012\", \"date\": \"2025-10-13\", \"entity_id\": \"E0086\", \"entity\": \"Meridale Telecom Inc.\", \"group_name\": \"Meridale Telecom Group\", \"product_code\": \"ACQ_FIN\", \"size_usd\": 20000000, \"counterparty_name\": \"Orbiton Satellite\"}, {\"deal_id\": \"D0024\", \"date\": \"2025-07-16\", \"entity_id\": \"E0012\", \"entity\": \"Banyan Foods Inc.\", \"group_name\": \"Banyan Foods Group\", \"product_code\": \"MNA\", \"size_usd\": 100000000, \"counterparty_name\": \"Orbiton Satellite\"}, {\"deal_id\": \"D0025\", \"date\": \"2025-07-12\", \"entity_id\": \"E0012\", \"entity\": \"Banyan Foods Inc.\", \"group_name\": \"Banyan Foods Group\", \"product_code\": \"ACQ_FIN\", \"size_usd\": 250000000, \"counterparty_name\": \"Orbiton Satellite\"}, {\"deal_id\": \"D0026\", \"date\": \"2025-06-02\", \"entity_id\": \"E0012\", \"entity\": \"Banyan Foods Inc.\", \"group_name\": \"Banyan Foods Group\", \"product_code\": \"FX_HEDGE\", \"size_usd\": 20000000, \"counterparty_name\": \"Orbiton Satellite\"}, {\"deal_id\": \"D0137\", \"date\": \"2025-03-25\", \"entity_id\": \"E0138\", \"entity\": \"Deltawave Apparel Sourcing Holdings Limited\", \"group_name\": \"Deltawave Apparel Sourcing Group\", \"product_code\": \"DCM\", \"size_usd\": 50000000, \"counterparty_name\": \"\"}, {\"deal_id\": \"D0138\", \"date\": \"2024-07-09\", \"entity_id\": \"E0139\", \"entity\": \"Deltawave Apparel Sourcing (Singapore) Pte Ltd\", \"group_name\": \"Deltawave Apparel Sourcing Group\", \"product_code\": \"RCF\", \"size_usd\": 20000000, \"counterparty_name\": \"\"}, {\"deal_id\": \"D0139\", \"date\": \"2023-10-25\", \"entity_id\": \"E0138\", \"entity\": \"Deltawave Apparel Sourcing Holdings Limited\", \"group_name\": \"Deltawave Apparel Sourcing Group\", \"product_code\": \"TERM_LOAN\", \"size_usd\": 100000000, \"counterparty_name\": \"\"}]}",
    "is_error": false,
    "ms": 95.1
+  },
+  {
+   "role": "assistant",
+   "text": "**We have 12 deals linked to Evergreen Textiles [G005]'s JV partner and suppliers.** Six were executed for the Deltawave Apparel Sourcing group, the parent group of supplier Deltawave Apparel Sourcing (Singapore) Pte Ltd [E0139]. In the other six, JV partner Orbiton Satellite [X012] was the counterparty. We have no deals involving the other suppliers: Mistral Chemicals Asia [X022], Riverside Polymers [X009] and Ember Coal Trading [X018].\n\n**Supplier: Deltawave Apparel Sourcing (Singapore) Pte Ltd [E0139], part of Deltawave Apparel Sourcing Group [G030]** (supplier inferred from payments; G030 is also a client-to-client trading partner)\n\n| Deal | Date | Product | Size | Our client |\n|---|---|---|---|---|\n| [D0031] | 2025-12-14 | CASH_MGMT | USD 20m | Deltawave Apparel Sourcing Holdings Limited |\n| [D0032] | 2025-11-05 | VIRTUAL_ACCT | USD 100m | Deltawave Apparel Sourcing Holdings Limited |\n| [D0033] | 2025-10-28 | RCF | USD 100m | Deltawave Apparel Sourcing Holdings Limited |\n| [D0137] | 2025-03-25 | DCM | USD 50m | Deltawave Apparel Sourcing Holdings Limited |\n| [D0138] | 2024-07-09 | RCF | USD 20m | Deltawave Apparel Sourcing (Singapore) Pte Ltd, the supplier entity itself |\n| [D0139] | 2023-10-25 | TERM_LOAN | USD 100m | Deltawave Apparel Sourcing Holdings Limited |\n\n**JV partner: Orbiton Satellite [X012]** (through the Evergreen-Orbiton JV with Evergreen Textiles GmbH). Orbiton was the counterparty, not our client.\n\n| Deal | Date | Product | Size | Our client |\n|---|---|---|---|---|\n| [D0011] | 2025-12-05 | MNA | USD 500m | Meridale Telecom Inc. |\n| [D0013] | 2025-11-30 | FX_HEDGE | USD 100m | Meridale Telecom Inc. |\n| [D0012] | 2025-10-13 | ACQ_FIN | USD 20m | Meridale Telecom Inc. |\n| [D0024] | 2025-07-16 | MNA | USD 100m | Banyan Foods Inc. |\n| [D0025] | 2025-07-12 | ACQ_FIN | USD 250m | Banyan Foods Inc. |\n| [D0026] | 2025-06-02 | FX_HEDGE | USD 20m | Banyan Foods Inc. |\n\n- The Meridale deals followed its agreed USD 600m acquisition of Orbiton.\n- The Banyan deals followed its agreed USD 1,200m acquisition of Orbiton.\n\nSources: GraphRAG related parties and deals for [G005]. That output was truncated, so I completed the list with a SQL query over the deals table.\n\nSuggested next step: Anna Schmidt is on both the Evergreen and Deltawave deal teams. She could use that to explore SCF or trade finance across the Evergreen-Deltawave supplier flow.\n\nITEMS: D0031 | D0032 | D0033 | D0137 | D0138 | D0139 | D0011 | D0013 | D0012 | D0024 | D0025 | D0026",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T09:56:52"
+ "status": "done",
+ "started": "2026-11-30T09:56:52",
+ "finished": "2026-11-30T09:57:23",
+ "parsed": [
+  "D0031",
+  "D0032",
+  "D0033",
+  "D0137",
+  "D0138",
+  "D0139",
+  "D0011",
+  "D0013",
+  "D0012",
+  "D0024",
+  "D0025",
+  "D0026"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 12,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "D0011",
+   "D0012",
+   "D0013",
+   "D0024",
+   "D0025",
+   "D0026",
+   "D0031",
+   "D0032",
+   "D0033",
+   "D0137",
+   "D0138",
+   "D0139"
+  ]
+ }
 }

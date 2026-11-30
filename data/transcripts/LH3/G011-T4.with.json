@@ -46,8 +46,29 @@
    "content": "{\"client\": \"Kestrel Auto Components Group\", \"group_id\": \"G011\", \"as_of\": \"2026-11-15\", \"contacts\": [{\"contact_id\": \"C0057\", \"name\": \"Daniel Patel\", \"title\": \"Group CFO\", \"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"touchpoints\": 7, \"last_touchpoint\": \"2026-09-04\", \"bankers\": [[\"Sarah Lim\", 7, \"2026-09-04\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0058\", \"name\": \"Ahmed Ho\", \"title\": \"Group Treasurer\", \"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"touchpoints\": 4, \"last_touchpoint\": \"2026-09-23\", \"bankers\": [[\"Sarah Lim\", 4, \"2026-09-23\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0059\", \"name\": \"Rina Reddy\", \"title\": \"CEO\", \"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"touchpoints\": 6, \"last_touchpoint\": \"2025-12-29\", \"bankers\": [[\"Sarah Lim\", 6, \"2025-12-29\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0060\", \"name\": \"Wei Tan\", \"title\": \"Head of Procurement\", \"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"touchpoints\": 7, \"last_touchpoint\": \"2026-10-23\", \"bankers\": [[\"Sarah Lim\", 7, \"2026-10-23\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0061\", \"name\": \"Nguyen Sato\", \"title\": \"Finance Director, Indonesia\", \"entity\": \"PT Kestrel Auto Components Indonesia\", \"touchpoints\": 7, \"last_touchpoint\": \"2025-12-13\", \"bankers\": [[\"Sarah Lim\", 7, \"2025-12-13\"]], \"prior_employers\": [\"Bluefin Seafood Trading\"], \"board_seats\": []}, {\"contact_id\": \"C0062\", \"name\": \"Mei Ling Suzuki\", \"title\": \"Finance Director, Hong Kong\", \"entity\": \"Kestrel Auto Components (Hong Kong) Limited\", \"touchpoints\": 7, \"last_touchpoint\": \"2026-11-02\", \"bankers\": [[\"Sarah Lim\", 7, \"2026-11-02\"]], \"prior_employers\": [], \"board_seats\": []}], \"not_met_in_window\": [{\"contact_id\": \"C0059\", \"name\": \"Rina Reddy\", \"title\": \"CEO\", \"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"last_touchpoint\": \"2025-12-29\", \"last_banker\": \"Sarah Lim\"}, {\"contact_id\": \"C0061\", \"name\": \"Nguyen Sato\", \"title\": \"Finance Director, Indonesia\", \"entity\": \"PT Kestrel Auto Components Indonesia\", \"last_touchpoint\": \"2025-12-13\", \"last_banker\": \"Sarah Lim\"}], \"entities_by_product\": {\"CASH_MGMT\": [{\"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"country\": \"CN\", \"since\": \"2019-01-09\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Kestrel Auto Components Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"since\": \"2023-03-01\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Kestrel Auto Components KK\", \"country\": \"JP\", \"since\": \"2022-12-22\", \"coverage_banker\": \"Sarah Lim\"}], \"DCM\": [{\"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"country\": \"CN\", \"since\": \"2024-06-28\", \"coverage_banker\": \"Sarah Lim\"}], \"FX_HEDGE\": [{\"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"country\": \"CN\", \"since\": \"2021-09-01\", \"coverage_banker\": \"Sarah Lim\"}], \"IRS_HEDGE\": [{\"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"country\": \"CN\", \"since\": \"2024-07-18\", \"coverage_banker\": \"Sarah Lim\"}], \"RCF\": [{\"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"country\": \"CN\", \"since\": \"2021-10-23\", \"coverage_banker\": \"Sarah Lim\"}], \"TERM_LOAN\": [{\"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"country\": \"CN\", \"since\": \"2021-02-22\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Kestrel Auto Components (Hong Kong) Limited\", \"country\": \"HK\", \"since\": \"2023-09-21\", \"coverage_banker\": \"Sarah Lim\"}], \"TRADE_FIN\": [{\"entity\": \"Kestrel Auto Components (Shanghai) Co., Ltd\", \"country\": \"CN\", \"since\": \"2025-06-22\", \"coverage_banker\": \"Sarah Lim\"}, {\"entity\": \"Kestrel Auto Components (Hong Kong) Limited\", \"country\": \"HK\", \"since\": \"2022-08-21\", \"coverage_banker\": \"Sarah Lim\"}]}}",
    "is_error": false,
    "ms": 13.8
+  },
+  {
+   "role": "assistant",
+   "text": "**Sarah Lim has the strongest relationship with Daniel Patel [C0057], Group CFO of Kestrel Auto Components Group [G011].**\n\n- Daniel Patel has had 7 touchpoints, all with Sarah Lim. The last was on 2026-09-04.\n- No other banker has recorded touchpoints with the CFO. Sarah Lim is in fact the only banker with touchpoints at any Kestrel contact.\n\nSuggested next step: bring a second banker into the CFO relationship so it does not depend on one person.\n\nITEMS: Sarah Lim",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T09:57:12"
+ "status": "done",
+ "started": "2026-11-30T09:57:12",
+ "finished": "2026-11-30T09:57:23",
+ "parsed": [
+  "Sarah Lim"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Sarah Lim"
+  ]
+ }
 }

@@ -28,8 +28,50 @@
   {
    "role": "user",
    "content": "Which legal entities of Ironwood Pharma hold cash management with us?\n\nFinish with one line: ITEMS: <legal entity name> | <legal entity name> | ...  (ITEMS: NONE if none)\n\n[Router hint] route=RELATIONSHIP technology=\"Graph (multi-hop)\"; linked entities=[{\"id\": \"G009\", \"name\": \"Ironwood Pharma Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the product holdings per legal entity for Ironwood Pharma.",
+   "tool_use": {
+    "name": "get_product_holdings",
+    "input": {
+     "client": "G009"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_product_holdings",
+   "content": "{\"client\": \"Ironwood Pharma Group\", \"group_id\": \"G009\", \"holdings\": [{\"entity_id\": \"E0054\", \"entity\": \"Ironwood Pharma India Private Limited\", \"country\": \"IN\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2019-05-13\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0054\", \"entity\": \"Ironwood Pharma India Private Limited\", \"country\": \"IN\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2019-03-18\", \"limit_usd\": 400000000.0}, {\"entity_id\": \"E0054\", \"entity\": \"Ironwood Pharma India Private Limited\", \"country\": \"IN\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"family\": \"GB\", \"since\": \"2019-04-27\", \"limit_usd\": 50000000.0}, {\"entity_id\": \"E0054\", \"entity\": \"Ironwood Pharma India Private Limited\", \"country\": \"IN\", \"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"since\": \"2025-07-29\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0054\", \"entity\": \"Ironwood Pharma India Private Limited\", \"country\": \"IN\", \"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"since\": \"2022-05-01\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0057\", \"entity\": \"Ironwood Pharma (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2020-08-04\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0059\", \"entity\": \"Ironwood Pharma UK Limited\", \"country\": \"GB\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2021-10-21\", \"limit_usd\": 0.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Revolving Credit Facility\", \"Term Loan / Project Finance\"], \"TB\": [\"Cash Management & Operating Accounts\", \"Liquidity Management / Cash Pooling\"], \"Markets\": [\"FX Forwards & Hedging\"]}}",
+   "is_error": false,
+   "ms": 135.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Three legal entities of Ironwood Pharma Group [G009] hold Cash Management & Operating Accounts (CASH_MGMT) with us.**\n\n- Ironwood Pharma India Private Limited [E0054] (IN) \u2013 since 2019-05-13. It also holds Liquidity/Cash Pooling, RCF, Term Loan and FX Hedging.\n- Ironwood Pharma (Shanghai) Co., Ltd [E0057] (CN) \u2013 since 2020-08-04\n- Ironwood Pharma UK Limited [E0059] (GB) \u2013 since 2021-10-21\n\nSource: product holdings per legal entity (SQL/graph).\n\nITEMS: Ironwood Pharma India Private Limited | Ironwood Pharma (Shanghai) Co., Ltd | Ironwood Pharma UK Limited",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T09:57:14"
+ "status": "done",
+ "started": "2026-11-30T09:57:14",
+ "finished": "2026-11-30T09:57:25",
+ "parsed": [
+  "Ironwood Pharma India Private Limited",
+  "Ironwood Pharma (Shanghai) Co., Ltd",
+  "Ironwood Pharma UK Limited"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Ironwood Pharma (Shanghai) Co., Ltd",
+   "Ironwood Pharma India Private Limited",
+   "Ironwood Pharma UK Limited"
+  ]
+ }
 }

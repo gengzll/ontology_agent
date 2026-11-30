@@ -17,8 +17,41 @@
   {
    "role": "user",
    "content": "Today is 2025-07-07. News about our client Meridale Telecom Group: \"Meridale Telecom Group appoints new Group CFO\" [EV037]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE).\n\n[Router hint] route=EVENT technology=\"Graph + ontology playbook\"; linked entities=[{\"id\": \"G013\", \"name\": \"Meridale Telecom Group\", \"type\": \"ClientGroup\"}, {\"id\": \"EV037\", \"name\": \"Meridale Telecom Group appoints new Group CFO\", \"type\": \"CorporateEvent\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will evaluate the event playbook for EV037 against the graph.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV037"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV037\", \"group_id\": \"G013\", \"date\": \"2025-07-07\", \"event_type\": \"MGMT_CHANGE\", \"headline\": \"Meridale Telecom Group appoints new Group CFO\", \"country\": \"ID\", \"amount_usd\": 0.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": null, \"product\": null, \"family\": \"Relationship\", \"rule\": \"Relationship action: brief and meet the new executive\", \"condition\": \"always\", \"evidence\": \"applies to every event of this type\"}], \"rejected_by_context\": [], \"relationship_context\": [\"Leila Tran (Group CFO) previously Group Treasurer at Beaconhill Insurance Services Holdings Limited - a client where Mei Chen has 16 touchpoints; ask for a warm intro\"]}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** No product pitch is warranted from this event. A CFO appointment is a relationship trigger: brief and meet the new executive first.\n\n**Evidence (event playbook on [EV037], MGMT_CHANGE, ID, 2025-07-07, client [G013]):**\n- The only playbook output is \"Relationship action: brief and meet the new executive\", which applies to every management change. The playbook recommended no GB, TB or Markets product.\n- Relationship context: the new Group CFO, Leila Tran, was previously Group Treasurer at Beaconhill Insurance Services Holdings Limited. Mei Chen has 16 touchpoints with that client, so a warm introduction is available.\n\n**Suggested next step:** Ask Mei Chen for a warm introduction to Leila Tran, then hold an introductory meeting to understand the new CFO's priorities before proposing products.\n\nRECOMMENDED: NONE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T09:57:14"
+ "status": "done",
+ "started": "2026-11-30T09:57:14",
+ "finished": "2026-11-30T09:57:23",
+ "parsed": [],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0,
+  "truth": []
+ }
 }
