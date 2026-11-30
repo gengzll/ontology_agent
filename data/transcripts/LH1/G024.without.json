@@ -67,8 +67,33 @@
    "content": "{\"doc_id\": \"CP024\", \"type\": \"CreditPaper\", \"title\": \"Annual credit review - Xenara Battery Tech Group\", \"date\": \"2026-07-15\", \"text\": \"BORROWER: Xenara Battery Tech Group (Automotive), headquartered in China. Group comprises 2 legal entities including Xenara Battery Tech (Shanghai) Co., Ltd and Xenara Battery Tech UK Limited. FINANCIALS FY2025: revenue USD 3,667m, EBITDA USD 522m, net debt USD 1,912m, leverage 3.7x. FACILITIES: Revolving Credit Facility USD 250m to Xenara Battery Tech (Shanghai) Co., Ltd. RATING: internal rating A-. KEY RISKS: execution risk on expansion; regulatory change. RECOMMENDATION: Approve renewal with leverage covenant at 4.7x.\", \"about\": \"Xenara Battery Tech Group\", \"author\": \"Rohan Mehta\", \"attendees\": []}",
    "is_error": false,
    "ms": 5.3
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch FX hedging, M&A advisory and cash management to Xenara Battery Tech Group.** In each case the client raised the need itself in a recent call report.\n\n1. **FX_HEDGE - FX Forwards & Hedging**\n   - On 2026-09-06 the Group Treasurer said FX volatility is hurting margins and asked about hedging programmes [CR0128].\n\n2. **MNA - M&A Advisory** (Acquisition Finance could follow)\n   - Management is actively screening acquisition targets in Southeast Asia and \"would welcome M&A ideas\" [CR0127] (2026-06-28).\n   - The CEO hinted at a bolt-on acquisition to consolidate the regional market [CR0128].\n   - Leverage is already 3.7x, against a covenant of 4.7x [CP024]. That limits how much debt can fund an acquisition.\n\n3. **CASH_MGMT - Cash Management & Operating Accounts**\n   - Subsidiaries still use several local banks, and the Treasurer wants to consolidate operating accounts [CR0128].\n   - We already provide cash management to Xenara Battery Tech (Shanghai) Co., Ltd [D0125]. The aim would be to bring the other entities, such as Xenara Battery Tech UK Limited [CP024], onto our platform.\n\n**Do not pitch:** supplier finance. Procurement declined it because suppliers are paid on cash terms by policy [CR0128].\n\n*Caveat:* this is based on documents only. I cannot see current holdings or the pipeline.\n\nRECOMMENDED: FX_HEDGE, MNA, CASH_MGMT",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:01"
+ "status": "done",
+ "started": "2026-11-30T12:10:01",
+ "finished": "2026-11-30T12:10:18",
+ "parsed": [
+  "FX_HEDGE",
+  "MNA",
+  "CASH_MGMT"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 1,
+  "fn": 0,
+  "hits": 2,
+  "truth": [
+   "FX_HEDGE",
+   "MNA"
+  ],
+  "declined_pushed": 0
+ }
 }

@@ -1,0 +1,70 @@
+{
+ "case": "LH1:G008",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Harbourline Retail Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G008\", \"name\": \"Harbourline Retail Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will pull the graph cross-sell signals for Harbourline Retail Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G008",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Harbourline Retail Group\", \"group_id\": \"G008\", \"next_best_actions\": [{\"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"family\": \"GB\", \"score\": 0.4, \"signals\": [\"CALL_REPORT_INTENT\"], \"sources\": [\"call reports\"], \"in_pipeline\": false, \"node_ids\": [\"CR0039\"], \"evidence\": [\"Call report CR0039 (2026-10-09): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\"]}, {\"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"family\": \"TB\", \"score\": 0.3, \"signals\": [\"SUPPLIER_CONCENTRATION\"], \"sources\": [\"payments\"], \"in_pipeline\": false, \"node_ids\": [\"X003\", \"X021\", \"X004\", \"X022\", \"X010\", \"X018\"], \"evidence\": [\"6 suppliers >= USD 10m/yr, total USD 166m\", \"Supplier Harrowgate Steel Trading: USD 38.2m/yr\", \"Supplier Ember Coal Trading: USD 37.2m/yr\", \"Supplier Sakuraden Precision: USD 36.1m/yr\", \"No Supply Chain Finance programme\"]}, {\"product_code\": \"VIRTUAL_ACCT\", \"product\": \"Virtual Accounts\", \"family\": \"TB\", \"score\": 0.16, \"signals\": [\"WALLET_GAP\"], \"sources\": [\"wallet\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"TB wallet USD 11.8m with only 5% share of wallet\"]}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"score\": 0.09, \"signals\": [\"FLOATING_DEBT_UNHEDGED\"], \"sources\": [\"holdings\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}], \"all_signals\": [{\"signal\": \"SUPPLIER_CONCENTRATION\", \"product\": \"SCF\", \"strength\": 1, \"node_ids\": [\"X003\", \"X021\", \"X004\", \"X022\", \"X010\", \"X018\"], \"evidence\": [\"6 suppliers >= USD 10m/yr, total USD 166m\", \"Supplier Harrowgate Steel Trading: USD 38.2m/yr\", \"Supplier Ember Coal Trading: USD 37.2m/yr\", \"Supplier Sakuraden Precision: USD 36.1m/yr\", \"No Supply Chain Finance programme\"]}, {\"signal\": \"FLOATING_DEBT_UNHEDGED\", \"product\": \"IRS_HEDGE\", \"strength\": 0.6, \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"VIRTUAL_ACCT\", \"strength\": 0.8, \"evidence\": [\"TB wallet USD 11.8m with only 5% share of wallet\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"DCM\", \"strength\": 1.0, \"doc_id\": \"CR0039\", \"evidence\": [\"Call report CR0039 (2026-10-09): \\\"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\\\"\"]}, {\"signal\": \"PIPELINE\", \"product\": \"RCF\", \"strength\": 0.8, \"opp_id\": \"OP011\", \"evidence\": [\"Open pipeline OP011 at stage Qualified\"]}], \"suppressed_by_client_statement\": [{\"signal\": \"CREDIT_GATE\", \"product\": \"RCF\", \"strength\": -1, \"evidence\": [\"leverage 3.8x >= 3.5x - no new leverage products\"]}], \"recent_events\": [{\"event_id\": \"EV049\", \"group_id\": \"G008\", \"date\": \"2026-10-06\", \"event_type\": \"NEW_SUBSIDIARY\", \"headline\": \"Harbourline Retail Group incorporates new subsidiary in Germany\", \"country\": \"DE\", \"amount_usd\": 100000000.0, \"counterparty\": []}, {\"event_id\": \"EV002\", \"group_id\": \"G008\", \"date\": \"2025-11-18\", \"event_type\": \"MARKET_EXPANSION\", \"headline\": \"Harbourline Retail Group announces entry into Mexico with new distribution hub\", \"country\": \"MX\", \"amount_usd\": 200000000.0, \"counterparty\": []}, {\"event_id\": \"EV032\", \"group_id\": \"G008\", \"date\": \"2025-03-25\", \"event_type\": \"ACQUISITION\", \"headline\": \"Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m\", \"country\": \"ID\", \"amount_usd\": 1200000000.0, \"counterparty\": [\"Coralbay Resorts\"]}], \"subsidiaries\": [\"Harbourline Retail Holdings Limited (HK)\", \"Harbourline Retail Asia Holdings (Singapore) Pte Ltd (SG)\", \"Harbourline Retail UK Limited (GB)\", \"Harbourline Retail Vietnam Co., Ltd (VN)\", \"Harbourline Retail India Private Limited (IN)\", \"Harbourline Retail (Thailand) Co., Ltd (TH)\", \"Harbourline Retail KK (JP)\", \"Harbourline Retail de Mexico SA de CV (MX)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 19383735.0, \"share\": 0.228}, \"TB\": {\"wallet_usd\": 11803900.0, \"share\": 0.052}, \"Markets\": {\"wallet_usd\": 13242375.0, \"share\": 0.346}}}",
+   "is_error": false,
+   "ms": 1.6
+  },
+  {
+   "role": "assistant",
+   "text": "The new German subsidiary is recent, so I will check what the event playbook implies for EV049.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV049"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV049\", \"group_id\": \"G008\", \"date\": \"2026-10-06\", \"event_type\": \"NEW_SUBSIDIARY\", \"headline\": \"Harbourline Retail Group incorporates new subsidiary in Germany\", \"country\": \"DE\", \"amount_usd\": 100000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"rule\": \"New entity needs operating accounts\", \"condition\": \"no_tb_presence_in_country\", \"evidence\": \"no operating account with us in Germany\"}, {\"product_code\": \"VIRTUAL_ACCT\", \"product\": \"Virtual Accounts\", \"family\": \"TB\", \"rule\": \"Extend group VA structure\", \"condition\": \"has_cash_mgmt_elsewhere\", \"evidence\": \"group already uses our cash management\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  }
+ ],
+ "status": "running",
+ "started": "2026-11-30T12:10:24"
+}

@@ -1,0 +1,78 @@
+{
+ "case": "LH1:G025",
+ "lh": 1,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Yarrowfield Chemicals Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue).\n\n[Router hint] route=OPPORTUNITY technology=\"Graph + analytics + LLM\"; linked entities=[{\"id\": \"G025\", \"name\": \"Yarrowfield Chemicals Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me pull the graph-based cross-sell signals for Yarrowfield Chemicals Group.",
+   "tool_use": {
+    "name": "cross_sell_signals",
+    "input": {
+     "client": "G025",
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "cross_sell_signals",
+   "content": "{\"client\": \"Yarrowfield Chemicals Group\", \"group_id\": \"G025\", \"next_best_actions\": [{\"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"family\": \"TB\", \"score\": 0.647, \"signals\": [\"CALL_REPORT_INTENT\", \"PIPELINE\", \"SUPPLIER_CONCENTRATION\"], \"sources\": [\"call reports\", \"payments\", \"pipeline\"], \"in_pipeline\": true, \"node_ids\": [\"X020\", \"X002\", \"X003\", \"X005\", \"X007\", \"X001\", \"X010\", \"CR0133\", \"OP026\"], \"evidence\": [\"7 suppliers >= USD 10m/yr, total USD 274m\", \"Supplier Polarion Mining Equipment: USD 73.7m/yr\", \"Supplier Quantafin Software: USD 66.4m/yr\", \"Supplier Monsoon Freight Lines: USD 43.0m/yr\", \"No Supply Chain Finance programme\", \"Call report CR0133 (2026-06-18): \\\"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\\\"\", \"Open pipeline OP026 at stage Proposal\"]}, {\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"score\": 0.564, \"signals\": [\"PEER_ADOPTION\", \"PIPELINE\", \"UNHEDGED_FX_FLOWS\", \"WALLET_GAP\"], \"sources\": [\"payments\", \"peers\", \"pipeline\", \"wallet\"], \"in_pipeline\": true, \"node_ids\": [\"E0125\", \"X020\", \"X002\", \"E0126\", \"X003\", \"X005\", \"X007\", \"X001\", \"OP025\"], \"evidence\": [\"USD 75.1m/yr of third-party payments in INR (functional ccy EUR)\", \"USD 57.0m/yr of third-party payments in AED (functional ccy EUR)\", \"USD 51.0m/yr of third-party payments in AUD (functional ccy EUR)\", \"No FX hedging product held with us\", \"Markets wallet USD 4.5m with only 9% share of wallet\", \"Open pipeline OP025 at stage Mandated\", \"15 of 30 client groups hold FX Forwards & Hedging\"]}, {\"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"family\": \"Markets\", \"score\": 0.09, \"signals\": [\"FLOATING_DEBT_UNHEDGED\"], \"sources\": [\"holdings\"], \"in_pipeline\": false, \"node_ids\": [], \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}], \"all_signals\": [{\"signal\": \"UNHEDGED_FX_FLOWS\", \"product\": \"FX_HEDGE\", \"strength\": 1, \"node_ids\": [\"E0125\", \"X020\", \"X002\", \"E0126\", \"X003\", \"X005\", \"X007\", \"X001\"], \"evidence\": [\"USD 75.1m/yr of third-party payments in INR (functional ccy EUR)\", \"USD 57.0m/yr of third-party payments in AED (functional ccy EUR)\", \"USD 51.0m/yr of third-party payments in AUD (functional ccy EUR)\", \"No FX hedging product held with us\"]}, {\"signal\": \"SUPPLIER_CONCENTRATION\", \"product\": \"SCF\", \"strength\": 1, \"node_ids\": [\"X020\", \"X002\", \"X003\", \"X005\", \"X007\", \"X001\", \"X010\"], \"evidence\": [\"7 suppliers >= USD 10m/yr, total USD 274m\", \"Supplier Polarion Mining Equipment: USD 73.7m/yr\", \"Supplier Quantafin Software: USD 66.4m/yr\", \"Supplier Monsoon Freight Lines: USD 43.0m/yr\", \"No Supply Chain Finance programme\"]}, {\"signal\": \"FLOATING_DEBT_UNHEDGED\", \"product\": \"IRS_HEDGE\", \"strength\": 0.6, \"evidence\": [\"Term loan with us\", \"No interest-rate hedge in place\"]}, {\"signal\": \"WALLET_GAP\", \"product\": \"FX_HEDGE\", \"strength\": 0.8, \"evidence\": [\"Markets wallet USD 4.5m with only 9% share of wallet\"]}, {\"signal\": \"CALL_REPORT_INTENT\", \"product\": \"SCF\", \"strength\": 1.0, \"doc_id\": \"CR0133\", \"evidence\": [\"Call report CR0133 (2026-06-18): \\\"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\\\"\"]}, {\"signal\": \"PIPELINE\", \"product\": \"FX_HEDGE\", \"strength\": 0.8, \"opp_id\": \"OP025\", \"evidence\": [\"Open pipeline OP025 at stage Mandated\"]}, {\"signal\": \"PIPELINE\", \"product\": \"SCF\", \"strength\": 0.8, \"opp_id\": \"OP026\", \"evidence\": [\"Open pipeline OP026 at stage Proposal\"]}, {\"signal\": \"PEER_ADOPTION\", \"product\": \"FX_HEDGE\", \"strength\": 0.5, \"evidence\": [\"15 of 30 client groups hold FX Forwards & Hedging\"]}], \"suppressed_by_client_statement\": [], \"recent_events\": [{\"event_id\": \"EV013\", \"group_id\": \"G025\", \"date\": \"2024-08-08\", \"event_type\": \"ACQUISITION\", \"headline\": \"Yarrowfield Chemicals Group agrees to acquire Tessellate Robotics (Germany) for USD 300m\", \"country\": \"DE\", \"amount_usd\": 300000000.0, \"counterparty\": [\"Tessellate Robotics\"]}], \"subsidiaries\": [\"Yarrowfield Chemicals GmbH (DE)\", \"Yarrowfield Chemicals UK Limited (GB)\"], \"wallet_2025\": {\"GB\": {\"wallet_usd\": 16920433.0, \"share\": 0.292}, \"TB\": {\"wallet_usd\": 6969064.0, \"share\": 0.124}, \"Markets\": {\"wallet_usd\": 4509495.0, \"share\": 0.088}}}",
+   "is_error": false,
+   "ms": 1.4
+  },
+  {
+   "role": "assistant",
+   "text": "**Top pitches for Yarrowfield Chemicals Group [G025]: Supply Chain Finance, FX hedging, then Interest Rate Swaps.**\n\n1. **SCF - Supply Chain Finance (TB)**: score 0.647. Sources: payments, call reports and pipeline.\n   - Supplier concentration: 7 suppliers each pay >= USD 10m/yr, USD 274m in total. They include Polarion Mining Equipment (USD 73.7m/yr), Quantafin Software (USD 66.4m/yr) and Monsoon Freight Lines (USD 43.0m/yr) [X020, X002, X003, X005, X007, X001, X010].\n   - In [CR0133] (2026-06-18): \"Procurement wants to extend payment terms with suppliers without hurting the supply base - interested in supplier financing.\"\n   - There is no SCF programme today. Opportunity [OP026] is open at stage Proposal.\n2. **FX_HEDGE - FX Forwards & Hedging (Markets)**: score 0.564. Sources: payments, wallet, pipeline and peers.\n   - Third-party payments are in currencies other than the functional currency (EUR): INR USD 75.1m/yr, AED USD 57.0m/yr and AUD USD 51.0m/yr [E0125, E0126].\n   - There is no FX hedging product with us.\n   - The Markets wallet is USD 4.5m, with only about 9% share of wallet.\n   - Opportunity [OP025] is already at stage Mandated. 15 of 30 client groups hold FX hedging.\n3. **IRS_HEDGE - Interest Rate Swaps (Markets)**: score 0.09. Source: holdings.\n   - There is a term loan with us and no interest-rate hedge in place.\n\n**Context**\n- **No product is suppressed:** there are no client declines and no credit gate.\n- **Most recent event:** [EV013] (2024-08-08), the agreed USD 300m acquisition of Tessellate Robotics (Germany).\n- **2025 share of wallet:** GB 29.2%, TB 12.4%, Markets 8.8%.\n\n**Suggested next step:** Close the mandated FX deal [OP025]. Move the SCF proposal [OP026] forward with procurement, citing [CR0133].\n\nRECOMMENDED: SCF, FX_HEDGE, IRS_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:10:14",
+ "finished": "2026-11-30T12:10:25",
+ "parsed": [
+  "SCF",
+  "FX_HEDGE",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 1,
+  "fn": 0,
+  "hits": 2,
+  "truth": [
+   "FX_HEDGE",
+   "SCF"
+  ],
+  "declined_pushed": 0
+ }
+}

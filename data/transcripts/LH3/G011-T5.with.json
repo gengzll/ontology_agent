@@ -28,8 +28,43 @@
   {
    "role": "user",
    "content": "What deals have we executed for Kestrel Auto Components's JV partners and suppliers?\n\nFinish with one line: ITEMS: <deal id> | <deal id> | ...  (ITEMS: NONE if none)\n\n[Router hint] route=SIMILAR_DEALS technology=\"GraphRAG\"; linked entities=[{\"id\": \"G011\", \"name\": \"Kestrel Auto Components Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will pull related parties of Kestrel Auto Components and the deals we executed for them.",
+   "tool_use": {
+    "name": "related_parties_and_deals",
+    "input": {
+     "client": "G011"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "related_parties_and_deals",
+   "content": "{\"client\": \"Kestrel Auto Components Group\", \"group_id\": \"G011\", \"related_parties\": [{\"id\": \"X003\", \"name\": \"Polarion Mining Equipment\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"X002\", \"name\": \"Monsoon Freight Lines\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"X021\", \"name\": \"Harrowgate Steel Trading\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"X020\", \"name\": \"Quantafin Software\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"X005\", \"name\": \"Verdant Packaging Co\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"X017\", \"name\": \"Silverline Textiles Mill\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"X010\", \"name\": \"Saltmarsh Agro\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"X007\", \"name\": \"Bluefin Seafood Trading\", \"type\": \"ExternalCompany\", \"relation\": \"supplier\", \"why\": \"inferred from supplier payments\"}, {\"id\": \"G024\", \"name\": \"Xenara Battery Tech Group\", \"type\": \"ClientGroup\", \"relation\": \"trading partner\", \"why\": \"client-to-client payment flows\"}], \"deals_for_related_parties\": [{\"deal_id\": \"D0126\", \"date\": \"2026-04-18\", \"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"size_usd\": 20000000.0, \"summary\": \"Trade Finance (LC / Guarantees) for Xenara Battery Tech UK Limited. Size USD 20m. Team: Rohan Mehta, Fatima Al-Sayed.\", \"client\": \"Xenara Battery Tech UK Limited\", \"related_via\": \"trading partner: client-to-client payment flows\", \"related_party\": \"Xenara Battery Tech Group\"}, {\"deal_id\": \"D0125\", \"date\": \"2026-01-21\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"size_usd\": 50000000.0, \"summary\": \"Cash Management & Operating Accounts for Xenara Battery Tech (Shanghai) Co., Ltd. Size USD 50m. Team: Rohan Mehta, Fatima Al-Sayed.\", \"client\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"related_via\": \"trading partner: client-to-client payment flows\", \"related_party\": \"Xenara Battery Tech Group\"}, {\"deal_id\": \"D0124\", \"date\": \"2025-05-11\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"size_usd\": 100000000.0, \"summary\": \"Revolving Credit Facility for Xenara Battery Tech (Shanghai) Co., Ltd. Size USD 100m. Team: Rohan Mehta, Laura Pereira.\", \"client\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"related_via\": \"trading partner: client-to-client payment flows\", \"related_party\": \"Xenara Battery Tech Group\"}, {\"deal_id\": \"D0057\", \"date\": \"2025-04-18\", \"product_code\": \"CUSTODY\", \"product\": \"Custody & Securities Services\", \"size_usd\": 100000000.0, \"summary\": \"Custody & Securities Services for Xenara Battery Tech (Shanghai) Co., Ltd, following: Rating agency downgrades Xenara Battery Tech Group by one notch on weaker cash flow. Size USD 100m. Team: Rohan Mehta, Emily Zhou.\", \"client\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"related_via\": \"trading partner: client-to-client payment flows\", \"related_party\": \"Xenara Battery Tech Group\"}], \"own_deals\": [{\"deal_id\": \"D0077\", \"date\": \"2025-06-22\", \"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"size_usd\": 500000000.0, \"summary\": \"Trade Finance (LC / Guarantees) for Kestrel Auto Components (Shanghai) Co., Ltd, following: Kestrel Auto Components Group shifts sourcing of key inputs to suppliers in Malaysia. Size USD 500m. Team: Sarah Lim, Fatima Al-Sayed.\", \"client\": \"Kestrel Auto Components (Shanghai) Co., Ltd\"}, {\"deal_id\": \"D0076\", \"date\": \"2025-03-24\", \"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"size_usd\": 250000000.0, \"summary\": \"Supply Chain Finance for Kestrel Auto Components (Shanghai) Co., Ltd, following: Kestrel Auto Components Group shifts sourcing of key inputs to suppliers in Malaysia. Size USD 250m. Team: Sarah Lim, Fatima Al-Sayed.\", \"client\": \"Kestrel Auto Components (Shanghai) Co., Ltd\"}, {\"deal_id\": \"D0020\", \"date\": \"2024-07-18\", \"product_code\": \"IRS_HEDGE\", \"product\": \"Interest Rate Swaps\", \"size_usd\": 100000000.0, \"summary\": \"Interest Rate Swaps for Kestrel Auto Components (Shanghai) Co., Ltd, following: Kestrel Auto Components Group's USD 750m notes fall due in 2025; refinancing under review. Size USD 100m. Team: Sarah Lim, Emily Zhou.\", \"client\": \"Kestrel Auto Components (Shanghai) Co., Ltd\"}, {\"deal_id\": \"D0019\", \"date\": \"2024-06-28\", \"product_code\": \"DCM\", \"product\": \"Debt Capital Markets (Bonds)\", \"size_usd\": 100000000.0, \"summary\": \"Debt Capital Markets (Bonds) for Kestrel Auto Components (Shanghai) Co., Ltd, following: Kestrel Auto Components Group's USD 750m notes fall due in 2025; refinancing under review. Size USD 100m. Team: Sarah Lim, Laura Pereira.\", \"client\": \"Kestrel Auto Components (Shanghai) Co., Ltd\"}, {\"deal_id\": \"D0095\", \"date\": \"2023-09-21\", \"product_code\": \"TERM_LOAN\", \"product\": \"Term Loan / Project Finance\", \"size_usd\": 100000000.0, \"summary\": \"Term Loan / Project Finance for Kestrel Auto Components (Hong Kong) Limited. Size USD 100m. Team: Sarah Lim, Laura Pereira.\", \"client\": \"Kestrel Auto Components (Hong Kong) Limited\"}]}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "I will check the direction of the payment flows with Xenara Battery Tech to see whether it is a supplier.",
+   "tool_use": {
+    "name": "find_connections",
+    "input": {
+     "a": "G011",
+     "b": "G024"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "find_connections",
+   "content": "{\"a\": \"Kestrel Auto Components Group\", \"b\": \"Xenara Battery Tech Group\", \"connections\": [{\"kind\": \"SUPPLIER\", \"via\": \"Kestrel Auto Components (Hong Kong) Limited\", \"hops\": 1, \"explanation\": \"Kestrel Auto Components (Hong Kong) Limited <-[PAYS]-(USD 22.2m/yr USD supplier) Xenara Battery Tech UK Limited\", \"nodes\": [\"E0071\", \"E0124\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Monsoon Freight Lines\", \"hops\": 2, \"explanation\": \"Kestrel Auto Components (Shanghai) Co., Ltd -[PAYS]->(USD 40.1m/yr USD supplier) Monsoon Freight Lines <-[PAYS]-(USD 2.6m/yr INR supplier) Xenara Battery Tech (Shanghai) Co., Ltd\", \"nodes\": [\"E0068\", \"X002\", \"E0123\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Bluefin Seafood Trading\", \"hops\": 2, \"explanation\": \"Kestrel Auto Components KK -[PAYS]->(USD 7.7m/yr USD supplier) Bluefin Seafood Trading <-[PAYS]-(USD 49.3m/yr HKD supplier) Xenara Battery Tech (Shanghai) Co., Ltd\", \"nodes\": [\"E0073\", \"X007\", \"E0123\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Verdant Packaging Co\", \"hops\": 2, \"explanation\": \"PT Kestrel Auto Components Indonesia -[PAYS]->(USD 24.2m/yr USD supplier) Verdant Packaging Co <-[PAYS]-(USD 40.3m/yr MXN supplier) Xenara Battery Tech (Shanghai) Co., Ltd\", \"nodes\": [\"E0070\", \"X005\", \"E0123\"]}, {\"kind\": \"INDIRECT\", \"via\": \"Saltmarsh Agro\", \"hops\": 2, \"explanation\": \"Kestrel Auto Components (Thailand) Co., Ltd -[PAYS]->(USD 21.6m/yr USD supplier) Saltmarsh Agro <-[PAYS]-(USD 3.3m/yr IDR supplier) Xenara Battery Tech UK Limited\", \"nodes\": [\"E0072\", \"X010\", \"E0124\"]}]}",
+   "is_error": false,
+   "ms": 1.1
   }
  ],
  "status": "running",
- "started": "2026-11-30T09:57:27"
+ "started": "2026-11-30T12:10:27"
 }

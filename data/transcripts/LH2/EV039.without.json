@@ -34,8 +34,51 @@
    "content": "{\"query\": \"listing IPO regional unit advisers\", \"filter_client\": \"Atlasrock Cement Group\", \"hits\": [{\"doc_id\": \"EV039\", \"doc_type\": \"News\", \"date\": \"2025-12-20\", \"title\": \"Atlasrock Cement Group hires advisers for potential USD 800m listing of its regional unit\", \"group_id\": \"G027\", \"score\": 0.568, \"snippet\": \"Atlasrock Cement Group hires advisers for potential USD 800m listing of its regional unit\"}, {\"doc_id\": \"CR0141\", \"doc_type\": \"CallReport\", \"date\": \"2025-09-17\", \"title\": \"Call report - Atlasrock Cement Group - 2025-09-17\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Attendees: Lucas Ho (Group Treasurer); Kevin Tan for the bank. Client shared their sustainability targets for 2030. Walked through our latest digital banking features. Next steps: no action required.\"}, {\"doc_id\": \"D0131\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-12-21\", \"title\": \"Deal D0131\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Cash Management & Operating Accounts for Atlasrock Cement (M) Sdn Bhd. Size USD 50m. Team: James Okafor, Fatima Al-Sayed.\"}, {\"doc_id\": \"CR0140\", \"doc_type\": \"CallReport\", \"date\": \"2024-10-24\", \"title\": \"Call report - Atlasrock Cement Group - 2024-10-24\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Attendees: Chloe Tran (CEO), Kenji Martin (Group CFO); Kevin Tan for the bank. Client appreciated the recent market update session. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: send market update.\"}, {\"doc_id\": \"D0132\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-10-06\", \"title\": \"Deal D0132\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"FX Forwards & Hedging for Atlasrock Cement Vietnam Co., Ltd. Size USD 20m. Team: James Okafor, Emily Zhou.\"}, {\"doc_id\": \"D0133\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-09-01\", \"title\": \"Deal D0133\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Term Loan / Project Finance for Atlasrock Cement Inc.. Size USD 50m. Team: James Okafor, Laura Pereira.\"}, {\"doc_id\": \"D0015\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-04-17\", \"title\": \"Deal D0015\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Supply Chain Finance for Atlasrock Cement Inc., following: Atlasrock Cement Group shifts sourcing of key inputs to suppliers in United States. Size USD 500m. Team: James Okafor, Fatima Al-Sayed.\"}, {\"doc_id\": \"D0016\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-03-11\", \"title\": \"Deal D0016\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"FX Forwards & Hedging for Atlasrock Cement Inc., following: Atlasrock Cement Group shifts sourcing of key inputs to suppliers in United States. Size USD 250m. Team: James Okafor, Emily Zhou.\"}, {\"doc_id\": \"EV009\", \"doc_type\": \"News\", \"date\": \"2024-01-19\", \"title\": \"Atlasrock Cement Group shifts sourcing of key inputs to suppliers in United States\", \"group_id\": \"G027\", \"score\": 0.0, \"snippet\": \"Atlasrock Cement Group shifts sourcing of key inputs to suppliers in United States\"}], \"note\": \"only documents dated on or before 2025-12-20 are visible\"}",
    "is_error": false,
    "ms": 1.2
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check whether there is a credit paper describing Atlasrock funding strategy.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "credit review strategy funding plans",
+     "client": "G027",
+     "doc_type": "CreditPaper",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"credit review strategy funding plans\", \"filter_client\": \"Atlasrock Cement Group\", \"hits\": [], \"note\": \"only documents dated on or before 2025-12-20 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Pitch **Equity Capital Markets (ECM)** for the potential USD 800m listing of Atlasrock's regional unit [EV039]. Pair it with **M&A Advisory** on how to carve out and separate the unit.\n\n**Why**\n- **ECM**: Atlasrock has hired advisers for a potential USD 800m listing of a regional unit [EV039]. That is a direct IPO / placement mandate, and we should push for a bookrunner or co-manager role.\n- **MNA**: Listing a subsidiary is a separation transaction. Advice on the structure, valuation and alternatives (for example a partial stake sale) fits naturally [EV039].\n\n**Context / caveats**\n- The news says advisers have already been hired [EV039]. The documents do not say whether we are among them, so check the syndicate status before pitching.\n- We have an existing relationship covering CASH_MGMT [D0131], FX_HEDGE [D0132][D0016], TERM_LOAN [D0133] and SCF [D0015]. Nothing in the documents links these products to the listing.\n- Recent call reports show no discussion of a listing [CR0141][CR0140], and no credit paper was found.\n\nRECOMMENDED: ECM, MNA",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:05"
+ "status": "done",
+ "started": "2026-11-30T12:10:05",
+ "finished": "2026-11-30T12:10:19",
+ "parsed": [
+  "ECM",
+  "MNA"
+ ],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 2,
+  "fn": 2,
+  "truth": [
+   "LIQUIDITY",
+   "VIRTUAL_ACCT"
+  ]
+ }
 }

@@ -76,8 +76,29 @@
    "content": "{\"query\": \"client declined not interested hedging trade finance\", \"filter_client\": \"Tidewell Shipping Group\", \"hits\": [{\"doc_id\": \"CR0101\", \"doc_type\": \"CallReport\", \"date\": \"2025-06-19\", \"title\": \"Call report - Tidewell Shipping Group - 2025-06-19\", \"group_id\": \"G020\", \"score\": 0.01, \"snippet\": \"Attendees: Grace Walker (Group Treasurer), Zara Tran (CEO); Anna Schmidt for the bank. General relationship review; management changes in the finance team were discussed. Discussed H1 trading performance; revenue broadly in line with budget. Next steps: set up follow-up with product specialists.\"}], \"note\": \"only documents dated on or before 2026-02-11 are visible\"}",
    "is_error": false,
    "ms": 1.0
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch Trade Finance and FX Hedging** to Tidewell Shipping Group [G020] on its entry into China with a new distribution hub (approx. USD 50m) [EV038].\n\n**Recommended**\n- **TRADE_FIN \u2013 Trade Finance (LC / Guarantees) (TB):** the client is in Shipping, a trade-intensive industry, and is entering a new market. LCs and guarantees will support the new hub's flows (event playbook [EV038]).\n- **FX_HEDGE \u2013 FX Forwards & Hedging (Markets):** the expansion creates new CNY exposure against the group's USD functional currency (playbook [EV038]).\n\n**Not recommended (rejected by context)**\n- **CASH_MGMT:** we already bank Tidewell Shipping (Shanghai) Co., Ltd in China. We set up Cash Management for that entity under [D0116] (2024-10-16), so there is no TB gap in the country.\n\n**Supporting context**\n- The latest call report [CR0101] (2025-06-19, Grace Walker, Group Treasurer; Zara Tran, CEO) was a general relationship review. It ended with a plan to follow up with product specialists, and it records no client decline.\n- We already have a rates relationship through IRS for Tidewell Shipping Holdings Limited [D0014], which followed the USD 500m notes refinancing [EV008].\n\n**Suggested next step:** arrange the follow-up with TB trade and Markets FX specialists that [CR0101] calls for, with Grace Walker, focused on the China hub.\n\nRECOMMENDED: TRADE_FIN, FX_HEDGE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:56"
+ "status": "done",
+ "started": "2026-11-30T12:09:56",
+ "finished": "2026-11-30T12:10:16",
+ "parsed": [
+  "TRADE_FIN",
+  "FX_HEDGE"
+ ],
+ "score": {
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1": 0.667,
+  "tp": 1,
+  "fp": 1,
+  "fn": 0,
+  "truth": [
+   "FX_HEDGE"
+  ]
+ }
 }

@@ -1,0 +1,98 @@
+{
+ "case": "LH1:G009",
+ "lh": 1,
+ "arm": "without",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are Client Advisor, the bank's current GenAI assistant for frontline bankers in Corporate &\nInvestment Banking. You can search and read unstructured documents only: call reports, annual credit papers,\ndeal tombstones and news headlines. You have NO access to structured systems (payments, product holdings,\nCRM interaction logs, legal-entity ownership, wallet estimates, pipeline) and no client knowledge graph.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nRules:\n- Ground every statement in retrieved documents and cite document ids in square brackets, e.g. [CR0012].\n- If the documents do not contain the answer, say so plainly instead of guessing.\n- Be concise: a short answer first, then evidence bullets. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "search_documents",
+  "get_document"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "What are the next best cross-sell opportunities for Ironwood Pharma Group? Recommend up to 3 products we should pitch now, most promising first, with the evidence for each.\n\nFinish with one line: RECOMMENDED: CODE, CODE, CODE  (product codes from the catalogue)."
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search recent documents on Ironwood Pharma Group for stated needs and plans.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "client needs, plans, financing, hedging, treasury",
+     "client": "Ironwood Pharma Group",
+     "latest": true,
+     "k": 8
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"client needs, plans, financing, hedging, treasury\", \"filter_client\": \"Ironwood Pharma Group\", \"hits\": [{\"doc_id\": \"CP009\", \"doc_type\": \"CreditPaper\", \"date\": \"2026-09-15\", \"title\": \"Annual credit review - Ironwood Pharma Group\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"BORROWER: Ironwood Pharma Group (Healthcare & Pharma), headquartered in India. Group comprises 8 legal entities including Ironwood Pharma India Private Limited and Ironwood Pharma Inc.. FINANCIALS FY2025: revenue USD 7,189m, EBITDA USD 1,376m, net debt USD 2,100m, leverage 1.5x. FACILITIES: Revolving Credit Facility USD 400m to Ironwood Pharma India Private Limited; Term Loan / Project Finance USD\"}, {\"doc_id\": \"CR0044\", \"doc_type\": \"CallReport\", \"date\": \"2026-08-11\", \"title\": \"Call report - Ironwood Pharma Group - 2026-08-11\", \"group_id\": \"G009\", \"score\": 0.209, \"snippet\": \"Attendees: Lina Santos (Group CFO); Laura Pereira for the bank. Client appreciated the recent market update session. Client shared their sustainability targets for 2030. Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1. Next steps: no action required.\"}, {\"doc_id\": \"CR0043\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-23\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-23\", \"group_id\": \"G009\", \"score\": 0.021, \"snippet\": \"Attendees: Yuki Tran (Finance Director, China); Rohan Mehta for the bank. Client shared their sustainability targets for 2030. General relationship review; management changes in the finance team were discussed. Next steps: circulate proposal.\"}, {\"doc_id\": \"CR0042\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-16\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-16\", \"group_id\": \"G009\", \"score\": 0.022, \"snippet\": \"Attendees: Arjun Reddy (Group Treasurer); Rohan Mehta for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Client shared their sustainability targets for 2030. Next steps: no action required.\"}, {\"doc_id\": \"CR0041\", \"doc_type\": \"CallReport\", \"date\": \"2026-03-06\", \"title\": \"Call report - Ironwood Pharma Group - 2026-03-06\", \"group_id\": \"G009\", \"score\": 0.019, \"snippet\": \"Attendees: Lina Santos (Group CFO), Arjun Reddy (Group Treasurer); Rohan Mehta for the bank. Reviewed service levels on payments; no major issues raised. Client shared their sustainability targets for 2030. Next steps: set up follow-up with product specialists.\"}, {\"doc_id\": \"CR0040\", \"doc_type\": \"CallReport\", \"date\": \"2026-02-06\", \"title\": \"Call report - Ironwood Pharma Group - 2026-02-06\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Attendees: Chloe Reddy (CEO), Yuki Tran (Finance Director, China); Fatima Al-Sayed for the bank. Discussed H1 trading performance; revenue broadly in line with budget. Reviewed service levels on payments; no major issues raised. Next steps: circulate proposal.\"}, {\"doc_id\": \"D0093\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-11-20\", \"title\": \"Deal D0093\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Cash Management & Operating Accounts for Ironwood Pharma India Private Limited. Size USD 500m. Team: Rohan Mehta, Kevin Tan.\"}, {\"doc_id\": \"D0027\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-08-26\", \"title\": \"Deal D0027\", \"group_id\": \"G009\", \"score\": 0.0, \"snippet\": \"Cash Management & Operating Accounts for Ironwood Pharma India Private Limited, following: Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub. Size USD 250m. Team: Rohan Mehta, Kevin Tan.\"}]}",
+   "is_error": false,
+   "ms": 1.4
+  },
+  {
+   "role": "assistant",
+   "text": "Let me read the latest credit paper for facilities and risks.",
+   "tool_use": {
+    "name": "get_document",
+    "input": {
+     "doc_id": "CP009"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_document",
+   "content": "{\"doc_id\": \"CP009\", \"type\": \"CreditPaper\", \"title\": \"Annual credit review - Ironwood Pharma Group\", \"date\": \"2026-09-15\", \"text\": \"BORROWER: Ironwood Pharma Group (Healthcare & Pharma), headquartered in India. Group comprises 8 legal entities including Ironwood Pharma India Private Limited and Ironwood Pharma Inc.. FINANCIALS FY2025: revenue USD 7,189m, EBITDA USD 1,376m, net debt USD 2,100m, leverage 1.5x. FACILITIES: Revolving Credit Facility USD 400m to Ironwood Pharma India Private Limited; Term Loan / Project Finance USD 50m to Ironwood Pharma India Private Limited. RATING: internal rating A. KEY RISKS: execution risk on expansion; customer concentration. RECOMMENDATION: Approve renewal with leverage covenant at 3.5x.\", \"about\": \"Ironwood Pharma Group\", \"author\": \"Rohan Mehta\", \"attendees\": []}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check recent news for further triggers.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Ironwood Pharma news expansion acquisition",
+     "client": "Ironwood Pharma Group",
+     "doc_type": "News",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Ironwood Pharma news expansion acquisition\", \"filter_client\": \"Ironwood Pharma Group\", \"hits\": [{\"doc_id\": \"EV015\", \"doc_type\": \"News\", \"date\": \"2025-05-18\", \"title\": \"Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub\", \"group_id\": \"G009\", \"score\": 0.347, \"snippet\": \"Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub\"}]}",
+   "is_error": false,
+   "ms": 1.6
+  },
+  {
+   "role": "assistant",
+   "text": "**Top pitch for Ironwood Pharma Group: Debt Capital Markets.** The documents clearly support only this one product.\n\n1. **DCM - Debt Capital Markets (Bonds)**\n   - At the latest call (2026-08-11), the Group CFO said treasury is preparing a refinancing plan and wants to tap the debt capital markets in H1 [CR0044].\n   - The recorded next step was \"no action required\" [CR0044], so the need has not been followed up.\n   - The credit profile supports an issue: internal rating A, leverage 1.5x, net debt USD 2,100m [CP009].\n   - The client has raised its 2030 sustainability targets at several calls [CR0044], [CR0043], [CR0042], [CR0041]. That may support a sustainability-linked or green format.\n\n**Why no second or third product**\n- No other product need is stated in the call reports. The other calls cover performance reviews, service levels and finance-team changes, with generic next steps [CR0040]\u2013[CR0043].\n- Products already in place:\n  - RCF USD 400m and Term Loan USD 50m [CP009]\n  - Cash Management for the India entity [D0093], [D0027]\n- The only expansion news is the UAE distribution hub from 2025 [EV015], which Cash Management deal [D0027] has already followed.\n- I have no access to product holdings, CRM or wallet data. Other gaps may exist that the documents do not show.\n\nRECOMMENDED: DCM",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:10:20",
+ "finished": "2026-11-30T12:10:35",
+ "parsed": [
+  "DCM"
+ ],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 1,
+  "fn": 0,
+  "hits": 0,
+  "truth": [],
+  "declined_pushed": 0
+ }
+}

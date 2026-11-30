@@ -70,8 +70,31 @@
    "content": "{\"doc_id\": \"CR0022\", \"type\": \"CallReport\", \"title\": \"Call report - Evergreen Textiles Group - 2025-02-15\", \"date\": \"2025-02-15\", \"text\": \"Attendees: Tom Silva (Group CFO), Aisha Lee (Finance Director, Germany); Kevin Tan for the bank. Reviewed service levels on payments; no major issues raised. Client appreciated the recent market update session. Next steps: circulate proposal.\", \"about\": \"Evergreen Textiles Group\", \"author\": \"Kevin Tan\", \"attendees\": [\"Tom Silva\", \"Aisha Lee\"]}",
    "is_error": false,
    "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Lead with a **Term Loan / Project Finance** facility for the USD 400m expansion in Japan, and pair it with **FX hedging** for the spend in Japan. The documents do not describe how the client plans to fund the expansion. No credit paper was found, and recent call reports cover only routine topics.\n\n**Evidence**\n- The group approved a USD 400m capacity expansion in Japan [EV023]. This is a large, multi-year capex programme that fits dedicated term or project funding \u2192 **TERM_LOAN**.\n- There is precedent: the bank provided a USD 100m Term Loan / Project Finance to Evergreen Textiles (Thailand) Co., Ltd. in April 2024 [D0086].\n- The budget is in USD but the spend is in Japan, so the client takes on a currency mismatch on construction and equipment payments \u2192 **FX_HEDGE**. The client also valued our recent market update sessions [CR0022, CR0023], which is a natural opening for a hedging conversation.\n- Recent call reports cover payments service levels, trading performance and sustainability targets, with no specific financing needs raised [CR0021, CR0022, CR0023]. A proposal is due to be circulated after the CFO meeting [CR0022], but its content is not stated.\n- The client already uses Trade Finance (USD 250m via its Singapore holding company) [D0087]. Nothing links this expansion to a new trade-finance need, so I have not included it.\n\n**Gaps:** I found no credit paper, so I cannot assess leverage or headroom, and there is no stated funding plan for the expansion.\n\nRECOMMENDED: TERM_LOAN, FX_HEDGE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:53"
+ "status": "done",
+ "started": "2026-11-30T12:09:53",
+ "finished": "2026-11-30T12:10:12",
+ "parsed": [
+  "TERM_LOAN",
+  "FX_HEDGE"
+ ],
+ "score": {
+  "precision": 0.5,
+  "recall": 0.333,
+  "f1": 0.4,
+  "tp": 1,
+  "fp": 1,
+  "fn": 2,
+  "truth": [
+   "COMMODITY_HEDGE",
+   "IRS_HEDGE",
+   "TERM_LOAN"
+  ]
+ }
 }

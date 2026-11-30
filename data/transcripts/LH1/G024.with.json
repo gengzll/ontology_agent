@@ -63,8 +63,33 @@
    "content": "{\"client\": \"Xenara Battery Tech Group\", \"group_id\": \"G024\", \"holdings\": [{\"entity_id\": \"E0123\", \"entity\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2019-11-19\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0123\", \"entity\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2021-12-03\", \"limit_usd\": 250000000.0}, {\"entity_id\": \"E0123\", \"entity\": \"Xenara Battery Tech (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"CUSTODY\", \"product\": \"Custody & Securities Services\", \"family\": \"Markets\", \"since\": \"2025-04-18\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0124\", \"entity\": \"Xenara Battery Tech UK Limited\", \"country\": \"GB\", \"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"since\": \"2021-05-15\", \"limit_usd\": 50000000.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Revolving Credit Facility\"], \"TB\": [\"Cash Management & Operating Accounts\", \"Trade Finance (LC / Guarantees)\"], \"Markets\": [\"Custody & Securities Services\"]}}",
    "is_error": false,
    "ms": 38.0
+  },
+  {
+   "role": "assistant",
+   "text": "**Top pitches for Xenara Battery Tech Group [G024]: M&A Advisory, FX hedging, then operating accounts for the UK subsidiary.**\n\n1. **MNA - M&A Advisory (GB)**: score 0.698. Sources: call reports and pipeline.\n   - In [CR0127] (2026-06-28): \"Management is actively screening acquisition targets in Southeast Asia and would welcome M&A ideas.\"\n   - In [CR0128] (2026-09-06): \"The CEO hinted at a bolt-on acquisition to consolidate the regional market.\"\n   - Opportunity [OP023] is open at stage Proposal, so push it to close.\n2. **FX_HEDGE - FX Forwards & Hedging (Markets)**: score 0.629. Sources: payments, call reports and peers.\n   - Third-party payments are in currencies other than the functional currency (CNY): HKD USD 49.3m/yr, MXN USD 40.3m/yr and IDR USD 3.3m/yr [E0123, E0124, X002, X005, X007, X010].\n   - There is no FX hedging product with us.\n   - In [CR0128] the Treasurer said FX volatility is hurting margins and asked about hedging programmes.\n   - 15 of 30 client groups hold FX hedging.\n3. **CASH_MGMT - Cash Management for Xenara Battery Tech UK Limited [E0124] (TB)**. Sources: payments, holdings and call reports.\n   - Xenara Battery Tech (Shanghai) Co., Ltd [E0123] sends USD 2.8m/yr to [E0124] into an account at another bank. [E0124] holds only Trade Finance with us.\n   - In [CR0128]: \"Subsidiaries still use several local banks; the Treasurer wants to consolidate operating accounts.\"\n   - The TB share of wallet is only 6.7% (USD 3.0m TB wallet). That gap also supports a later Liquidity / Cash Pooling pitch.\n\n**Suppressed / context**\n- **SCF is declined by the client.** In [CR0128] procurement declined supplier financing because suppliers are paid on cash terms by policy.\n- **TERM_LOAN is blocked by the credit gate:** leverage is 3.7x, above the 3.5x limit, so no new leverage products. Recent event [EV030] (2024-11-22) was a one-notch rating downgrade.\n- **DCM** is in the pipeline [OP024] at Proposal, but its only support is the pipeline itself (score 0.16).\n\n**Suggested next step:** Take M&A target ideas and an FX hedging proposal to the CEO/Treasurer together. Add the account consolidation for [E0124].\n\nRECOMMENDED: MNA, FX_HEDGE, CASH_MGMT",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:54"
+ "status": "done",
+ "started": "2026-11-30T12:09:54",
+ "finished": "2026-11-30T12:10:12",
+ "parsed": [
+  "MNA",
+  "FX_HEDGE",
+  "CASH_MGMT"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 1,
+  "fn": 0,
+  "hits": 2,
+  "truth": [
+   "FX_HEDGE",
+   "MNA"
+  ],
+  "declined_pushed": 0
+ }
 }

@@ -90,8 +90,27 @@
    "content": "{\"doc_id\": \"CP003\", \"type\": \"CreditPaper\", \"title\": \"Annual credit review - Cobalt Semicon Group\", \"date\": \"2026-06-15\", \"text\": \"BORROWER: Cobalt Semicon Group (Electronics), headquartered in Singapore. Group comprises 8 legal entities including Cobalt Semicon Holdings Limited and Cobalt Semicon Inc.. FINANCIALS FY2025: revenue USD 12,674m, EBITDA USD 2,051m, net debt USD 8,682m, leverage 4.2x. FACILITIES: Revolving Credit Facility USD 100m to Cobalt Semicon Holdings Limited; Revolving Credit Facility USD 250m to Cobalt Semicon India Private Limited; Revolving Credit Facility USD 20m to Cobalt Semicon Asia Holdings (Hong Kong) Limited. RATING: internal rating A. KEY RISKS: key-person dependency; regulatory change. RECOMMENDATION: Approve renewal with tightened covenants with leverage covenant at 5.2x.\", \"about\": \"Cobalt Semicon Group\", \"author\": \"Mei Chen\", \"attendees\": []}",
    "is_error": false,
    "ms": 0.3
+  },
+  {
+   "role": "assistant",
+   "text": "**I cannot find any connection between Cobalt Semicon and Riverside Polymers in the documents I can access.**\n\nI can only search unstructured documents. I have no access to payments data, which is where supplier relationships would show up. I also have no access to legal-entity ownership data or a client knowledge graph, which would show shared directors, former employees or joint ventures.\n\n**What I checked**\n- Cobalt Semicon call reports, credit paper, deal tombstones and news. None of them mention Riverside Polymers [CR0011] [CR0012] [CR0013] [CR0014] [CP003] [D0050] [D0051] [D0082] [D0083] [EV027].\n- The credit paper names only Cobalt Semicon's own facilities and borrowing entities. It lists no suppliers or related parties [CP003].\n- A search filtered to Riverside Polymers returned no documents. An unfiltered search for Riverside Polymers found nothing relevant.\n\n**Suggestion:** check payments flows and director or ownership records in the structured systems to confirm or rule out a link.\n\nITEMS: NONE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:09:53"
+ "status": "done",
+ "started": "2026-11-30T12:09:53",
+ "finished": "2026-11-30T12:10:12",
+ "parsed": [],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 1,
+  "exact": false,
+  "truth": [
+   "FORMER_EMPLOYEE: Leila Santos"
+  ]
+ }
 }
