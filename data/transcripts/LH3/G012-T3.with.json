@@ -46,8 +46,33 @@
    "content": "{\"client\": \"Lotusbay Hospitality Group\", \"group_id\": \"G012\", \"as_of\": \"2026-11-15\", \"contacts\": [{\"contact_id\": \"C0063\", \"name\": \"Wei Ho\", \"title\": \"Group CFO\", \"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"touchpoints\": 8, \"last_touchpoint\": \"2026-02-17\", \"bankers\": [[\"James Okafor\", 6, \"2026-02-17\"], [\"Laura Pereira\", 2, \"2025-10-18\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0064\", \"name\": \"Zara Gupta\", \"title\": \"Group Treasurer\", \"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"touchpoints\": 3, \"last_touchpoint\": \"2026-09-25\", \"bankers\": [[\"James Okafor\", 3, \"2026-09-25\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0065\", \"name\": \"Rina Chen\", \"title\": \"CEO\", \"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"touchpoints\": 3, \"last_touchpoint\": \"2025-12-10\", \"bankers\": [[\"James Okafor\", 3, \"2025-12-10\"]], \"prior_employers\": [\"Quantafin Software\"], \"board_seats\": []}, {\"contact_id\": \"C0066\", \"name\": \"Wei Gupta\", \"title\": \"Finance Director, Australia\", \"entity\": \"Lotusbay Hospitality Pty Ltd\", \"touchpoints\": 7, \"last_touchpoint\": \"2026-03-20\", \"bankers\": [[\"James Okafor\", 4, \"2026-02-24\"], [\"Laura Pereira\", 3, \"2026-03-20\"]], \"prior_employers\": [], \"board_seats\": []}, {\"contact_id\": \"C0067\", \"name\": \"Chloe Kaur\", \"title\": \"Finance Director, India\", \"entity\": \"Lotusbay Hospitality India Private Limited\", \"touchpoints\": 6, \"last_touchpoint\": \"2026-09-03\", \"bankers\": [[\"James Okafor\", 5, \"2025-10-30\"], [\"Laura Pereira\", 1, \"2026-09-03\"]], \"prior_employers\": [], \"board_seats\": []}], \"not_met_in_window\": [{\"contact_id\": \"C0063\", \"name\": \"Wei Ho\", \"title\": \"Group CFO\", \"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"last_touchpoint\": \"2026-02-17\", \"last_banker\": \"James Okafor\"}, {\"contact_id\": \"C0065\", \"name\": \"Rina Chen\", \"title\": \"CEO\", \"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"last_touchpoint\": \"2025-12-10\", \"last_banker\": \"James Okafor\"}, {\"contact_id\": \"C0066\", \"name\": \"Wei Gupta\", \"title\": \"Finance Director, Australia\", \"entity\": \"Lotusbay Hospitality Pty Ltd\", \"last_touchpoint\": \"2026-03-20\", \"last_banker\": \"Laura Pereira\"}], \"entities_by_product\": {\"CASH_MGMT\": [{\"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"country\": \"TH\", \"since\": \"2019-09-15\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"since\": \"2020-12-04\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Lotusbay Hospitality Pty Ltd\", \"country\": \"AU\", \"since\": \"2023-04-22\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Lotusbay Hospitality Inc.\", \"country\": \"US\", \"since\": \"2023-07-08\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Lotusbay Hospitality (Shanghai) Co., Ltd\", \"country\": \"CN\", \"since\": \"2024-01-03\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Lotusbay Hospitality UK Limited\", \"country\": \"GB\", \"since\": \"2019-08-14\", \"coverage_banker\": \"James Okafor\"}], \"LIQUIDITY\": [{\"entity\": \"Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"since\": \"2025-04-04\", \"coverage_banker\": \"James Okafor\"}], \"RCF\": [{\"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"country\": \"TH\", \"since\": \"2022-03-21\", \"coverage_banker\": \"James Okafor\"}, {\"entity\": \"Lotusbay Hospitality KK\", \"country\": \"JP\", \"since\": \"2025-06-02\", \"coverage_banker\": \"James Okafor\"}]}}",
    "is_error": false,
    "ms": 0.3
+  },
+  {
+   "role": "assistant",
+   "text": "**We have not met three of the five contacts at Lotusbay Hospitality Group [G012] in the last 6 months** (since about 2026-05-16, as of 2026-11-15).\n\n| Contact | Title | Entity | Last met | Last banker |\n|---|---|---|---|---|\n| Wei Ho [C0063] | Group CFO | Lotusbay Hospitality (Thailand) Co., Ltd | 2026-02-17 | James Okafor |\n| Wei Gupta [C0066] | Finance Director, Australia | Lotusbay Hospitality Pty Ltd | 2026-03-20 | Laura Pereira |\n| Rina Chen [C0065] | CEO | Lotusbay Hospitality (Thailand) Co., Ltd | 2025-12-10 | James Okafor |\n\n- **Met within the window:**\n  - Zara Gupta [C0064], Group Treasurer: last met 2026-09-25 by James Okafor.\n  - Chloe Kaur [C0067], Finance Director, India: last met 2026-09-03 by Laura Pereira.\n- **Context:** the uncovered contacts include both the CEO and the Group CFO. Rina Chen previously worked at Quantafin Software.\n\n**Suggested next step:** James Okafor should set up CEO and CFO meetings at the Thailand entity, and Laura Pereira should re-engage Wei Gupta in Australia.\n\nITEMS: Wei Ho | Rina Chen | Wei Gupta",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:30"
+ "status": "done",
+ "started": "2026-11-30T12:10:30",
+ "finished": "2026-11-30T12:10:40",
+ "parsed": [
+  "Wei Ho",
+  "Rina Chen",
+  "Wei Gupta"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Rina Chen",
+   "Wei Gupta",
+   "Wei Ho"
+  ]
+ }
 }

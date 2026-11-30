@@ -63,8 +63,33 @@
    "content": "{\"event\": {\"event_id\": \"EV049\", \"group_id\": \"G008\", \"date\": \"2026-10-06\", \"event_type\": \"NEW_SUBSIDIARY\", \"headline\": \"Harbourline Retail Group incorporates new subsidiary in Germany\", \"country\": \"DE\", \"amount_usd\": 100000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"rule\": \"New entity needs operating accounts\", \"condition\": \"no_tb_presence_in_country\", \"evidence\": \"no operating account with us in Germany\"}, {\"product_code\": \"VIRTUAL_ACCT\", \"product\": \"Virtual Accounts\", \"family\": \"TB\", \"rule\": \"Extend group VA structure\", \"condition\": \"has_cash_mgmt_elsewhere\", \"evidence\": \"group already uses our cash management\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
    "is_error": false,
    "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** For Harbourline Retail Group [G008], pitch **DCM** first (for the refinancing the client has said it plans), then **Supply Chain Finance**, then **Cash Management** for the new German subsidiary. The RCF is suppressed by the credit gate.\n\n**1. DCM - Debt Capital Markets (Bonds) (GB), score 0.40**\n- **Client intent (call report):** [CR0039] (2026-10-09): \"Treasury is preparing a refinancing plan; they want to tap the debt capital markets in H1.\"\n- **Wallet:** the GB wallet is USD 19.4m and our share is 22.8%.\n- **Caveat:** leverage is 3.8x, so frame this as refinancing, not new leverage, and confirm with Credit (see the credit gate below).\n\n**2. SCF - Supply Chain Finance (TB), score 0.30**\n- **Payments:** 6 suppliers are each paid at least USD 10m/yr, USD 166m in total. The largest are Harrowgate Steel Trading (USD 38.2m), Ember Coal Trading (USD 37.2m) and Sakuraden Precision (USD 36.1m) [X003, X021, X004, X022, X010, X018].\n- The client has no SCF programme with us.\n- **Wallet:** the TB wallet is USD 11.8m and our share is only about 5%.\n\n**3. CASH_MGMT - Cash Management & Operating Accounts (TB): event-driven**\n- **Event:** the client incorporated a new subsidiary in Germany on 2026-10-06 [EV049]. The playbook says a new entity needs operating accounts, and the client has no operating account with us in Germany.\n- The same event also supports **VIRTUAL_ACCT**: the playbook suggests extending the group's virtual-account structure because the group already uses our cash management. Virtual Accounts also has a TB wallet-gap signal (score 0.16), so offer it as an add-on.\n\n**Suppressed and other items**\n- **RCF:** suppressed by the CREDIT_GATE because leverage is 3.8x, at or above the 3.5x limit, so no new leverage products. Open pipeline [OP011] at stage Qualified should be put on hold or reviewed.\n- **IRS_HEDGE:** the client has a term loan with us and no rate hedge, but the score is low (0.09).\n- **Other events:** entry into Mexico [EV002] and the acquisition of Coralbay Resorts for USD 1,200m [EV032].\n\n**Suggested next step:** Ask the DCM desk to prepare a refinancing discussion for H1, and offer German operating accounts together with an SCF proposal on the next treasury call.\n\nRECOMMENDED: DCM, SCF, CASH_MGMT",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:24"
+ "status": "done",
+ "started": "2026-11-30T12:10:24",
+ "finished": "2026-11-30T12:10:43",
+ "parsed": [
+  "DCM",
+  "SCF",
+  "CASH_MGMT"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 1,
+  "fn": 0,
+  "hits": 2,
+  "truth": [
+   "DCM",
+   "SCF"
+  ],
+  "declined_pushed": 0
+ }
 }

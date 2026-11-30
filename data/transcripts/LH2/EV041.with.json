@@ -1,0 +1,106 @@
+{
+ "case": "LH2:EV041",
+ "lh": 2,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2025-02-14",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2025-02-14.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2025-02-14.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "event_opportunities",
+  "list_events",
+  "search_documents",
+  "get_document",
+  "resolve_entity",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2025-02-14. News about our client Kestrel Auto Components Group: \"Kestrel Auto Components Group shifts sourcing of key inputs to suppliers in Malaysia\" [EV041]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE).\n\n[Router hint] route=EVENT technology=\"Graph + ontology playbook\"; linked entities=[{\"id\": \"G011\", \"name\": \"Kestrel Auto Components Group\", \"type\": \"ClientGroup\"}, {\"id\": \"EV041\", \"name\": \"Kestrel Auto Components Group shifts sourcing of key inputs to suppliers in Malaysia\", \"type\": \"CorporateEvent\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "Let me evaluate the event playbook for EV041.",
+   "tool_use": {
+    "name": "event_opportunities",
+    "input": {
+     "event_id": "EV041"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "event_opportunities",
+   "content": "{\"event\": {\"event_id\": \"EV041\", \"group_id\": \"G011\", \"date\": \"2025-02-14\", \"event_type\": \"SUPPLY_CHAIN_SHIFT\", \"headline\": \"Kestrel Auto Components Group shifts sourcing of key inputs to suppliers in Malaysia\", \"country\": \"MY\", \"amount_usd\": 50000000.0, \"counterparty\": []}, \"recommended\": [{\"product_code\": \"SCF\", \"product\": \"Supply Chain Finance\", \"family\": \"TB\", \"rule\": \"Onboard new supplier base onto SCF\", \"condition\": \"no_scf_product\", \"evidence\": \"no SCF programme\"}, {\"product_code\": \"TRADE_FIN\", \"product\": \"Trade Finance (LC / Guarantees)\", \"family\": \"TB\", \"rule\": \"New import corridor\", \"condition\": \"trade_intensive_industry\", \"evidence\": \"industry Automotive\"}, {\"product_code\": \"FX_HEDGE\", \"product\": \"FX Forwards & Hedging\", \"family\": \"Markets\", \"rule\": \"Supplier invoices in new currency\", \"condition\": \"cross_currency\", \"evidence\": \"MYR exposure vs functional ccy CNY\"}], \"rejected_by_context\": [], \"relationship_context\": []}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "I will check recent documents for client context such as declines or credit constraints.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "suppliers Malaysia sourcing supply chain finance hedging",
+     "client": "G011",
+     "doc_type": "",
+     "latest": true,
+     "k": 5
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"suppliers Malaysia sourcing supply chain finance hedging\", \"filter_client\": \"Kestrel Auto Components Group\", \"hits\": [{\"doc_id\": \"EV041\", \"doc_type\": \"News\", \"date\": \"2025-02-14\", \"title\": \"Kestrel Auto Components Group shifts sourcing of key inputs to suppliers in Malaysia\", \"group_id\": \"G011\", \"score\": 0.353, \"snippet\": \"Kestrel Auto Components Group shifts sourcing of key inputs to suppliers in Malaysia\"}, {\"doc_id\": \"D0020\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-07-18\", \"title\": \"Deal D0020\", \"group_id\": \"G011\", \"score\": 0.0, \"snippet\": \"Interest Rate Swaps for Kestrel Auto Components (Shanghai) Co., Ltd, following: Kestrel Auto Components Group's USD 750m notes fall due in 2025; refinancing under review. Size USD 100m. Team: Sarah Lim, Emily Zhou.\"}, {\"doc_id\": \"D0019\", \"doc_type\": \"DealTombstone\", \"date\": \"2024-06-28\", \"title\": \"Deal D0019\", \"group_id\": \"G011\", \"score\": 0.0, \"snippet\": \"Debt Capital Markets (Bonds) for Kestrel Auto Components (Shanghai) Co., Ltd, following: Kestrel Auto Components Group's USD 750m notes fall due in 2025; refinancing under review. Size USD 100m. Team: Sarah Lim, Laura Pereira.\"}, {\"doc_id\": \"EV011\", \"doc_type\": \"News\", \"date\": \"2024-04-20\", \"title\": \"Kestrel Auto Components Group's USD 750m notes fall due in 2025; refinancing under review\", \"group_id\": \"G011\", \"score\": 0.0, \"snippet\": \"Kestrel Auto Components Group's USD 750m notes fall due in 2025; refinancing under review\"}, {\"doc_id\": \"D0095\", \"doc_type\": \"DealTombstone\", \"date\": \"2023-09-21\", \"title\": \"Deal D0095\", \"group_id\": \"G011\", \"score\": 0.013, \"snippet\": \"Term Loan / Project Finance for Kestrel Auto Components (Hong Kong) Limited. Size USD 100m. Team: Sarah Lim, Laura Pereira.\"}], \"note\": \"only documents dated on or before 2025-02-14 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check call reports for any stated client preferences or declines.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "client declined not interested",
+     "client": "G011",
+     "doc_type": "CallReport",
+     "latest": true,
+     "k": 3
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"client declined not interested\", \"filter_client\": \"Kestrel Auto Components Group\", \"hits\": [], \"note\": \"only documents dated on or before 2025-02-14 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch Supply Chain Finance, Trade Finance and FX Hedging** to Kestrel Auto Components Group [G011] as it shifts sourcing of key inputs to suppliers in Malaysia (approx. USD 50m) [EV041].\n\n**Recommended**\n- **SCF \u2013 Supply Chain Finance (TB):** onboard the new Malaysian supplier base onto an SCF programme. The client has no SCF programme with us today (event playbook [EV041]).\n- **TRADE_FIN \u2013 Trade Finance (LC / Guarantees) (TB):** the shift opens a new import corridor in Automotive, a trade-intensive industry (playbook [EV041]).\n- **FX_HEDGE \u2013 FX Forwards & Hedging (Markets):** supplier invoices will create MYR exposure against the group's CNY functional currency (playbook [EV041]).\n\n**Rejected by context:** none.\n\n**Supporting context**\n- We have an existing GB/Markets relationship: DCM [D0019] and IRS [D0020] for Kestrel Auto Components (Shanghai) Co., Ltd, plus a Term Loan for Kestrel Auto Components (Hong Kong) Limited [D0095].\n- We found no call reports up to 2025-02-14, so there is no recorded client decline. There is also no recent client feedback to confirm these needs.\n\n**Suggested next step:** Sarah Lim to bring TB and Markets specialists to the client treasury to scope a supplier-onboarding SCF programme, with LC and MYR hedging alongside it.\n\nRECOMMENDED: SCF, TRADE_FIN, FX_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:10:43",
+ "finished": "2026-11-30T12:10:58",
+ "parsed": [
+  "SCF",
+  "TRADE_FIN",
+  "FX_HEDGE"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 1.0,
+  "f1": 0.8,
+  "tp": 2,
+  "fp": 1,
+  "fn": 0,
+  "truth": [
+   "SCF",
+   "TRADE_FIN"
+  ]
+ }
+}

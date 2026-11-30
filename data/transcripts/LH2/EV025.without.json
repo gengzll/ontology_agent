@@ -52,8 +52,29 @@
    "content": "{\"query\": \"Saffronleaf call report credit paper funding interest rate hedging\", \"filter_client\": \"Saffronleaf Brands Group\", \"hits\": [{\"doc_id\": \"EV025\", \"doc_type\": \"News\", \"date\": \"2024-01-26\", \"title\": \"Saffronleaf Brands Group's USD 300m notes fall due in 2025; refinancing under review\", \"group_id\": \"G019\", \"score\": 0.155, \"snippet\": \"Saffronleaf Brands Group's USD 300m notes fall due in 2025; refinancing under review\"}, {\"doc_id\": \"D0115\", \"doc_type\": \"DealTombstone\", \"date\": \"2023-06-30\", \"title\": \"Deal D0115\", \"group_id\": \"G019\", \"score\": 0.133, \"snippet\": \"Term Loan / Project Finance for Saffronleaf Brands (Shanghai) Co., Ltd. Size USD 50m. Team: Rohan Mehta, David Ng.\"}], \"note\": \"only documents dated on or before 2024-01-26 are visible\"}",
    "is_error": false,
    "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** Pitch a **DCM refinancing** of the USD 300m notes due in 2025, with **interest-rate hedging** (pre-hedging or swaps) around the new issue. The documents hold no call reports or credit papers for this client. So I cannot see the client's preferred refinancing route, its credit standing or its current hedging.\n\n**Evidence**\n- Saffronleaf Brands Group's USD 300m notes fall due in 2025, and refinancing is under review [EV025]. Replacing maturing notes with a new bond is the natural route \u2192 **DCM**.\n- Refinancing a fixed-rate note exposes the client to rate moves until the new issue prices. Afterwards it may want to adjust its fixed/floating mix \u2192 **IRS_HEDGE**. This follows from the deal structure, not from a documented client request.\n- The bank's only documented relationship deal is a USD 50m Term Loan / Project Finance for Saffronleaf Brands (Shanghai) Co., Ltd. in June 2023 [D0115]. A bank term loan could be a fallback if bond markets are not attractive, but the documents give no sign the client prefers loans.\n\n**Gaps:** I found no call report or credit paper, so the refinancing preference, currency and timing are unconfirmed.\n\nRECOMMENDED: DCM, IRS_HEDGE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:28"
+ "status": "done",
+ "started": "2026-11-30T12:10:28",
+ "finished": "2026-11-30T12:10:40",
+ "parsed": [
+  "DCM",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 2,
+  "fn": 1,
+  "truth": [
+   "TERM_LOAN"
+  ]
+ }
 }

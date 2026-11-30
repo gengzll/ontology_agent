@@ -55,8 +55,30 @@
    "content": "{\"query\": \"refinancing bond notes interest rate hedging\", \"filter_client\": \"Kestrel Auto Components Group\", \"hits\": [], \"note\": \"only documents dated on or before 2024-04-20 are visible\"}",
    "is_error": false,
    "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Pitch a bond refinancing (DCM) with a rates hedge (IRS_HEDGE) for Kestrel Auto Components Group [G011]. A term loan does not fit.**\n\nEvent [EV011] (2024-04-20, BOND_MATURITY, CN): USD 750m of notes fall due in 2025 and refinancing is under review.\n\n**Recommended**\n- **DCM - Debt Capital Markets (GB).** The playbook rule is \"IG issuer can refinance in bond market\". The group's internal rating is BBB+ (investment grade), so it can term out the USD 750m maturity with a new bond.\n- **IRS_HEDGE - Interest Rate Swaps (Markets).** The playbook rule is \"New debt with no rates hedging in place\". The group holds no IRS hedge, so the new issuance creates a rates-hedging need (pre-hedge or swap).\n\n**Rejected by context**\n- **TERM_LOAN.** The playbook route \"Sub-IG: refinance via loan market\" only applies to sub-investment-grade issuers. The client is rated BBB+, so a bond refinancing is the better fit.\n\n**Caveat:** I found no call reports for [G011] on or before 2024-04-20, so there is no client statement either supporting or declining these products.\n\n**Suggested next step:** Arrange a refinancing discussion with the Treasurer. Present DCM issuance options together with an IRS pre-hedge.\n\nRECOMMENDED: DCM, IRS_HEDGE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:26"
+ "status": "done",
+ "started": "2026-11-30T12:10:26",
+ "finished": "2026-11-30T12:10:39",
+ "parsed": [
+  "DCM",
+  "IRS_HEDGE"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "truth": [
+   "DCM",
+   "IRS_HEDGE"
+  ]
+ }
 }

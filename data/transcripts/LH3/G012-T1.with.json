@@ -1,0 +1,83 @@
+{
+ "case": "LH3:G012-T1",
+ "lh": 3,
+ "arm": "with",
+ "driver": "claude-session",
+ "as_of": "2026-11-15",
+ "system": "You are the Frontline Client Intelligence agent for a Corporate & Investment Bank (CIB).\nYou answer banker questions by querying a shared CIB client ontology + knowledge graph through tools.\nAll data is synthetic demo data; today's date is 2026-11-15.\n\nOntology classes: Organization, ClientGroup, LegalEntity, ExternalCompany, Person, Contact, Banker, Product, Industry, Country, Currency, WalletEstimate, Opportunity, Deal, CorporateEvent, Document, CallReport, CreditPaper, Interaction, Intent\nOntology relations: BELONGS_TO_GROUP(LegalEntity->ClientGroup); SUBSIDIARY_OF(LegalEntity->LegalEntity); INCORPORATED_IN(LegalEntity/ExternalCompany->Country); IN_INDUSTRY(ClientGroup/ExternalCompany->Industry); HAS_CURRENCY(Country->Currency); HOLDS(LegalEntity->Product); PAYS(LegalEntity->LegalEntity/ExternalCompany); COVERS(Banker->ClientGroup); WORKS_AT(Contact->LegalEntity/ExternalCompany); PREVIOUSLY_WORKED_AT(Contact->LegalEntity/ExternalCompany); DIRECTOR_OF(Contact->LegalEntity/ExternalCompany); JV_PARTNER_WITH(LegalEntity/ExternalCompany->LegalEntity/ExternalCompany); HAS_WALLET(ClientGroup->WalletEstimate); HAS_OPPORTUNITY(ClientGroup->Opportunity); FOR_PRODUCT(Opportunity/Deal->Product); OWNED_BY(Opportunity->Banker); EXECUTED_FOR(Deal->LegalEntity); DEAL_TEAM(Deal->Banker); DEAL_COUNTERPARTY(Deal->LegalEntity/ExternalCompany); ORIGINATED_FROM(Deal/Opportunity->CorporateEvent); AFFECTS(CorporateEvent->ClientGroup/LegalEntity); INVOLVES(CorporateEvent->LegalEntity/ExternalCompany); IN_COUNTRY(CorporateEvent->Country); ABOUT(Document/Interaction->ClientGroup); AUTHORED_BY(Document->Banker); ATTENDEE(CallReport->Contact); MENTIONS(Document->Product/Country/Organization/Intent); WITH_CONTACT(Interaction->Contact); BY_BANKER(Interaction->Banker); EXPRESSES(CallReport->Intent); SUPPLIER_OF(LegalEntity/ExternalCompany->ClientGroup); ULTIMATE_PARENT(LegalEntity->LegalEntity); TRADES_WITH(ClientGroup->ClientGroup)\nProduct families: GB (Global Banking), TB (Transaction Banking), Markets.\n\nPick the cheapest technology that can answer reliably (routing table):\n- DOC_SEARCH: Search / vector RAG - e.g. \"Find the latest call report\"\n- DOC_SUMMARY: LLM + RAG - e.g. \"Summarise this credit paper\"\n- METRIC: SQL / semantic layer - e.g. \"What's Client X's revenue?\"\n- HOLDINGS: SQL / graph - e.g. \"What products does Client X have?\"\n- OPPORTUNITY: Graph + analytics + LLM - e.g. \"What opportunity is implied by Client X's subsidiaries, flows, wallet and recent events?\"\n- CONNECTION: Graph - e.g. \"How are Client A and Company B connected?\"\n- SIMILAR_DEALS: GraphRAG - e.g. \"What similar deals have we executed for related clients?\"\n- PORTFOLIO: Graph + analytics + agent - e.g. \"What changed across my portfolio and what should I do?\"\n- RELATIONSHIP: Graph (multi-hop) - e.g. \"Which contacts at Client X have we not met in 6 months?\"\n- EVENT: Graph + ontology playbook - e.g. \"What opportunities does event EV012 imply?\"\n\nRules:\n- Ground every statement in tool output. Never invent numbers, names, deals or dates.\n- Cite graph node ids in square brackets, e.g. [G001], [CR0012], [EV043], [D0021].\n- For opportunity questions, combine sources (ownership, payments, holdings, wallet, pipeline, call reports,\n  events) and say which sources support each recommendation; mention anything suppressed (client declined,\n  credit gate) and why.\n- For connection questions, give each path explicitly (A -REL-> X -REL-> B) and rank direct before indirect.\n- If an entity cannot be resolved, say so and suggest the closest matches.\n- Answer in the language of the question. Be concise: a short answer first, then evidence bullets,\n  then one 'Suggested next step' line where relevant. Use Markdown.\n- Never use information dated after 2026-11-15.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "resolve_entity",
+  "get_client_profile",
+  "get_product_holdings",
+  "query_metric",
+  "sql_schema",
+  "run_sql",
+  "search_documents",
+  "get_document",
+  "cross_sell_signals",
+  "list_events",
+  "event_opportunities",
+  "find_connections",
+  "related_parties_and_deals",
+  "portfolio_changes",
+  "relationship_coverage",
+  "graph_neighbourhood",
+  "ontology_schema"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Which legal entities of Lotusbay Hospitality hold cash management with us?\n\nFinish with one line: ITEMS: <legal entity name> | <legal entity name> | ...  (ITEMS: NONE if none)\n\n[Router hint] route=RELATIONSHIP technology=\"Graph (multi-hop)\"; linked entities=[{\"id\": \"G012\", \"name\": \"Lotusbay Hospitality Group\", \"type\": \"ClientGroup\"}]"
+  },
+  {
+   "role": "assistant",
+   "text": "I will pull product holdings per legal entity for Lotusbay Hospitality.",
+   "tool_use": {
+    "name": "get_product_holdings",
+    "input": {
+     "client": "G012"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_product_holdings",
+   "content": "{\"client\": \"Lotusbay Hospitality Group\", \"group_id\": \"G012\", \"holdings\": [{\"entity_id\": \"E0074\", \"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"country\": \"TH\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2019-09-15\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0074\", \"entity\": \"Lotusbay Hospitality (Thailand) Co., Ltd\", \"country\": \"TH\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2022-03-21\", \"limit_usd\": 400000000.0}, {\"entity_id\": \"E0075\", \"entity\": \"Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2020-12-04\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0075\", \"entity\": \"Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd\", \"country\": \"SG\", \"product_code\": \"LIQUIDITY\", \"product\": \"Liquidity Management / Cash Pooling\", \"family\": \"TB\", \"since\": \"2025-04-04\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0076\", \"entity\": \"Lotusbay Hospitality Pty Ltd\", \"country\": \"AU\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2023-04-22\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0078\", \"entity\": \"Lotusbay Hospitality KK\", \"country\": \"JP\", \"product_code\": \"RCF\", \"product\": \"Revolving Credit Facility\", \"family\": \"GB\", \"since\": \"2025-06-02\", \"limit_usd\": 100000000.0}, {\"entity_id\": \"E0079\", \"entity\": \"Lotusbay Hospitality Inc.\", \"country\": \"US\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2023-07-08\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0080\", \"entity\": \"Lotusbay Hospitality (Shanghai) Co., Ltd\", \"country\": \"CN\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2024-01-03\", \"limit_usd\": 0.0}, {\"entity_id\": \"E0081\", \"entity\": \"Lotusbay Hospitality UK Limited\", \"country\": \"GB\", \"product_code\": \"CASH_MGMT\", \"product\": \"Cash Management & Operating Accounts\", \"family\": \"TB\", \"since\": \"2019-08-14\", \"limit_usd\": 0.0}], \"sql\": \"SELECT e.name AS entity, e.country, h.product_code, h.since FROM holdings h JOIN legal_entities e ON e.entity_id=h.entity_id WHERE e.group_id=:gid ORDER BY e.name, h.product_code\", \"by_family\": {\"GB\": [\"Revolving Credit Facility\"], \"TB\": [\"Cash Management & Operating Accounts\", \"Liquidity Management / Cash Pooling\"], \"Markets\": []}}",
+   "is_error": false,
+   "ms": 49.5
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** 6 legal entities of Lotusbay Hospitality Group [G012] hold Cash Management & Operating Accounts (CASH_MGMT) with us.\n\n| Legal entity | Country | Since |\n|---|---|---|\n| Lotusbay Hospitality UK Limited [E0081] | GB | 2019-08-14 |\n| Lotusbay Hospitality (Thailand) Co., Ltd [E0074] | TH | 2019-09-15 |\n| Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd [E0075] | SG | 2020-12-04 |\n| Lotusbay Hospitality Pty Ltd [E0076] | AU | 2023-04-22 |\n| Lotusbay Hospitality Inc. [E0079] | US | 2023-07-08 |\n| Lotusbay Hospitality (Shanghai) Co., Ltd [E0080] | CN | 2024-01-03 |\n\n**Evidence**\n- Source: product holdings per legal entity (SQL over holdings and legal entities).\n- Lotusbay Hospitality KK [E0078] (JP) holds only an RCF and has **no** cash management with us.\n- Only the Singapore entity [E0075] also holds Liquidity Management / Cash Pooling (since 2025-04-04).\n\n**Suggested next step:** Pitch cash management to Lotusbay Hospitality KK [E0078], and consider extending cash pooling beyond [E0075] across the 6 CASH_MGMT entities.\n\nITEMS: Lotusbay Hospitality (Thailand) Co., Ltd | Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd | Lotusbay Hospitality Pty Ltd | Lotusbay Hospitality Inc. | Lotusbay Hospitality (Shanghai) Co., Ltd | Lotusbay Hospitality UK Limited",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:10:47",
+ "finished": "2026-11-30T12:10:55",
+ "parsed": [
+  "Lotusbay Hospitality (Thailand) Co., Ltd",
+  "Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd",
+  "Lotusbay Hospitality Pty Ltd",
+  "Lotusbay Hospitality Inc",
+  "Lotusbay Hospitality (Shanghai) Co., Ltd",
+  "Lotusbay Hospitality UK Limited"
+ ],
+ "score": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 6,
+  "fp": 0,
+  "fn": 0,
+  "exact": true,
+  "truth": [
+   "Lotusbay Hospitality (Shanghai) Co., Ltd",
+   "Lotusbay Hospitality (Thailand) Co., Ltd",
+   "Lotusbay Hospitality Asia Holdings (Singapore) Pte Ltd",
+   "Lotusbay Hospitality Inc.",
+   "Lotusbay Hospitality Pty Ltd",
+   "Lotusbay Hospitality UK Limited"
+  ]
+ }
+}

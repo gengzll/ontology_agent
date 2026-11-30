@@ -1,0 +1,83 @@
+{
+ "case": "LH2:EV026",
+ "lh": 2,
+ "arm": "without",
+ "driver": "claude-session",
+ "as_of": "2024-02-13",
+ "system": "You are Client Advisor, the bank's current GenAI assistant for frontline bankers in Corporate &\nInvestment Banking. You can search and read unstructured documents only: call reports, annual credit papers,\ndeal tombstones and news headlines. You have NO access to structured systems (payments, product holdings,\nCRM interaction logs, legal-entity ownership, wallet estimates, pipeline) and no client knowledge graph.\nAll data is synthetic demo data; today's date is 2024-02-13.\n\nRules:\n- Ground every statement in retrieved documents and cite document ids in square brackets, e.g. [CR0012].\n- If the documents do not contain the answer, say so plainly instead of guessing.\n- Be concise: a short answer first, then evidence bullets. Use Markdown.\n- Never use information dated after 2024-02-13.\n\nProduct catalogue (codes):\n- CASH_MGMT: Cash Management & Operating Accounts (TB)\n- LIQUIDITY: Liquidity Management / Cash Pooling (TB)\n- VIRTUAL_ACCT: Virtual Accounts (TB)\n- TRADE_FIN: Trade Finance (LC / Guarantees) (TB)\n- SCF: Supply Chain Finance (TB)\n- FX_HEDGE: FX Forwards & Hedging (Markets)\n- IRS_HEDGE: Interest Rate Swaps (Markets)\n- COMMODITY_HEDGE: Commodity Hedging (Markets)\n- CUSTODY: Custody & Securities Services (Markets)\n- RCF: Revolving Credit Facility (GB)\n- TERM_LOAN: Term Loan / Project Finance (GB)\n- DCM: Debt Capital Markets (Bonds) (GB)\n- ECM: Equity Capital Markets (IPO / Placement) (GB)\n- MNA: M&A Advisory (GB)\n- ACQ_FIN: Acquisition Finance (GB)",
+ "tools": [
+  "search_documents",
+  "get_document"
+ ],
+ "messages": [
+  {
+   "role": "user",
+   "content": "Today is 2024-02-13. News about our client Zephyrine Airways Group: \"Zephyrine Airways Group shifts sourcing of key inputs to suppliers in India\" [EV026]. Which GB / TB / Markets products should we pitch as a result? Only recommend products this client plausibly needs given its situation, and explain why.\n\nFinish with one line: RECOMMENDED: CODE, CODE, ...  (product codes from the catalogue, or RECOMMENDED: NONE)."
+  },
+  {
+   "role": "assistant",
+   "text": "Let me search the documents on Zephyrine Airways Group for context on the sourcing shift.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Zephyrine Airways suppliers India sourcing payments trade",
+     "client": "Zephyrine Airways Group",
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Zephyrine Airways suppliers India sourcing payments trade\", \"filter_client\": \"Zephyrine Airways Group\", \"hits\": [{\"doc_id\": \"EV026\", \"doc_type\": \"News\", \"date\": \"2024-02-13\", \"title\": \"Zephyrine Airways Group shifts sourcing of key inputs to suppliers in India\", \"group_id\": \"G026\", \"score\": 0.685, \"snippet\": \"Zephyrine Airways Group shifts sourcing of key inputs to suppliers in India\"}, {\"doc_id\": \"D0129\", \"doc_type\": \"DealTombstone\", \"date\": \"2023-09-28\", \"title\": \"Deal D0129\", \"group_id\": \"G026\", \"score\": 0.283, \"snippet\": \"Cash Management & Operating Accounts for Zephyrine Airways Holdings Limited. Size USD 50m. Team: Sarah Lim, Kevin Tan.\"}], \"note\": \"only documents dated on or before 2024-02-13 are visible\"}",
+   "is_error": false,
+   "ms": 1.6
+  },
+  {
+   "role": "assistant",
+   "text": "Let me check for recent call reports or credit papers on this client.",
+   "tool_use": {
+    "name": "search_documents",
+    "input": {
+     "query": "Zephyrine call report credit paper working capital FX fuel hedging",
+     "client": "G026",
+     "latest": true,
+     "k": 10
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "search_documents",
+   "content": "{\"query\": \"Zephyrine call report credit paper working capital FX fuel hedging\", \"filter_client\": \"Zephyrine Airways Group\", \"hits\": [{\"doc_id\": \"EV026\", \"doc_type\": \"News\", \"date\": \"2024-02-13\", \"title\": \"Zephyrine Airways Group shifts sourcing of key inputs to suppliers in India\", \"group_id\": \"G026\", \"score\": 0.169, \"snippet\": \"Zephyrine Airways Group shifts sourcing of key inputs to suppliers in India\"}, {\"doc_id\": \"D0129\", \"doc_type\": \"DealTombstone\", \"date\": \"2023-09-28\", \"title\": \"Deal D0129\", \"group_id\": \"G026\", \"score\": 0.13, \"snippet\": \"Cash Management & Operating Accounts for Zephyrine Airways Holdings Limited. Size USD 50m. Team: Sarah Lim, Kevin Tan.\"}], \"note\": \"only documents dated on or before 2024-02-13 are visible\"}",
+   "is_error": false,
+   "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**Short answer:** The shift of key input sourcing to Indian suppliers points to **Trade Finance** (LCs and guarantees for new cross-border suppliers), **Supply Chain Finance** for the new supplier base, and **FX hedging** of INR-linked purchase costs. The documents hold no call reports or credit papers for this client. So I cannot see the volumes, payment terms or current hedging.\n\n**Evidence**\n- Zephyrine Airways Group is shifting sourcing of key inputs to suppliers in India [EV026]. New cross-border supplier relationships often need payment security, such as LCs or guarantees \u2192 **TRADE_FIN**.\n- A new supplier base is a natural point to put supplier financing and payment-term optimisation in place \u2192 **SCF**.\n- Buying from India adds a currency exposure on input costs \u2192 **FX_HEDGE**.\n- The bank already provides Cash Management & Operating Accounts to Zephyrine Airways Holdings Limited (USD 50m, September 2023) [D0129]. Supplier payments to India could run through this existing relationship. I see no evidence of a need for a new cash-management product.\n\n**Gaps:** I found no call report or credit paper, so the size of the sourcing shift and the client's priorities are unconfirmed.\n\nRECOMMENDED: TRADE_FIN, SCF, FX_HEDGE",
+   "final": true
+  }
+ ],
+ "status": "done",
+ "started": "2026-11-30T12:10:41",
+ "finished": "2026-11-30T12:10:54",
+ "parsed": [
+  "TRADE_FIN",
+  "SCF",
+  "FX_HEDGE"
+ ],
+ "score": {
+  "precision": 0.667,
+  "recall": 0.667,
+  "f1": 0.667,
+  "tp": 2,
+  "fp": 1,
+  "fn": 1,
+  "truth": [
+   "FX_HEDGE",
+   "RCF",
+   "SCF"
+  ]
+ }
+}

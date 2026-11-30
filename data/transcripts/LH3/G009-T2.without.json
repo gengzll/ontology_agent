@@ -69,8 +69,45 @@
    "content": "{\"query\": \"Coralbay Resorts Ironwood Pharma joint venture\", \"filter_client\": null, \"hits\": [{\"doc_id\": \"EV032\", \"doc_type\": \"News\", \"date\": \"2025-03-25\", \"title\": \"Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m\", \"group_id\": \"G008\", \"score\": 0.436, \"snippet\": \"Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m\"}, {\"doc_id\": \"EV019\", \"doc_type\": \"News\", \"date\": \"2024-12-21\", \"title\": \"Granite Infrastructure Group agrees to acquire Coralbay Resorts (Indonesia) for USD 600m\", \"group_id\": \"G007\", \"score\": 0.426, \"snippet\": \"Granite Infrastructure Group agrees to acquire Coralbay Resorts (Indonesia) for USD 600m\"}, {\"doc_id\": \"EV043\", \"doc_type\": \"News\", \"date\": \"2026-09-25\", \"title\": \"Aurora Logistics Group agrees to acquire Coralbay Resorts (Indonesia) for USD 150m\", \"group_id\": \"G001\", \"score\": 0.418, \"snippet\": \"Aurora Logistics Group agrees to acquire Coralbay Resorts (Indonesia) for USD 150m\"}, {\"doc_id\": \"D0061\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-07-28\", \"title\": \"Deal D0061\", \"group_id\": \"G008\", \"score\": 0.405, \"snippet\": \"Cash Management & Operating Accounts for Harbourline Retail Holdings Limited, following: Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m. Counterparty: Coralbay Resorts. Size USD 20m. Team: Mei Chen, Kevin Tan.\"}, {\"doc_id\": \"D0060\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-05-30\", \"title\": \"Deal D0060\", \"group_id\": \"G008\", \"score\": 0.402, \"snippet\": \"M&A Advisory for Harbourline Retail Holdings Limited, following: Harbourline Retail Group agrees to acquire Coralbay Resorts (Indonesia) for USD 1,200m. Counterparty: Coralbay Resorts. Size USD 50m. Team: Mei Chen, Laura Pereira.\"}, {\"doc_id\": \"D0036\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-02-04\", \"title\": \"Deal D0036\", \"group_id\": \"G007\", \"score\": 0.393, \"snippet\": \"Cash Management & Operating Accounts for Granite Infrastructure India Private Limited, following: Granite Infrastructure Group agrees to acquire Coralbay Resorts (Indonesia) for USD 600m. Counterparty: Coralbay Resorts. Size USD 500m. Team: James Okafor, Kevin Tan.\"}, {\"doc_id\": \"D0035\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-02-04\", \"title\": \"Deal D0035\", \"group_id\": \"G007\", \"score\": 0.393, \"snippet\": \"FX Forwards & Hedging for Granite Infrastructure India Private Limited, following: Granite Infrastructure Group agrees to acquire Coralbay Resorts (Indonesia) for USD 600m. Counterparty: Coralbay Resorts. Size USD 100m. Team: James Okafor, Hiroshi Mori.\"}, {\"doc_id\": \"D0034\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-03-02\", \"title\": \"Deal D0034\", \"group_id\": \"G007\", \"score\": 0.392, \"snippet\": \"M&A Advisory for Granite Infrastructure India Private Limited, following: Granite Infrastructure Group agrees to acquire Coralbay Resorts (Indonesia) for USD 600m. Counterparty: Coralbay Resorts. Size USD 100m. Team: James Okafor, Laura Pereira.\"}, {\"doc_id\": \"D0027\", \"doc_type\": \"DealTombstone\", \"date\": \"2025-08-26\", \"title\": \"Deal D0027\", \"group_id\": \"G009\", \"score\": 0.377, \"snippet\": \"Cash Management & Operating Accounts for Ironwood Pharma India Private Limited, following: Ironwood Pharma Group announces entry into United Arab Emirates with new distribution hub. Size USD 250m. Team: Rohan Mehta, Kevin Tan.\"}, {\"doc_id\": \"CP009\", \"doc_type\": \"CreditPaper\", \"date\": \"2026-09-15\", \"title\": \"Annual credit review - Ironwood Pharma Group\", \"group_id\": \"G009\", \"score\": 0.375, \"snippet\": \"BORROWER: Ironwood Pharma Group (Healthcare & Pharma), headquartered in India. Group comprises 8 legal entities including Ironwood Pharma India Private Limited and Ironwood Pharma Inc.. FINANCIALS FY2025: revenue USD 7,189m, EBITDA USD 1,376m, net debt USD 2,100m, leverage 1.5x. FACILITIES: Revolving Credit Facility USD 400m to Ironwood Pharma India Private Limited; Term Loan / Project Finance USD\"}]}",
    "is_error": false,
    "ms": 0.4
+  },
+  {
+   "role": "assistant",
+   "text": "Let me read the Ironwood Pharma credit paper in case it names key counterparties or suppliers.",
+   "tool_use": {
+    "name": "get_document",
+    "input": {
+     "doc_id": "CP009"
+    }
+   }
+  },
+  {
+   "role": "tool",
+   "name": "get_document",
+   "content": "{\"doc_id\": \"CP009\", \"type\": \"CreditPaper\", \"title\": \"Annual credit review - Ironwood Pharma Group\", \"date\": \"2026-09-15\", \"text\": \"BORROWER: Ironwood Pharma Group (Healthcare & Pharma), headquartered in India. Group comprises 8 legal entities including Ironwood Pharma India Private Limited and Ironwood Pharma Inc.. FINANCIALS FY2025: revenue USD 7,189m, EBITDA USD 1,376m, net debt USD 2,100m, leverage 1.5x. FACILITIES: Revolving Credit Facility USD 400m to Ironwood Pharma India Private Limited; Term Loan / Project Finance USD 50m to Ironwood Pharma India Private Limited. RATING: internal rating A. KEY RISKS: execution risk on expansion; customer concentration. RECOMMENDATION: Approve renewal with leverage covenant at 3.5x.\", \"about\": \"Ironwood Pharma Group\", \"author\": \"Rohan Mehta\", \"attendees\": []}",
+   "is_error": false,
+   "ms": 0.2
+  },
+  {
+   "role": "assistant",
+   "text": "I could not establish a direct connection between Ironwood Pharma Group and Coralbay Resorts from the documents available to me. I have no access to payments data, legal-entity ownership or a client knowledge graph. Supplier links, shared directors, former employees and JVs are normally found in those sources, so a connection may exist that I cannot see.\n\n**What the documents show:**\n- No Ironwood Pharma call report, credit paper, deal tombstone or news item mentions Coralbay Resorts [CR0040, CR0041, CR0042, CR0043, CR0044, CP009, D0027, D0028, D0093, EV015].\n- Searching with Coralbay Resorts as the client returned no documents.\n- Coralbay Resorts appears only as an acquisition target of other groups: Harbourline Retail [EV032, D0060, D0061], Granite Infrastructure [EV019, D0034, D0035, D0036] and Aurora Logistics [EV043]. None of these involve Ironwood Pharma.\n\nITEMS: NONE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:25"
+ "status": "done",
+ "started": "2026-11-30T12:10:25",
+ "finished": "2026-11-30T12:10:44",
+ "parsed": [],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 2,
+  "exact": false,
+  "truth": [
+   "FORMER_EMPLOYEE: Arjun Reddy",
+   "SUPPLIER: Ironwood Pharma Asia Holdings (Singapore) Pte Ltd"
+  ]
+ }
 }

@@ -55,8 +55,24 @@
    "content": "{\"query\": \"CFO financing needs plans\", \"filter_client\": \"Dragonfly Renewables Group\", \"hits\": [], \"note\": \"only documents dated on or before 2025-01-28 are visible\"}",
    "is_error": false,
    "ms": 0.1
+  },
+  {
+   "role": "assistant",
+   "text": "**No product pitch is warranted.** A new Group CFO at Dragonfly Renewables Group [G004] [EV040] is a management change. It calls for relationship action, not a product sale.\n\n**Evidence**\n- The event playbook for MGMT_CHANGE gives only one recommendation: *brief and meet the new executive*. It recommends no GB, TB or Markets product, and nothing was rejected by context [EV040].\n- No call reports dated on or before 2025-01-28 were found for the client, so nothing points to an open product need.\n- Relationship context: the new Group CFO, Kenji Silva, was previously Group Treasurer at Tidewell Shipping Holdings Limited. Anna Schmidt has 10 touchpoints at that client.\n\n**Suggested next step:** ask Anna Schmidt for a warm introduction to Kenji Silva. Use an introductory meeting to understand his priorities before pitching any products.\n\nRECOMMENDED: NONE",
+   "final": true
   }
  ],
- "status": "running",
- "started": "2026-11-30T12:10:31"
+ "status": "done",
+ "started": "2026-11-30T12:10:31",
+ "finished": "2026-11-30T12:10:42",
+ "parsed": [],
+ "score": {
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0,
+  "truth": []
+ }
 }
