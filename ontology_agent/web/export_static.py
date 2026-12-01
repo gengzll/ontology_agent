@@ -32,7 +32,10 @@ SHIM = r"""<script>
 /* Static snapshot: serve the demo's /api/* calls from precomputed JSON files. */
 {
   const cache = {};
-  const J = name => cache[name] || (cache[name] = window.__realFetch("static/" + name).then(r => r.json()));
+  const J = name => cache[name] || (cache[name] = (() => {
+    const el = document.getElementById("data:" + name);  // single-file build: data embedded in the page
+    return el ? Promise.resolve(JSON.parse(el.textContent)) : window.__realFetch("static/" + name).then(r => r.json());
+  })());
   window.__realFetch = window.fetch.bind(window);
   const norm = s => String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
   const toks = s => new Set(norm(s).split(/[^a-z0-9一-鿿]+/).filter(t => t.length > 1));
@@ -192,6 +195,25 @@ def export(out: Path) -> dict:
     return {"questions": len(answers), "files": sizes}
 
 
+def export_single_file(target: Path, workdir: Path | None = None) -> dict:
+    """One self-contained HTML file: every JSON dataset is embedded, so it opens straight from disk (file://)."""
+    work = workdir or ROOT / "dist" / "static_demo"
+    export(work)
+    html = (work / "index.html").read_text()
+    blocks = []
+    for f in sorted((work / "static").glob("*.json")):
+        data = f.read_text().replace("</", "<\\/")  # keep '</script>' inside data from closing the tag
+        blocks.append(f'<script type="application/json" id="data:{f.name}">{data}</script>')
+    html = html.replace("<script>\n/* Static snapshot", "\n".join(blocks) + "\n<script>\n/* Static snapshot", 1)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html)
+    return {"file": str(target), "size_mb": round(target.stat().st_size / 1e6, 1)}
+
+
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "static_demo"
-    print(json.dumps(export(target), indent=2))
+    if len(sys.argv) > 1 and sys.argv[1] == "--single-file":
+        out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "demo_offline.html"
+        print(json.dumps(export_single_file(out), indent=2))
+    else:
+        target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "static_demo"
+        print(json.dumps(export(target), indent=2))

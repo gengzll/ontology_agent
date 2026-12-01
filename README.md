@@ -10,6 +10,8 @@ Demo 里的数据全部是合成的，公司和人名均为虚构。需求提到
 
 ## 1. 快速开始
 
+**最简单的方式：** 直接双击仓库根目录的 **`demo_offline.html`**，用浏览器打开即可，不需要 Python，也不需要启动服务。数据都嵌在这个文件里，大约 7.7 MB。它和在线版的功能一样：问答页只能问预先算好的问题，其他标签页的内容（包括 142 个案例的 Agent 循环记录）都是完整的。如果改了代码或数据，用 `python -m ontology_agent.web.export_static --single-file` 重新生成这个文件。
+
 ```bash
 # 核心功能只依赖 Python 3.10+ 标准库
 python -m ontology_agent serve            # 打开 http://127.0.0.1:8000
