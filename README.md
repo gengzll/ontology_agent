@@ -4,6 +4,8 @@
 
 Demo 里的数据全部是合成的，公司和人名均为虚构。需求提到的每一类数据都有对应的合成数据，三个 lighthouse 实验和 8 类问题的路由也都已实现，可以直接运行。
 
+English stakeholder brief (hypothesis, ontology, each UI tab, three lighthouses): [`docs/DEMO_BRIEF.md`](docs/DEMO_BRIEF.md).
+
 ![architecture](https://img.shields.io/badge/python-3.10%2B-blue) ![deps](https://img.shields.io/badge/core%20deps-none-green)
 
 ---
