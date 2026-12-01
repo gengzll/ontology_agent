@@ -58,9 +58,9 @@ flowchart LR
 
 | 层 | 文件 | 说明 |
 |---|---|---|
-| 本体 | `ontology_agent/ontology.py`, `ontology/cib_client_ontology.ttl` | 20 个类、33 个关系（含 3 个推理关系）、15 个产品（GB/TB/Markets）、**事件→商机 Playbook**、**交叉销售信号规则**。所有入图的边都要通过 domain/range 校验。 |
+| 本体 | `ontology_agent/ontology.py`, `ontology/cib_client_ontology.ttl` | 20 个类、34 个关系（含 4 个推理关系）、15 个产品（GB/TB/Markets）、**事件→商机 Playbook**、**交叉销售信号规则**。所有入图的边都要通过 domain/range 校验。 |
 | 合成数据 | `ontology_agent/synth/generate.py` → `data/source_systems/` | 按源系统分别落盘（CSV / JSONL）。另有隐藏的 `data/ground_truth/` 只供实验打分，Agent 不读取。 |
-| 建图 | `ontology_agent/kg/build.py`, `kg/store.py` | 三层实体解析（精确 → 模糊 → 缩写+国家），把支付流水里的自由文本收款人、前雇主、董事席位、合资方解析到主数据实体；从拜访报告中抽取 intent（能识别否定，如 "not interested in FX hedging"）；推理出 `ULTIMATE_PARENT`、`SUPPLIER_OF`、`TRADES_WITH`。 |
+| 建图 | `ontology_agent/kg/build.py`, `kg/store.py` | 三层实体解析（精确 → 模糊 → 缩写+国家），把支付流水里的自由文本收款人、前雇主、董事席位、合资方解析到主数据实体；从拜访报告中抽取 intent（能识别否定，如 "not interested in FX hedging"）；推理出 `ULTIMATE_PARENT`、`SUPPLIER_OF`、`TRADES_WITH`，以及联系人到客户集团的 `CONTACT_OF`（属性链 `WORKS_AT ∘ BELONGS_TO_GROUP`）。 |
 | 引擎 | `engines/semantic_sql.py`, `vector.py`, `analytics.py` | 受治理的指标 SQL；TF-IDF 向量检索；图分析（NBA 信号、事件 Playbook、多跳路径、关系覆盖、组合变化）。每个结果都附带证据。 |
 | Agent | `agent/router.py`, `tools.py`, `offline.py`, `llm.py` | 问题路由（中英文）+ 实体链接；17 个工具同时供 Claude 和 offline planner 使用。 |
 | UI | `web/server.py`, `web/static/index.html` | 纯标准库 HTTP 服务加单页应用：问答、路由表高亮、证据子图（可点击/展开）、工具 trace、👍/👎 反馈（用于计算 banker acceptance）、本体浏览、实验报告。 |

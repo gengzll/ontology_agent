@@ -185,3 +185,8 @@ cib:TRADES_WITH a owl:ObjectProperty ;
     rdfs:domain [ owl:unionOf ( cib:ClientGroup ) ] ;
     rdfs:range [ owl:unionOf ( cib:ClientGroup ) ] ;
     rdfs:comment "INFERRED: two client groups exchange payments." .
+cib:CONTACT_OF a owl:ObjectProperty ;
+    rdfs:domain [ owl:unionOf ( cib:Contact ) ] ;
+    rdfs:range [ owl:unionOf ( cib:ClientGroup ) ] ;
+    owl:propertyChainAxiom ( cib:WORKS_AT cib:BELONGS_TO_GROUP ) ;
+    rdfs:comment "INFERRED: contact works for a legal entity of the client group (property chain WORKS_AT o BELONGS_TO_GROUP)." .

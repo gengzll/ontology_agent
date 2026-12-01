@@ -2,7 +2,7 @@
   "kg_quality": {
     "graph": {
       "nodes": 1866,
-      "edges": 5641,
+      "edges": 5786,
       "nodes_by_class": {
         "Banker": 12,
         "CallReport": 163,
@@ -29,6 +29,7 @@
         "AUTHORED_BY": 193,
         "BELONGS_TO_GROUP": 139,
         "BY_BANKER": 736,
+        "CONTACT_OF": 145,
         "COVERS": 85,
         "DEAL_COUNTERPARTY": 23,
         "DEAL_TEAM": 278,
@@ -60,6 +61,7 @@
       "ontology_violations": 0
     },
     "inferred_edges": {
+      "CONTACT_OF": 145,
       "ULTIMATE_PARENT": 109,
       "SUPPLIER_OF": 119,
       "TRADES_WITH": 8

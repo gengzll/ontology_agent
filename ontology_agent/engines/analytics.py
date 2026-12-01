@@ -466,7 +466,7 @@ def find_connections(g: KnowledgeGraph, a: str, b: str, max_hops: int = 3) -> di
                 continue
             for e, nb, d in g.neighbours(cur):
                 if nb in path[::2] or e.rel in ("BELONGS_TO_GROUP", "ULTIMATE_PARENT", "SUBSIDIARY_OF",
-                                                "SUPPLIER_OF", "TRADES_WITH"):
+                                                "SUPPLIER_OF", "TRADES_WITH", "CONTACT_OF"):
                     continue
                 if nb in starts:
                     continue

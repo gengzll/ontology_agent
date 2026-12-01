@@ -106,6 +106,10 @@ RELATIONS: dict[str, dict] = {
                         "desc": "INFERRED: transitive closure of SUBSIDIARY_OF.", "inferred": True},
     "TRADES_WITH": {"domain": ["ClientGroup"], "range": ["ClientGroup"],
                     "desc": "INFERRED: two client groups exchange payments.", "inferred": True},
+    "CONTACT_OF": {"domain": ["Contact"], "range": ["ClientGroup"],
+                   "desc": "INFERRED: contact works for a legal entity of the client group "
+                           "(property chain WORKS_AT o BELONGS_TO_GROUP).",
+                   "inferred": True, "chain": ["WORKS_AT", "BELONGS_TO_GROUP"]},
 }
 
 # ---------------------------------------------------------------------------
@@ -264,6 +268,8 @@ def to_turtle() -> str:
         rng = " ".join(f"cib:{d}" for d in r["range"])
         lines.append(f"    rdfs:domain [ owl:unionOf ( {dom} ) ] ;")
         lines.append(f"    rdfs:range [ owl:unionOf ( {rng} ) ] ;")
+        if r.get("chain"):
+            lines.append(f"    owl:propertyChainAxiom ( {' '.join('cib:' + c for c in r['chain'])} ) ;")
         lines.append(f'    rdfs:comment "{r["desc"]}" .')
     return "\n".join(lines) + "\n"
 

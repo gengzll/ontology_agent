@@ -20,6 +20,10 @@ class Edge:
     props: dict = field(default_factory=dict)
 
 
+# Node types shown last when a neighbourhood has to be truncated for display
+LOW_PRIORITY = {"Interaction": 3, "WalletEstimate": 2, "Country": 2, "Currency": 2, "Industry": 2, "Intent": 1}
+
+
 class KnowledgeGraph:
     def __init__(self):
         self.nodes: dict[str, dict] = {}
@@ -126,15 +130,19 @@ class KnowledgeGraph:
                 "ontology_violations": len(self.violations)}
 
     def subgraph(self, center: str, depth: int = 1, limit: int = 120,
-                 rels: set[str] | None = None) -> dict:
-        """Neighbourhood for visualisation."""
+                 rels: set[str] | None = None, exclude_types: set[str] | None = None) -> dict:
+        """Neighbourhood for visualisation (optionally hiding noisy node types such as Interaction)."""
+        exclude_types = (exclude_types or set()) - {self.nodes[center]["type"]}
         seen = {center}
         frontier = [center]
         edges = []
         for _ in range(depth):
             nxt = []
             for n in frontier:
-                for e, nb, _d in self.neighbours(n, rels):
+                nbs = sorted(self.neighbours(n, rels), key=lambda x: LOW_PRIORITY.get(self.nodes[x[1]]["type"], 0))
+                for e, nb, _d in nbs:
+                    if self.nodes[nb]["type"] in exclude_types:
+                        continue
                     if len(seen) >= limit and nb not in seen:
                         continue
                     edges.append(e)

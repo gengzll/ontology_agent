@@ -4,8 +4,8 @@
 
 ## 0. Knowledge-graph build quality
 
-- Nodes 1,866, edges 5,641, ontology violations 0
-- Inferred edges: {'ULTIMATE_PARENT': 109, 'SUPPLIER_OF': 119, 'TRADES_WITH': 8}
+- Nodes 1,866, edges 5,786, ontology violations 0
+- Inferred edges: {'CONTACT_OF': 145, 'ULTIMATE_PARENT': 109, 'SUPPLIER_OF': 119, 'TRADES_WITH': 8}
 - Intents extracted from call reports: 59
 - Payment beneficiary entity resolution: precision 1.0, recall 0.972 (1404 free-text aliases)
 

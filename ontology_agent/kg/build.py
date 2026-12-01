@@ -373,6 +373,13 @@ def group_of(g: KnowledgeGraph, nid: str) -> str | None:
 
 def materialise_inferences(g: KnowledgeGraph) -> dict:
     counts = defaultdict(int)
+    # CONTACT_OF: property chain WORKS_AT o BELONGS_TO_GROUP
+    for c in g.of_type("Contact"):
+        for w in g.outs(c, "WORKS_AT"):
+            if g.type(w.dst) == "LegalEntity":
+                g.add_edge(c, "CONTACT_OF", group_of(g, w.dst), title=w.props.get("title", ""),
+                           inferred_from="WORKS_AT o BELONGS_TO_GROUP")
+                counts["CONTACT_OF"] += 1
     # ULTIMATE_PARENT (transitive closure of SUBSIDIARY_OF)
     for e in g.of_type("LegalEntity"):
         cur, seen = e, set()

@@ -170,6 +170,7 @@
         <select id="eclient"></select>
         <select id="edepth"><option value="1">depth 1</option><option value="2">depth 2</option></select>
         <button class="btn" id="ego">Show neighbourhood</button>
+        <span class="muted">Interaction nodes (banker touchpoints) are hidden to keep the picture readable; click a contact or banker to see them.</span>
       </div>
       <svg id="egraph"></svg>
       <div class="legend" id="elegend"></div>
@@ -257,16 +258,30 @@ function md(src) {
 function drawGraph(svgSel, data, infoSel, onExpand) {
   const svg = $(svgSel), W = svg.clientWidth || 600, H = svg.clientHeight || 560;
   svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const nodes = data.nodes.map((n, i) => ({...n, x: W/2 + Math.cos(i) * 150 * Math.random(), y: H/2 + Math.sin(i) * 150 * Math.random(), vx: 0, vy: 0}));
+  const N = data.nodes.length, R = Math.min(W, H) * 0.42;
+  const nodes = data.nodes.map((n, i) => { const a = 2 * Math.PI * i / Math.max(1, N), r = n.focus && N > 1 ? R * 0.15 : R * (0.55 + 0.45 * (i % 2));
+    return {...n, x: W/2 + Math.cos(a) * r, y: H/2 + Math.sin(a) * r, vx: 0, vy: 0}; });
+  const REP = 2200 * Math.min(1, 22 / Math.max(1, N)), SPRING = N > 30 ? 150 : 90;
   const idx = Object.fromEntries(nodes.map((n, i) => [n.id, i]));
   const edges = data.edges.filter(e => e.source in idx && e.target in idx);
-  for (let it = 0; it < 320; it++) {
+  const big = N > 25;
+  if (big) {  // radial layout on an ellipse: readable for hub-and-spoke neighbourhoods
+    const c = nodes.find(n => n.focus) || nodes[0];
+    const adj = new Set(edges.filter(e => e.source === c.id || e.target === c.id).map(e => e.source === c.id ? e.target : e.source));
+    const outer = nodes.filter(n => n !== c && adj.has(n.id)).sort((a, b) => a.type.localeCompare(b.type));
+    const inner = nodes.filter(n => n !== c && !adj.has(n.id)).sort((a, b) => a.type.localeCompare(b.type));
+    c.x = W / 2; c.y = H / 2;
+    const ring = (arr, fx, fy) => arr.forEach((n, i) => { const a = 2 * Math.PI * i / arr.length - Math.PI / 2;
+      n.x = W / 2 + Math.cos(a) * (W / 2 - 160) * fx; n.y = H / 2 + Math.sin(a) * (H / 2 - 24) * fy; });
+    ring(outer, inner.length ? 0.92 : 0.9, 0.92); ring(inner, 0.55, 0.55);
+  }
+  for (let it = 0; it < (big ? 0 : 320); it++) {
     const alpha = 1 - it / 320;
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j]; let dx = a.x - b.x, dy = a.y - b.y, d2 = dx*dx + dy*dy + 0.01;
-      const f = 2200 / d2; dx *= f; dy *= f; a.vx += dx; a.vy += dy; b.vx -= dx; b.vy -= dy; }
+      const f = REP / d2; dx *= f; dy *= f; a.vx += dx; a.vy += dy; b.vx -= dx; b.vy -= dy; }
     for (const e of edges) { const a = nodes[idx[e.source]], b = nodes[idx[e.target]];
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx*dx + dy*dy) + 0.01, f = (d - 90) * 0.02;
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx*dx + dy*dy) + 0.01, f = (d - SPRING) * 0.02;
       a.vx += dx / d * f * d * 0.05; a.vy += dy / d * f * d * 0.05; b.vx -= dx / d * f * d * 0.05; b.vy -= dy / d * f * d * 0.05; }
     for (const n of nodes) { n.vx += (W/2 - n.x) * 0.004; n.vy += (H/2 - n.y) * 0.004;
       n.x += Math.max(-25, Math.min(25, n.vx)) * alpha; n.y += Math.max(-25, Math.min(25, n.vy)) * alpha;

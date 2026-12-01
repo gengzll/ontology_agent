@@ -42,10 +42,25 @@ def focus_subgraph(ids: list[str], limit: int = 45) -> dict:
     g, _ = load_graph()
     ids = [i for i in dict.fromkeys(ids) if i in g.nodes][:limit]
     s = set(ids)
-    # pull in the parent group of any entity so fragments connect
+    # pull in the parent group of any entity / contact so fragments connect
     for i in list(ids):
         if g.type(i) == "LegalEntity":
             s.add(g.outs(i, "BELONGS_TO_GROUP")[0].dst)
+        if g.type(i) == "Contact":
+            for w in g.outs(i, "WORKS_AT"):
+                s.add(w.dst)
+            for c in g.outs(i, "CONTACT_OF"):
+                s.add(c.dst)
+    # bridge any node still isolated: add the intermediate node of a 2-hop path to the set
+    hubs = {"Country", "Currency", "Industry", "Product", "Intent", "WalletEstimate"}
+    for n in list(s):
+        nbs = [nb for _e, nb, _d in g.neighbours(n)]
+        if any(nb in s for nb in nbs):
+            continue
+        for nb in nbs:
+            if g.type(nb) not in hubs and any(x in s and x != n for _e, x, _d in g.neighbours(nb)):
+                s.add(nb)
+                break
     edges = {}
     for n in s:
         for e in g.outs(n):
@@ -101,7 +116,9 @@ class Handler(BaseHTTPRequestHandler):
             center = q.get("center", "G001")
             if center not in g.nodes:
                 return self._send(404, {"error": "unknown node"})
-            sub = g.subgraph(center, depth=min(int(q.get("depth", 1)), 2), limit=int(q.get("limit", 80)))
+            hide = set(filter(None, q.get("hide", "Interaction").split(",")))
+            sub = g.subgraph(center, depth=min(int(q.get("depth", 1)), 2), limit=int(q.get("limit", 80)),
+                             exclude_types=hide)
             for n in sub["nodes"]:
                 n["focus"] = n["id"] == center
             return self._send(200, sub)

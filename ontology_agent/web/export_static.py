@@ -155,14 +155,14 @@ def export(out: Path) -> dict:
     d1 = {}
     for n in g.nodes:
         if g.type(n) in GRAPH_TYPES:
-            sub = g.subgraph(n, depth=1, limit=60)
+            sub = g.subgraph(n, depth=1, limit=60, exclude_types={"Interaction"})
             for x in sub["nodes"]:
                 x["focus"] = x["id"] == n
             d1[n] = sub
     dump("graph_d1.json", d1)
     d2 = {}
     for c in g.of_type("ClientGroup"):
-        sub = g.subgraph(c, depth=2, limit=110)
+        sub = g.subgraph(c, depth=2, limit=110, exclude_types={"Interaction"})
         for x in sub["nodes"]:
             x["focus"] = x["id"] == c
         d2[c] = sub
